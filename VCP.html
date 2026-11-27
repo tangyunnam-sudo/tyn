@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VCP 動量交易框架</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a trader's study playbook, calm and exact
+   IDEA a printed chart book: annotated daily charts, rule cards, a trade journal
+   PICTURE an annotated VCP chart (T1/T2/T3, pivot, stop, volume dry-up, breakout) on a deep green band
+   COLOUR deep chart green #0c3b2b band, white paper, ink, up green, down red, pivot blue (yellow on green)
+   TYPE Archivo 800 display + Noto Sans TC text
+   LAYOUT laptop: title strip over a full-width chart, modules as bands; phone: title, chart, nav, stacked tools */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#121714,#e8efeb);--mute:light-dark(#4a5550,#a8b5ae);--line:light-dark(#dde4e0,#2a3530);--panel:light-dark(#f2f6f4,#16201b);--up:light-dark(#0f8a50,#3fcf88);--dn:light-dark(#c73a32,#ff7b70);--blue:light-dark(#2250c4,#8eaeff);--pv:var(--blue);--warn:light-dark(#8a5a00,#ffcf66);--deep:#0c3b2b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Archivo",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo","Noto Sans TC",sans-serif;line-height:1.1;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.6vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin-bottom:14px}
+h3{font-size:19px;font-weight:700;margin:0 0 8px}
+h2 .zh{font-size:.68em;font-weight:700;margin-top:6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.deep{--bg:#0c3b2b;--ink:#f3faf6;--mute:#b4d3c3;--line:#2d5f4b;--up:#5fe3a0;--dn:#ff8b7d;--blue:#a9c4ff;--pv:#ffd23f;background:#0c3b2b;color:#f3faf6}
+.deep a{color:#ffd23f}
+.alt{background:var(--panel)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font:600 13px "Archivo","Noto Sans TC",sans-serif;fill:var(--ink)}
+.cu{fill:var(--up)}.cd{fill:var(--dn)}.wu{stroke:var(--up)}.wd{stroke:var(--dn)}
+.vu{fill:color-mix(in srgb,var(--up) 42%,transparent)}.vd{fill:color-mix(in srgb,var(--dn) 42%,transparent)}
+.ma{fill:none;stroke-width:1.7}.ma0{stroke:var(--blue)}.ma1{stroke:var(--mute);stroke-dasharray:2 3}
+.hl{stroke-width:1.6;stroke-dasharray:6 4;stroke:var(--ink)}.hl.piv{stroke:var(--pv)}.hl.stp{stroke:var(--dn)}.hl.ent{stroke:var(--up)}
+.lt.piv{fill:var(--pv)}.lt.stp{fill:var(--dn)}.lt.ent{fill:var(--up)}
+/* language */
+body[data-lang=en] .zh,body[data-lang=zh] .en{display:none}
+body[data-lang=both] .zh{margin-left:.4em}
+body[data-lang=both] :is(p,li,h2,h3,summary,figcaption,td,th,.blk,label.row)>.zh{display:block;margin-left:0}
+body[data-lang=both] :is(p,li,figcaption,td,.blk)>.zh{color:var(--mute)}
+body[data-lang=both] .chk label>span>.zh{display:block;margin-left:0;color:var(--mute)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.sub{font-size:17px;max-width:62ch;margin-top:12px}
+.note{font-size:14px;color:var(--mute)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;color:inherit;min-height:40px;padding:0 14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend b{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+nav.mods{border-bottom:1px solid var(--line);background:var(--bg);z-index:5}
+nav.mods .in{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto}
+nav.mods a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav.mods a:hover{background:var(--panel)}
+nav.mods a.ok{color:var(--up);font-weight:700}
+.prog{flex:none;margin-left:auto;font-size:14px;white-space:nowrap;padding-left:12px}
+.prog i{display:inline-block;width:80px;height:6px;border-radius:3px;background:var(--line);vertical-align:middle;margin-left:6px;overflow:hidden}
+.prog i span{display:block;height:100%;background:var(--up);margin:0}
+@media(min-width:900px){nav.mods{position:sticky;top:0}}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.two{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+.alt .card{background:var(--bg)}
+.card ul,.card ol{margin:0;padding-left:1.2em}.card li{margin-bottom:8px}
+.wk{border-top:4px solid var(--up)}
+.wk small{display:block;color:var(--mute);font-size:14px;margin-bottom:4px}
+details.think{border:1px dashed var(--blue);border-radius:12px;padding:12px 16px;margin:0 0 20px;max-width:900px}
+details.think summary{cursor:pointer;font-weight:700;list-style-position:outside}
+details.think[open] summary{margin-bottom:8px}
+.todo{color:var(--warn);font-weight:700;white-space:nowrap}
+.ts{white-space:nowrap;font-weight:600}
+label.done{display:inline-flex;gap:10px;align-items:center;margin-top:18px;font-weight:600;cursor:pointer;min-height:44px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--up)}
+.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.form label{font-size:14px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+input[type=number],input[type=text],input[type=date],select,textarea{font:16px/1.3 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+textarea{min-height:70px;resize:vertical}
+button{font:600 15px/1 inherit;font-family:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.big{font:800 clamp(34px,5vw,52px)/1 "Archivo",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.kv{display:grid;grid-template-columns:auto auto;gap:6px 16px;justify-content:start;font-size:15px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.flag{padding:10px 12px;border-radius:8px;font-size:14px;margin-top:10px;border:1px solid}
+.flag.bad{color:var(--dn);border-color:var(--dn)}.flag.good{color:var(--up);border-color:var(--up)}.flag.mid{color:var(--warn);border-color:var(--warn)}
+.sq{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin:12px 0}
+.sq i{aspect-ratio:1;border-radius:2px;background:var(--dn)}.sq i.w{background:var(--up)}
+.res{list-style:none;padding:0;margin:0}.res li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.res .m{flex:none;width:1.4em;font-weight:800}.res .y{color:var(--up)}.res .n{color:var(--dn)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.opts{display:grid;gap:8px;margin:12px 0}
+.opts button{text-align:left;line-height:1.4;padding:10px 14px;height:auto}
+.opts button.r{border-color:var(--up);color:var(--up)}.opts button.x{border-color:var(--dn);color:var(--dn)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.flash{perspective:1000px;min-height:220px;cursor:pointer}
+.fc{position:relative;min-height:220px;transition:transform .45s;transform-style:preserve-3d}
+.flash.on .fc{transform:rotateY(180deg)}
+.fc>div{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.fc .f{background:var(--deep);color:#f3faf6;font:800 28px/1.2 "Archivo","Noto Sans TC",sans-serif;text-align:center}
+.fc .f .zh{display:block;font-size:20px;margin:8px 0 0}
+.fc .b{background:var(--bg);transform:rotateY(180deg);font-size:16px}
+@media(prefers-reduced-motion:reduce){.fc{transition:none}}
+.chk li{list-style:none;margin:0;padding:0}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{margin-top:3px;flex:none}
+.vid{font-size:14px;columns:2 260px;column-gap:24px;padding-left:1.1em}
+.vid li{break-inside:avoid;margin-bottom:4px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:600}.sq{grid-template-columns:repeat(10,minmax(0,1fr))}}
+</style>
+</head>
+<body data-lang="both">
+
+<header class="band deep">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1><span class="en">Trade like the champions: VCP + Martin Luk's three setups</span><span class="zh" style="display:block;font-size:.7em;margin:8px 0 0">跟冠軍學交易：VCP 與 Martin Luk 三大 setup</span></h1>
+    <p class="sub"><span class="en">A 4-week framework built from the transcripts of three Speculation Lab videos and a Qullamaggie stream. Pick leaders, wait for the squeeze, enter tight, size from risk, exit by rule.</span><span class="zh" style="display:block">根據三條 Speculation Lab 影片及一段 Qullamaggie 直播的逐字稿整理的四週學習框架：揀領先股、等收縮、緊貼止蝕入市、按風險計倉位、按規則出市。</span></p>
+   </div>
+   <div class="seg" role="group" aria-label="Language">
+    <button data-l="both" aria-pressed="true">中 + EN</button><button data-l="en" aria-pressed="false">EN</button><button data-l="zh" aria-pressed="false">中文</button>
+   </div>
+  </div>
+  <div class="fig" style="min-height:360px"><svg id="hero" role="img" aria-label="Annotated volatility contraction pattern chart"></svg></div>
+  <div class="legend">
+   <span><b style="background:#ffd23f"></b><span class="en">Pivot: high of the final tight area</span><span class="zh">Pivot：最後收縮區高位</span></span>
+   <span><b style="background:#ff8b7d"></b><span class="en">Stop: under the final contraction's low</span><span class="zh">止蝕：最後收縮低位之下</span></span>
+   <span><b style="background:#a9c4ff"></b><span class="en">21-day EMA</span><span class="zh">21 日 EMA</span></span>
+   <span><span class="en">Volume shrinks T1 → T3, then expands on the breakout</span><span class="zh">成交量由 T1 至 T3 遞減，突破時放大</span></span>
+  </div>
+  <p class="note" style="margin-top:14px;color:#b4d3c3"><span class="en">Charts on this page are generated teaching data, not real prices. Educational only, not investment advice; performance figures are as stated in the videos. Practise with paper trades first.</span><span class="zh">本頁圖表均為模擬教學數據，並非真實股價。只供學習，並非投資建議；回報數字均為影片所述。請先用模擬盤練習。</span></p>
+ </div>
+</header>
+
+<nav class="mods" aria-label="Modules"><div class="in" id="nav">
+ <a href="#plan"><span class="en">Plan</span><span class="zh">計劃</span></a>
+ <a href="#m0" data-m="m0">M0 <span class="en">Logic</span><span class="zh">邏輯</span></a>
+ <a href="#m1" data-m="m1">M1 <span class="en">Select</span><span class="zh">選股</span></a>
+ <a href="#m2" data-m="m2">M2 VCP</a>
+ <a href="#m3" data-m="m3">M3 <span class="en">Entry</span><span class="zh">入市</span></a>
+ <a href="#m4" data-m="m4">M4 <span class="en">Risk</span><span class="zh">風險</span></a>
+ <a href="#m5" data-m="m5">M5 <span class="en">Exit</span><span class="zh">出市</span></a>
+ <a href="#m6" data-m="m6">M6 <span class="en">Regime</span><span class="zh">市況</span></a>
+ <a href="#v1"><span class="en">10 methods</span><span class="zh">十法</span></a>
+ <a href="#cases"><span class="en">Cases</span><span class="zh">個案</span></a>
+ <a href="#practice"><span class="en">Practice</span><span class="zh">練習</span></a>
+ <a href="#toolkit"><span class="en">Toolkit</span><span class="zh">工具</span></a>
+ <a href="#notes"><span class="en">Notes</span><span class="zh">筆記</span></a>
+ <span class="prog"><span id="progTxt">0/7</span><i><span id="progBar" style="width:0"></span></i></span>
+</div></nav>
+
+<section class="band" id="plan"><div class="wrap">
+ <h2><span class="en">Your 4-week plan: one idea per week, practice every day</span><span class="zh">四週計劃：每週一個重點，每日練習</span></h2>
+ <p><span class="en">Every module runs the same loop: answer the <b>Think first</b> question before reading, learn the rules, use the tool, then mark it done. Your ticks, notes and journal are saved in this browser only.</span><span class="zh">每個單元都是同一循環：先答「諗吓先」問題，再讀規則，再用工具，最後剔選完成。你的進度、筆記和交易日誌只會儲存在此瀏覽器。</span></p>
+ <div class="grid" style="margin-top:18px">
+  <div class="card wk"><small><span class="en">Week 1 · M0–M1</span><span class="zh">第 1 週</span></small><h3><span class="en">Logic and selection</span><span class="zh">交易邏輯與選股</span></h3><ul><li><span class="en">Run your own numbers in the expectancy calculator.</span><span class="zh">用期望值計算機試算不同勝率。</span></li><li><span class="en">Check 20 real charts against the Trend Template.</span><span class="zh">用 Trend Template 檢查 20 個真實圖表。</span></li></ul></div>
+  <div class="card wk"><small><span class="en">Week 2 · M2</span><span class="zh">第 2 週</span></small><h3><span class="en">See the VCP</span><span class="zh">認出 VCP</span></h3><ul><li><span class="en">Find and measure 15 historical bases; write each footprint.</span><span class="zh">找出並量度 15 個歷史底部，寫出 footprint。</span></li><li><span class="en">Do 30 chart drills.</span><span class="zh">完成 30 題圖表練習。</span></li></ul></div>
+  <div class="card wk"><small><span class="en">Week 3 · M3–M4</span><span class="zh">第 3 週</span></small><h3><span class="en">Entries and sizing</span><span class="zh">入市與倉位</span></h3><ul><li><span class="en">Mark Pullback, Breakout and EP on the case-study charts.</span><span class="zh">在個案圖表上標出三種 setup。</span></li><li><span class="en">Size 10 paper trades with the calculator.</span><span class="zh">用計算機為 10 宗模擬交易計倉位。</span></li></ul></div>
+  <div class="card wk"><small><span class="en">Week 4 · M5–M6</span><span class="zh">第 4 週</span></small><h3><span class="en">Exits, regime, review</span><span class="zh">出市、市況與檢討</span></h3><ul><li><span class="en">Paper-trade with the checklist; log every trade.</span><span class="zh">用清單做模擬交易，每宗都記錄。</span></li><li><span class="en">Review your R statistics at the end of the week.</span><span class="zh">週末檢討你的 R 統計。</span></li></ul></div>
+ </div>
+ <p class="note" style="margin-top:16px"><span class="en">Sources: V1 ten methods, V2 J Law, V3 Martin Luk (Speculation Lab), V4 Qullamaggie stream. Video 1's ten methods are summarised after M6 as a map; only two belong to this framework.</span><span class="zh">來源：V1 十大方法、V2 J Law、V3 Martin Luk（Speculation Lab）、V4 Qullamaggie 直播。影片 1 的十個方法整理在 M6 之後作參考，其中只有兩個屬於本框架。</span></p>
+</div></section>
+
+<section class="band alt" id="m0"><div class="wrap">
+ <h2><span class="en">M0 Trading logic: you can't control the gain, only the loss</span><span class="zh">交易邏輯：利潤無法控制，虧損可以預先設定</span></h2>
+ <details class="think"><summary><span class="en">Think first: Martin Luk lost 731 of 940 trades in 2025 and still set a record. How?</span><span class="zh">諗吓先：Martin Luk 2025 年 940 宗交易輸了 731 宗，為何仍能破紀錄？你覺得呢？</span></summary>
+ <p><span class="en">His average win (about 14%) was about seven times his average loss (about 2%). In practice he lost about three and a half trades for every win, which still leaves a big edge. Test it in the calculator.</span><span class="zh">他的平均贏幅（約 14%）約為平均虧損（約 2%）的七倍。實際上他每贏一宗約輸三宗半，仍有很大優勢。用下面的計算機驗證。</span></p></details>
+ <div class="two">
+  <div style="display:grid;gap:18px">
+  <div class="card"><h3><span class="en">Three ideas that run through everything</span><span class="zh">貫穿全部內容的三個概念</span></h3><ul>
+   <li><span class="en">You can't predict how much a trade will make, but you decide how much it can lose. So buy only where the stop can sit very close; cut fast when wrong, hold longer when right. <a class="ts" href="https://www.youtube.com/watch?v=Y7Xb8LjXacI&t=38s">V3 0:38</a></span><span class="zh">一宗交易賺多少無法預測，但虧多少可以自己定。所以只在止蝕能放得很近的位置買入；看錯即認輸，看對就持久一點。</span></li>
+   <li><span class="en">Buy after the would-be sellers are mostly gone: bottom buyers taking profit and trapped buyers waiting to break even sell into every rally, so each pullback gets shallower and volume dries up. <a class="ts" href="https://www.youtube.com/watch?v=lEraW1ntbag&t=56s">V2 0:56</a></span><span class="zh">等想沽的人基本沽完才買：低位買家想獲利、高位被套的人想回本，所以股價一波波回調；每回調一次沽家少一批，回調越來越淺、成交量越來越小。</span></li>
+   <li><span class="en">Count in R. 1R is what you lose if the stop is hit. The same 25% gain is about 8R on a 3% stop but nearly 17R on a 1.5% stop; the extra 8R pays for eight more stop-outs. <a class="ts" href="https://www.youtube.com/watch?v=Y7Xb8LjXacI&t=58s">V3 0:58</a></span><span class="zh">以 R 計算。1R 是觸及止蝕時的虧損。同樣升 25%，止蝕 3% 約為 8R，止蝕 1.5% 則接近 17R；多出來的 8R 足夠再被止蝕八次。</span></li>
+  </ul></div>
+  <div class="card scroll"><h3><span class="en">Their numbers, side by side</span><span class="zh">三人的數字比較</span></h3>
+   <table><thead><tr><th><span class="en">Trader</span><span class="zh">交易者</span></th><th class="num"><span class="en">Win rate</span><span class="zh">勝率</span></th><th class="num"><span class="en">Avg win</span><span class="zh">平均贏</span></th><th class="num"><span class="en">Avg loss</span><span class="zh">平均輸</span></th></tr></thead><tbody>
+    <tr><td>Martin Luk 2025</td><td class="num">≈22%</td><td class="num">≈14%</td><td class="num">≈2%</td></tr>
+    <tr><td>J Law</td><td class="num">45–50%</td><td class="num">10%+</td><td class="num">4–5%</td></tr>
+    <tr><td>Qullamaggie</td><td class="num">≈20–30%</td><td colspan="2" class="num"><span class="en">aims 5–30R</span><span class="zh">目標 5–30R</span></td></tr>
+   </tbody></table>
+   <p class="note" style="margin-top:8px"><span class="en">As stated in V3 0:49, V2 0:38 and the Qullamaggie stream. Two different routes to the same edge: Martin and Qullamaggie win rarely but big; J Law wins about half the time with a 2–3× payoff.</span><span class="zh">數字取自影片。兩條路通往同一優勢：Martin 與 Qullamaggie 勝率低但贏得大；J Law 勝率約一半，盈虧比約 2 至 3 倍。</span></p></div>
+  </div>
+  <div class="card"><h3><span class="en">Expectancy calculator</span><span class="zh">期望值計算機</span></h3>
+   <div class="row" style="margin-bottom:10px"><button data-ex="22.2,14,2">Martin 2025</button><button data-ex="47.5,11,4.5">J Law</button><button data-ex="50,2,2"><span class="en">Coin flip 1:1</span><span class="zh">一比一</span></button><button data-ex="70,2,6"><span class="en">High win rate</span><span class="zh">高勝率</span></button></div>
+   <div class="form"><label><span class="en">Win rate %</span><span class="zh">勝率 %</span><input type="number" id="exW" value="22.2" step="0.1"></label><label><span class="en">Avg win %</span><span class="zh">平均贏幅 %</span><input type="number" id="exA" value="14" step="0.1"></label><label><span class="en">Avg loss %</span><span class="zh">平均虧損 %</span><input type="number" id="exL" value="2" step="0.1"></label></div>
+   <div class="row" style="margin-top:14px;align-items:baseline"><span class="big" id="exOut">+1.55%</span><span class="note"><span class="en">per trade</span><span class="zh">每宗交易</span></span></div>
+   <div class="sq" id="exSq" aria-hidden="true"></div>
+   <dl class="kv" id="exKv"></dl>
+   <p class="note" style="margin-top:10px"><span class="en">J Law preset uses the midpoints of his stated ranges.</span><span class="zh">J Law 預設值取其所述範圍的中間值。</span></p>
+  </div>
+ </div>
+ <label class="done"><input type="checkbox" data-done="m0"><span class="en">Mark module done</span><span class="zh">完成此單元</span></label>
+</div></section>
+
+<section class="band" id="m1"><div class="wrap">
+ <h2><span class="en">M1 Selection: only trade leaders already in an uptrend</span><span class="zh">選股：只交易已處於升浪的領先股</span></h2>
+ <details class="think"><summary><span class="en">Think first: why buy a stock near its 52-week high instead of one that has fallen a lot and looks cheap?</span><span class="zh">諗吓先：為何要買接近 52 週高位的股票，而不是跌了很多、看似便宜的股票？你覺得呢？</span></summary>
+ <p><span class="en">Near the highs there are few trapped holders waiting to sell at breakeven, and the strength suggests big buyers are in. J Law puts it bluntly: in a downtrend even a beautiful pattern tends to fail.</span><span class="zh">接近高位，上方較少被套牢、等回本就沽的持貨者；強勢亦反映大資金正在買入。J Law 說得直接：下跌中的股票形態再漂亮也容易失敗。</span></p></details>
+ <div class="two">
+  <div class="card"><h3><span class="en">Minervini Trend Template checker</span><span class="zh">Minervini Trend Template 檢查器</span></h3>
+   <div class="form">
+    <label><span class="en">Price</span><span class="zh">股價</span><input type="number" id="tPx" value="84.2" step="0.01"></label>
+    <label>MA50<input type="number" id="t50" value="78.5" step="0.01"></label>
+    <label>MA150<input type="number" id="t150" value="69.1" step="0.01"></label>
+    <label>MA200<input type="number" id="t200" value="63.4" step="0.01"></label>
+    <label><span class="en">MA200, 1 month ago</span><span class="zh">一個月前 MA200</span><input type="number" id="t200p" value="60.8" step="0.01"></label>
+    <label><span class="en">52-week high</span><span class="zh">52 週高</span><input type="number" id="tHi" value="91" step="0.01"></label>
+    <label><span class="en">52-week low</span><span class="zh">52 週低</span><input type="number" id="tLo" value="41.5" step="0.01"></label>
+    <label><span class="en">RS rating (1–99)</span><span class="zh">相對強度評級</span><input type="number" id="tRs" value="88" step="1"></label>
+   </div>
+   <p class="note" style="margin-top:8px"><span class="en">Sample values for a made-up stock. Uses the book's 30% above the 52-week low; Video 1 quotes 25%.</span><span class="zh">預設為虛構股票數值。採用原書「高於 52 週低位 30%」；影片 1 說 25%。</span></p>
+   <div class="row" style="align-items:baseline;margin:6px 0"><span class="big" id="tScore">8/8</span><span class="note" id="tVerdict"></span></div>
+   <ul class="res" id="tRes"></ul>
+  </div>
+  <div style="display:grid;gap:18px">
+   <div class="card"><h3><span class="en">J Law's selection step</span><span class="zh">J Law 的選股步驟</span> <a class="ts" href="https://www.youtube.com/watch?v=lEraW1ntbag&t=81s">V2 1:21</a></h3><ul>
+    <li><span class="en"><b>Trend:</b> price above the 50-day MA, 50-day above the 200-day, both rising. In 2020 he was stricter: within 15% of the 52-week high, and a 1-year gain beating 89% of stocks.</span><span class="zh"><b>趨勢：</b>股價在 50 日線之上，50 日線在 200 日線之上，兩線向上。2020 年更嚴：距 52 週高位 15% 以內，一年升幅跑贏 89% 股票。</span></li>
+    <li><span class="en"><b>Quality:</b> price above $12; 50-day average volume above 25,000 shares (thin stocks cost 1–2 extra points on a stop); revenue growth accelerating, e.g. +8% then +10% quarter on quarter. Revenue, not earnings, because many software and biotech names aren't profitable yet.</span><span class="zh"><b>質素：</b>股價高於 12 美元；50 日平均成交高於 25,000 股（否則止蝕時多蝕一兩個點）；營收增長加速，如按季 +8% 再 +10%。看營收不看盈利，因很多軟件、生物科技公司未賺錢。</span></li>
+    <li><span class="en"><b>Added in 2026:</b> a good-news catalyst (earnings beat, raised guidance) that sparks a high-volume surge; and the same sector rising together. <a class="ts" href="https://www.youtube.com/watch?v=lEraW1ntbag&t=130s">2:10</a></span><span class="zh"><b>2026 年新增：</b>有業績超預期、上調指引等好消息帶出放量大升；同板塊一齊上升。</span></li>
+   </ul></div>
+   <div class="card"><h3><span class="en">Martin's two daily scanners</span><span class="zh">Martin 每日兩個掃描器</span> <a class="ts" href="https://www.youtube.com/watch?v=Y7Xb8LjXacI&t=113s">V3 1:53</a></h3><ul>
+    <li><span class="en"><b>Strong stocks:</b> market cap above $100M, dollar volume above $50M, 1-week volatility above 3.5%, price above the 21 EMA; sorted by gain. He checks yesterday's top gainers and whether several from one sector popped together. They rarely have an entry that day: watchlist them and wait for a return to the MAs and a tighter range.</span><span class="zh"><b>強勢股：</b>市值 1 億美元以上、成交額 5,000 萬美元以上、近一週波動率 3.5% 以上、股價在 21 EMA 之上；按升幅排序。看昨日升幅最大、是否同板塊一齊冒起。當日多半無買點，先放觀察名單，等回到均線、波幅收窄。</span></li>
+    <li><span class="en"><b>Premarket gaps:</b> run before the open, sorted by premarket gain. Feeds the EP setup.</span><span class="zh"><b>盤前跳空：</b>開市前掃描，按盤前升幅排序，用於 EP。</span></li>
+    <li><span class="en"><b>To make his list:</b> ADR of 5% or more, daily dollar volume usually above $100M. If 3–4 names in a sector run, he picks the strongest, fastest and most liquid.</span><span class="zh"><b>入名單條件：</b>ADR 5% 以上，日成交額一般過 1 億美元。同板塊三四隻走強，只挑最強、最快、成交額最大的。</span></li>
+   </ul></div>
+   <div class="card"><h3><span class="en">Qullamaggie's filter</span><span class="zh">Qullamaggie 的篩選</span> <span class="note">V4</span></h3><ul>
+    <li><span class="en">The stock must be in the top 1–2% of performers over 1, 3 or 6 months. His live scan: biggest 6-month gainers (top 7%) after a dollar-volume and ADR filter.</span><span class="zh">股票須在 1、3 或 6 個月升幅排名頭 1 至 2%。他的實時掃描：先過濾成交額和 ADR，再選 6 個月升幅頭 7%。</span></li>
+    <li><span class="en">"Low ADR is equal to never trade, high ADR is gold." He wants the 10/20/50-day MAs climbing at 45° or steeper.</span><span class="zh">「低 ADR 等於永不交易，高 ADR 是黃金。」他要 10／20／50 日均線以 45 度或更陡的角度上升。</span></li>
+   </ul>
+   <p class="note" style="margin-top:8px"><span class="en">ADR % = average of (high ÷ low − 1) × 100 over about 14–20 days. Dollar volume (成交額) = price × shares traded.</span><span class="zh">ADR % = 約 14 至 20 日（最高 ÷ 最低 − 1）× 100 的平均。成交額 = 股價 × 成交股數。</span></p></div>
+  </div>
+ </div>
+ <label class="done"><input type="checkbox" data-done="m1"><span class="en">Mark module done</span><span class="zh">完成此單元</span></label>
+</div></section>
+
+<section class="band alt" id="m2"><div class="wrap">
+ <h2><span class="en">M2 VCP: each pullback shallower, volume drying up, then a pivot</span><span class="zh">VCP：回調一次比一次淺、成交量萎縮，然後出現 pivot</span></h2>
+ <details class="think"><summary><span class="en">Think first: pullbacks go 25% → 12% → 9% → 6%. What is happening to the sellers?</span><span class="zh">諗吓先：回調幅度由 25% → 12% → 9% → 6%，沽家發生了甚麼事？你覺得呢？</span></summary>
+ <p><span class="en">Each wave of selling is weaker: one batch of sellers leaves with every dip. When almost no one is left to sell, a little buying lifts the price through the pivot. (Those are the depths of J Law's WuXi Biologics base after its first deep drop.)</span><span class="zh">每一輪沽壓都更弱：每次回調都走掉一批沽家。當幾乎無人再沽，少量買盤已能推高股價升穿 pivot。（這正是 J Law 藥明生物底部在首次深跌後的回調幅度。）</span></p></details>
+ <div class="two">
+  <div class="card"><h3><span class="en">J Law's pattern rules</span><span class="zh">J Law 的形態規則</span> <a class="ts" href="https://www.youtube.com/watch?v=lEraW1ntbag&t=140s">V2 2:20</a></h3><ol>
+   <li><span class="en"><b>First pullback</b> no more than 50–60%, ideally 20–35%. If the first drop is 50–60%, the base should run 6–12 months: bottom buyers have doubled their money and will sell hard.</span><span class="zh"><b>第一次回調</b>不超過五六成，最好兩成至三成五。若首次跌五六成，底部最好橫行半年至一年，因底部買家已賺一倍，一定大量沽出。</span></li>
+   <li><span class="en"><b>Each later pullback shallower</b>, usually three or four in all.</span><span class="zh"><b>之後每次回調更淺</b>，一般共三四次。</span></li>
+   <li><span class="en"><b>Measure with software</b>, from the high before the pullback to its low. He once eyeballed 20% that measured 12%.</span><span class="zh"><b>用看圖軟件量度</b>，由回調前最高點量到最低點。他曾目測兩成，實量只有一成二。</span></li>
+   <li><span class="en"><b>Final pullback within 10%</b>, with very low volume on the down days.</span><span class="zh"><b>最後一次回調在一成以內</b>，下跌那幾天成交量要很小。</span></li>
+   <li><span class="en"><b>Pivot</b> = the highest price in that tightest section.</span><span class="zh"><b>Pivot</b> = 最緊那一段裡的最高價。</span></li>
+  </ol>
+  <p class="note" style="margin-top:10px"><span class="en">Shorthand used by Minervini readers: "14W 22/5 3T" = 14-week base, deepest pullback 22%, final 5%, three contractions.</span><span class="zh">Minervini 讀者常用記法：「14W 22/5 3T」= 14 週底部、最深回調 22%、最後 5%、三次收縮。</span></p></div>
+  <div class="card"><h3><span class="en">VCP builder: drag the depths</span><span class="zh">VCP 建構器：拖動回調幅度</span></h3>
+   <div class="form">
+    <label>T1 <output id="o1">25</output>%<input type="range" id="b1" min="5" max="60" value="25"></label>
+    <label>T2 <output id="o2">12</output>%<input type="range" id="b2" min="2" max="40" value="12"></label>
+    <label>T3 <output id="o3">6</output>%<input type="range" id="b3" min="1" max="25" value="6"></label>
+   </div>
+   <div class="fig" style="min-height:250px;margin-top:10px"><svg id="bld" role="img" aria-label="VCP built from the chosen depths"></svg></div>
+   <div class="row" style="align-items:baseline"><span class="big" id="bFp" style="font-size:30px">9W 25/6 3T</span></div>
+   <div id="bV"></div>
+   <p class="note"><span class="en">The 20–35% first pullback and the final ≤10% are J Law's rules. The "each ≤ 0.8× the previous" test is my teaching assumption.</span><span class="zh">第一次回調兩成至三成五、最後 ≤ 一成是 J Law 的規則；「每次 ≤ 上次 0.8 倍」是教學假設。</span></p>
+  </div>
+ </div>
+ <label class="done"><input type="checkbox" data-done="m2"><span class="en">Mark module done</span><span class="zh">完成此單元</span></label>
+</div></section>
+
+<section class="band" id="m3"><div class="wrap">
+ <h2><span class="en">M3 Entries: every setup has one precise trigger</span><span class="zh">入市：每種 setup 都有一個精準觸發點</span></h2>
+ <details class="think"><summary><span class="en">Think first: J Law says buying VCP breakouts alone may win only about 20% of the time, but his pullback entry wins 40–50%. Why would waiting help?</span><span class="zh">諗吓先：J Law 說只買 VCP 突破，勝率可能只有兩成；改用回踩買入可達四至五成。為何等一等會有幫助？你覺得呢？</span></summary>
+ <p><span class="en">About half of VCP breakouts come back to the pivot. Waiting filters out failed breakouts, and buying where several supports stack (old highs, 10/20-day MA) puts the stop close and the odds up. The cost: strong stocks sometimes never come back.</span><span class="zh">約一半 VCP 突破會回踩 pivot。等待可過濾假突破；在多重支持交匯處買入，止蝕近、勝算高。代價是最強的股票有時不回頭。</span></p></details>
+ <div class="grid">
+  <figure class="card" style="margin:0"><h3>Pullback <span class="zh">回調</span></h3><div class="fig" style="min-height:210px"><svg id="s1" role="img" aria-label="Pullback setup schematic"></svg></div><figcaption class="note"><span class="en">Strong move, dips into stacked support (EMA, AVWAP, old level), V-reverses.</span><span class="zh">先強升，回落至多重支持（EMA、AVWAP、前位）後 V 形反轉。</span></figcaption></figure>
+  <figure class="card" style="margin:0"><h3>Breakout <span class="zh">突破</span></h3><div class="fig" style="min-height:210px"><svg id="s2" role="img" aria-label="Breakout setup schematic"></svg></div><figcaption class="note"><span class="en">Tight 1–2+ week range hugging the 9 EMA; buy above the prior day's high.</span><span class="zh">一至兩週以上窄幅整固、貼住 9 EMA；升穿前一日高位買入。</span></figcaption></figure>
+  <figure class="card" style="margin:0"><h3>EP <span class="zh">事件跳空</span></h3><div class="fig" style="min-height:210px"><svg id="s3" role="img" aria-label="Episodic pivot setup schematic"></svg></div><figcaption class="note"><span class="en">Gap on news; let the opening flush happen, then buy the reclaim.</span><span class="zh">因消息跳空；先讓開市沽壓出現，再買收復。</span></figcaption></figure>
+ </div>
+ <div class="legend"><span><b style="background:var(--up)"></b><span class="en">Entry</span><span class="zh">入市</span></span><span><b style="background:var(--dn)"></b><span class="en">Stop</span><span class="zh">止蝕</span></span><span><b style="background:var(--blue)"></b>9 EMA</span><span><b style="background:var(--mute)"></b>21 EMA</span><span><span class="en">Schematics use generated data</span><span class="zh">示意圖為模擬數據</span></span></div>
+ <div class="card scroll" style="margin-top:18px"><table class="stack">
+  <thead><tr><th>Setup</th><th><span class="en">What you need</span><span class="zh">條件</span></th><th><span class="en">Entry trigger</span><span class="zh">觸發點</span></th><th><span class="en">Stop</span><span class="zh">止蝕</span></th><th><span class="en">Source</span><span class="zh">來源</span></th></tr></thead>
+  <tbody>
+   <tr><td><b>Pullback</b><br><span class="note">Martin</span></td><td><span class="en">Daily: (1) uptrend, ideally 9 &gt; 21 &gt; 50 EMA all rising (still OK if tangled inside a base); (2) early in the move, favourite is the first pullback after a breakout from a higher-low base; skip stocks up for weeks and far from their MAs; (3) a real pullback, at least to the daily 9 EMA. Support = EMAs, AVWAP, old highs and lows, unfilled gaps; best where several stack. AVWAP anchor: the base's highest bar or a huge-volume gap day. Touches of the 21 EMA win more often than the 9, but the strongest stocks rarely dip that far.</span><span class="zh">日線：（一）趨勢向上，標準是 9 &gt; 21 &gt; 50 EMA 且向上（在整理區纏在一起也做）；（二）位置要早，最愛突破後第一次回調；連升數週、遠離均線的避開；（三）回調到位，至少回到日線 9 EMA。支持看均線、AVWAP、前高前低、未補裂口，幾樣疊在一起最好。AVWAP 起點放在整理區最高那根 K 線或放巨量跳空日。回到 21 EMA 勝率高過 9 EMA，但強股常不給這麼深。</span></td><td><span class="en">Mark the support levels before the open. Wait for a fast, sharp drop into them and a V-reversal; buy the moment price exceeds the prior bar's high. First 5 min: 1-minute chart; to 1 hour: 5-minute; after: 15-minute. Mostly the first hour; skip slow grinds back up.</span><span class="zh">開市前先標好支持位。等股價急跌入支持區並 V 形反彈，一升穿前一根 K 線高位即買。開市頭五分鐘用一分鐘圖，至一小時用五分鐘圖，之後用十五分鐘圖。主要做第一小時；慢慢磨上來的不做。</span></td><td><span class="en">Day's low</span><span class="zh">當日低位</span></td><td><a class="ts" href="https://www.youtube.com/watch?v=Y7Xb8LjXacI&t=160s">V3 2:40</a></td></tr>
+   <tr><td><b>Breakout</b><br><span class="note">Martin</span></td><td><span class="en">Base of 1–2+ weeks after a run; last days hug the 9 EMA in a narrow range, ideally an inside day; above AVWAP. Favourite: first breakout after a long weekly base. Avoid a big run that rested only 1–2 days.</span><span class="zh">升一段後整固一至兩週以上；最後幾天貼住 9 EMA、波幅很窄，最好有 inside day；股價在 AVWAP 之上。最愛周線長期橫行後首次突破。連升一大段只歇一兩天的避開。</span></td><td><span class="en">Price exceeds the prior day's high (not the top of the range), or the opening-range high: first 1-min bar in the first 5 minutes, first 5-min bar after that.</span><span class="zh">升穿前一日高位（不是整理區上沿），或開市區間高位：頭五分鐘看第一根一分鐘 K 線，之後看第一根五分鐘 K 線。</span></td><td><span class="en">Day's low. In 2025 even this was often more than 5% away, so he shifted toward pullbacks.</span><span class="zh">當日低位。2025 年連這樣都常超過 5%，所以他改多做回調。</span></td><td><a class="ts" href="https://www.youtube.com/watch?v=Y7Xb8LjXacI&t=273s">V3 4:33</a></td></tr>
+   <tr><td><b>EP</b><br><span class="note">Martin</span></td><td><span class="en">Earnings-type news gap found in the premarket scan (10–15 min). He reads only the headline, never the financials. No fixed gap size; Qullamaggie wants 10%+ on huge volume.</span><span class="zh">業績類消息跳空，由盤前掃描找出（花十至十五分鐘）。只看標題，不看財務數字。跳空幅度無定死；Qullamaggie 要 10% 以上兼巨量。</span></td><td><span class="en">Old way: opening-range high. Now: let it flush first, then buy when a 5- or 15-min bar exceeds the prior bar's high. Works better if it first breaks the opening-range low and reclaims. Very narrow range or huge volume: still tries the 1-min ORH.</span><span class="zh">舊法：一過開市區間高位就買。現在：先等它砸，再在五或十五分鐘圖上，有 K 線升穿前一根高位才買。先跌穿開市區間低位再收復的成功率更高。開市區間特別窄或成交特別大時，照舊試一分鐘突破。</span></td><td><span class="en">Day's low; if that is more than 3% away, the trigger bar's low</span><span class="zh">當日低位；若超過 3%，改放觸發 K 線低位</span></td><td><a class="ts" href="https://www.youtube.com/watch?v=Y7Xb8LjXacI&t=333s">V3 5:33</a></td></tr>
+   <tr><td><b>VCP breakout</b><br><span class="note">J Law</span></td><td><span class="en">Valid VCP after the selection step</span><span class="zh">通過選股後的有效 VCP</span></td><td><span class="en">Buy as price crosses the pivot, never before. Volume above the prior day and above average. Don't chase once it's 2%+ above the ideal buy point.</span><span class="zh">一升穿 pivot 即買，未升穿不買。成交量要大過前一日及平時。已高出理想買點兩個點以上就不追。</span></td><td><span class="en">Under the low of the final contraction, with a little room</span><span class="zh">最後整理段最低點之下，留少少空間</span></td><td><a class="ts" href="https://www.youtube.com/watch?v=lEraW1ntbag&t=180s">V2 3:00</a></td></tr>
+   <tr><td><b><span class="en">Multi-advantage pullback</span><span class="zh">多重優勢進場點</span></b><br><span class="note">J Law</span></td><td><span class="en">About half of VCP breakouts retest the pivot. Wait for the first low-volume pullback to the breakout level where the 10- or 20-day MA also supports.</span><span class="zh">約一半 VCP 突破會回踩 pivot。等放量突破後首次縮量回到突破位，且剛好有 10 或 20 日線承托。</span></td><td><span class="en">Buy where several supports stack at one price</span><span class="zh">幾樣支持疊在同一價位就買</span></td><td><span class="en">Under the stacked supports, never exactly on the line</span><span class="zh">放在那幾樣支持之下，不要正好放在線上</span></td><td><a class="ts" href="https://www.youtube.com/watch?v=lEraW1ntbag&t=194s">V2 3:14</a></td></tr>
+   <tr><td><b>Breakout</b><br><span class="note">Qullamaggie</span></td><td><span class="en">Big move, then a pullback or sideways base that surfs the rising 10- or 20-day SMA (sometimes the 50), builds higher lows and tightens. Relative strength while the index dips is a plus. Avoid buying within about 3 days of earnings.</span><span class="zh">大升後回調或橫行，沿上升的 10 或 20 日 SMA（有時 50 日）滑行，低點上移、越收越窄。大市弱時仍企得住更好。業績前約三日內不買。</span></td><td><span class="en">Opening-range high on the 1-, 5- or 60-minute chart</span><span class="zh">一、五或六十分鐘開市區間高位</span></td><td><span class="en">Day's low, no wider than the ATR</span><span class="zh">當日低位，不得闊過 ATR</span></td><td><span class="note">V4</span></td></tr>
+  </tbody></table></div>
+ <p class="note" style="margin-top:10px"><span class="en">Martin's chart: EMAs 9, 21, 50 (later 150) on every timeframe, AVWAP, dollar volume, ADR. Qullamaggie: 10/20/50-day SMAs on daily, EMAs on the 60-minute.</span><span class="zh">Martin 的圖表：所有周期都用 9、21、50（後加 150）EMA，加 AVWAP、成交額、ADR。Qullamaggie：日線用 10／20／50 日 SMA，60 分鐘圖用 EMA。</span></p>
+ <label class="done"><input type="checkbox" data-done="m3"><span class="en">Mark module done</span><span class="zh">完成此單元</span></label>
+</div></section>
+
+<section class="band alt" id="m4"><div class="wrap">
+ <h2><span class="en">M4 Risk: decide the loss first, then let it set the size</span><span class="zh">風險：先決定虧損，再由虧損決定倉位</span></h2>
+ <details class="think"><summary><span class="en">Think first: two traders each risk 0.5% of their account. A uses a 1.5% stop, B a 6% stop. Whose position is bigger, and by how much?</span><span class="zh">諗吓先：兩人都只冒戶口 0.5% 風險。A 止蝕 1.5%，B 止蝕 6%。誰的倉位較大？大多少？你覺得呢？</span></summary>
+ <p><span class="en">A's. Position % = risk % ÷ stop %. A: 0.5 ÷ 1.5 ≈ 33% of the account; B: 0.5 ÷ 6 ≈ 8%. Martin's own example: 0.5% risk with a 2.5% stop is a 20% position.</span><span class="zh">A。倉位 % = 風險 % ÷ 止蝕 %。A：0.5 ÷ 1.5 ≈ 33%；B：0.5 ÷ 6 ≈ 8%。Martin 的例子：風險 0.5%、止蝕 2.5%，即倉位兩成。</span></p></details>
+ <div class="two">
+  <div class="card"><h3><span class="en">Position size and R calculator</span><span class="zh">倉位與 R 計算機</span></h3>
+   <div class="row" style="margin-bottom:10px"><button data-pr="0.5">Martin 0.5%</button><button data-pr="0.35">J Law 0.35%</button><button data-pr="0.25">0.25%</button></div>
+   <div class="form">
+    <label><span class="en">Account</span><span class="zh">戶口資金</span><input type="number" id="pA" value="100000" step="100"></label>
+    <label><span class="en">Risk per trade %</span><span class="zh">每宗風險 %</span><input type="number" id="pR" value="0.5" step="0.05"></label>
+    <label><span class="en">Entry price</span><span class="zh">入市價</span><input type="number" id="pE" value="50" step="0.01"></label>
+    <label><span class="en">Stop price</span><span class="zh">止蝕價</span><input type="number" id="pS" value="49.25" step="0.01"></label>
+   </div>
+   <div class="row" style="align-items:baseline;margin-top:14px"><span class="big" id="pSh">666</span><span class="note"><span class="en">shares</span><span class="zh">股</span></span></div>
+   <dl class="kv" id="pKv"></dl>
+   <div id="pF"></div>
+  </div>
+  <div class="card"><h3>Martin Luk <a class="ts" href="https://www.youtube.com/watch?v=Y7Xb8LjXacI&t=381s">V3 6:21</a></h3><ul>
+   <li><span class="en">The stop is set before the order, and a hard stop order goes in right after the fill. He never breaks this.</span><span class="zh">下單前先定止蝕，成交後即掛止蝕單。從不破例。</span></li>
+   <li><span class="en">60–70% of stops sit at the day's low; if that's too far, the low of the trigger bar or the bar before it.</span><span class="zh">六七成止蝕放當日低位；太遠就改放觸發 K 線或前一根的低位。</span></li>
+   <li><span class="en">Cap: half the stock's ADR and never over 5%. In practice he skips trades needing more than 3%.</span><span class="zh">上限：該股 ADR 的一半，最多 5%。實際上超過 3% 一般不做。</span></li>
+   <li><span class="en">Risk about 0.5% per trade on average: lower after a run of stops, higher once there's a profit cushion. Positions mostly 25–30% of the account, small caps about 20% or less. Re-buy if stopped and the pattern is intact.</span><span class="zh">每宗平均冒險約 0.5%：連續止蝕就調低，有利潤墊底再調高。倉位多數佔戶口兩成五至三成，小盤股約兩成或更低。被止蝕而形態仍在可再買。</span></li>
+  </ul>
+  <h3 style="margin-top:16px">J Law <a class="ts" href="https://www.youtube.com/watch?v=lEraW1ntbag&t=221s">V2 3:41</a></h3><ul>
+   <li><span class="en">Ideal stop 3–5%; 7–8% is the absolute limit. Leave a little room below support so a brief poke doesn't shake you out.</span><span class="zh">止蝕最好三至五個點，七八個點是極限。支持位下面留少少空間，以免稍跌穿就被洗出。</span></li>
+   <li><span class="en">Normal risk about 0.3% of the account. His example: $100,000 account, $350 max loss; buy $100, stop $95, so 70 shares; at $125 that's $1,750, exactly 5R.</span><span class="zh">平時每筆只虧戶口約千分之三。例子：十萬美元戶口，最多虧 350 美元；100 美元買、95 美元止蝕，買 70 股；升到 125 美元賺 1,750 美元，正好 5R。</span></li>
+   <li><span class="en">The contest account used leverage, but only profits were put at risk: up 3% for the year means new positions together may lose at most 3%. He cuts size fast when trading badly and calls 30–40% a year in a normal account very good.</span><span class="zh">比賽戶口用了槓桿，但只拿賺來的錢加大風險：年初賺 3%，新倉合計最多只虧這 3%，本金不動。做得不順即減倉；他說一般戶口一年賺三四成已很好。</span></li>
+  </ul>
+  <h3 style="margin-top:16px">Qullamaggie <span class="note">V4</span></h3><ul>
+   <li><span class="en">Stop at the day's low, never wider than the ATR. Generally no more than 25% of the account in one stock.</span><span class="zh">止蝕放當日低位，不闊過 ATR。單一股票一般不超過戶口 25%。</span></li>
+  </ul></div>
+ </div>
+ <label class="done"><input type="checkbox" data-done="m4"><span class="en">Mark module done</span><span class="zh">完成此單元</span></label>
+</div></section>
+
+<section class="band" id="m5"><div class="wrap">
+ <h2><span class="en">M5 Exits: lock in some, trail the rest</span><span class="zh">出市：先鎖部分利潤，其餘移動止蝕</span></h2>
+ <details class="think"><summary><span class="en">Think first: if you always sold everything at +2R, what would happen to Martin's maths from M0?</span><span class="zh">諗吓先：如果每次一到 +2R 就全數賣出，M0 的數學會變成怎樣？你覺得呢？</span></summary>
+ <p><span class="en">It breaks. With about a 22% win rate, 0.22 × 2R − 0.78 × 1R ≈ −0.33R per trade. The rare monsters pay for everything: his IONQ trade (about 27R) covered roughly thirty stop-outs.</span><span class="zh">會變成輸錢系統。勝率約 22%：0.22 × 2R − 0.78 × 1R ≈ −0.33R。少數大贏家支付一切：他的 IONQ 一宗約 27R，抵得上約三十次止蝕。</span></p></details>
+ <div class="card scroll"><table class="stack">
+  <thead><tr><th><span class="en">Trader</span><span class="zh">交易者</span></th><th><span class="en">Protect</span><span class="zh">保本</span></th><th><span class="en">Take profit</span><span class="zh">獲利</span></th><th><span class="en">The rest</span><span class="zh">餘下部分</span></th><th><span class="en">Source</span><span class="zh">來源</span></th></tr></thead>
+  <tbody>
+   <tr><td><b>Martin Luk</b></td><td><span class="en">After 2–3 days, once the daily 9 EMA rises above the entry, stop to breakeven</span><span class="zh">兩三天後，日線 9 EMA 升到買入價之上，止蝕移到買入價</span></td><td><span class="en">No fixed rule. First sale at 3R or even 5R and only when the 1-hour chart is stretched from its MAs; about 15% at a time. In 2025 his big winners' first sale mostly came after 15R+. Also trims when price is 15–20% above the daily 9 EMA, or on a sudden huge-volume day after a big run.</span><span class="zh">無固定規則。至少 3R 甚至 5R，且一小時圖已遠離均線才賣第一批，每次約一成半。2025 年大單第一批多半 15R 以上才賣。股價高出日線 9 EMA 一成半至兩成，或大升後突放巨量，再賣一些。</span></td><td><span class="en">Trail the daily 9 EMA. Originally sold all on the first close below it; since the US close is 4–5 a.m. in Hong Kong, he now parks a stop just under the 9 EMA (usually a prior bar's low) and raises it as the EMA climbs.</span><span class="zh">以日線 9 EMA 跟。原本第一次收市跌穿即全賣；因美股收市是香港凌晨四五點，改為預先在 9 EMA 下面一點（通常是前面某根 K 線低位）掛止蝕單，隨 EMA 上移。</span></td><td><a class="ts" href="https://www.youtube.com/watch?v=Y7Xb8LjXacI&t=444s">V3 7:24</a></td></tr>
+   <tr><td><b>J Law</b></td><td><span class="en">After about a 10%+ gain, move the stop above the entry</span><span class="zh">升一成多後，把止蝕移到買入價之上</span></td><td><span class="en">Sell into strength: at prior resistance, or at several times the risk (5% stop → sell at 20–25%), all or part. At an old high: trim if it ran straight up; hold if it built a VCP under the resistance. Parabolic: sell gradually; on a gap down or trendline break, scale out.</span><span class="zh">趁強賣：到前阻力位，或賺到風險的幾倍（止蝕五個點 → 賺兩成至兩成五）就賣，可全賣或部分。到前高：一口氣衝上來就先減；若在阻力下先走出 VCP 就拿著等突破。拋物線：慢慢賣；跳空大跌、跌破上升趨勢線就分批走。</span></td><td><span class="en">Sell into weakness: hold until a line breaks, e.g. the 10- or 20-day MA. Neither way is perfect; beginners should master one.</span><span class="zh">趁弱賣：不跌破某條線（如 10 或 20 日線）就一直拿。兩種都不完美，新手先做熟一種。</span></td><td><a class="ts" href="https://www.youtube.com/watch?v=lEraW1ntbag&t=282s">V2 4:42</a></td></tr>
+   <tr><td><b><span class="en">J Law's wife</span><span class="zh">J Law 太太</span></b></td><td colspan="3"><span class="en">Same system, sell into weakness only, trailing the 10-day line: +157% on the SMCI run where he sold early at +106%. He later said his system says hold like she did; selling early was his own discretion.</span><span class="zh">同一系統，只趁弱賣，跟著 10 日線上移止盈：同一段超微升浪賺 157%，而他提早賣只賺 106%。他事後說按系統應該像她那樣拿著，是自己主觀判斷賣早了。</span></td><td><a class="ts" href="https://www.youtube.com/watch?v=lEraW1ntbag&t=417s">V2 6:57</a></td></tr>
+   <tr><td><b>Qullamaggie</b></td><td><span class="en">Stop to breakeven after the first sale</span><span class="zh">第一次賣出後止蝕移到成本</span></td><td><span class="en">Sell 1/3 to 1/2 after 3–5 days</span><span class="zh">三至五日後賣三分一至一半</span></td><td><span class="en">Sell the rest on the first close below the 10-day MA (20-day for slower names)</span><span class="zh">首次收市跌穿 10 日線賣出餘下（較慢的股票用 20 日線）</span></td><td><span class="note">V4</span></td></tr>
+  </tbody></table></div>
+ <div class="grid" style="margin-top:18px">
+  <div class="card"><h3><span class="en">Market context changes how much Martin sells</span><span class="zh">大市環境影響 Martin 賣多少</span></h3><p><span class="en">Just out of a big market drop: sells more on the first one or two winners. Once those work and the index steadies: sells less, sometimes nothing. After months of index gains: sells more, even everything into strength.</span><span class="zh">大市剛從大跌走出：頭一兩筆多賣一點。這幾筆賺了、大市走穩：少賣多拿，有時一股不賣。大市已連升數月：多賣，甚至趁升一次賣光。</span></p></div>
+  <div class="card"><h3><span class="en">Strength vs weakness in one line</span><span class="zh">一句講清強弱賣法</span></h3><p><span class="en">Strength sells high but can leave the rest of a trend behind. Weakness keeps you in long trends but gives back some profit at the end.</span><span class="zh">趁強賣能賣得高，但可能錯過後段升浪；趁弱賣能留在長升浪，但最後會回吐部分利潤。</span></p></div>
+ </div>
+ <label class="done"><input type="checkbox" data-done="m5"><span class="en">Mark module done</span><span class="zh">完成此單元</span></label>
+</div></section>
+
+<section class="band alt" id="m6"><div class="wrap">
+ <h2><span class="en">M6 Regime: your own results come first, then the index</span><span class="zh">市況：先看自己戰績，再看指數</span></h2>
+ <details class="think"><summary><span class="en">Think first: Martin was up 1,358% by the end of November 2025, then finished the year at 969.8%. What went wrong in December?</span><span class="zh">諗吓先：Martin 2025 年 11 月底已升 1,358%，全年卻只得 969.8%。12 月出了甚麼問題？你覺得呢？</span></summary>
+ <p><span class="en">A choppy market. He was stopped out short, flipped long, was stopped out long, flipped back: a 26.6% drawdown from the peak. He said nearly half of that month's 85 trades shouldn't have been taken. Even he didn't always follow his own trade-less rules.</span><span class="zh">市況反覆。他做空被止蝕就改做多，做多被止蝕又改做空，由高位回撤 26.6%。他說那個月 85 宗交易近一半根本不該做。連他自己也沒全守住減少交易的規則。</span></p></details>
+ <div class="two">
+  <div class="card"><h3>Martin Luk <a class="ts" href="https://www.youtube.com/watch?v=Y7Xb8LjXacI&t=668s">V3 11:08</a></h3><ul>
+   <li><span class="en"><b>Own trades (most important):</b> new positions getting stopped one after another → lower risk per trade; after a losing streak he often stops for a day or two.</span><span class="zh"><b>自己的單（最重要）：</b>新倉接連被止蝕就少做、調低每筆風險；連虧一串多半先停一兩天。</span></li>
+   <li><span class="en"><b>Index:</b> watches QQQ and IWM daily. Best time to act: the index back above a rising 9 and 21 EMA. After several weeks up without a pullback: no heavy new buying.</span><span class="zh"><b>指數：</b>每日看 QQQ 和 IWM。指數回到向上的 9、21 EMA 之上最適合出手；已連升幾週無回調就不能大量開新倉。</span></li>
+   <li><span class="en"><b>Watchlist:</b> strong = price above 50 EMA above 150 EMA; weak = the reverse. More names falling out of "strong" means the market is getting worse.</span><span class="zh"><b>觀察名單：</b>強 = 股價在 50 EMA 之上、50 在 150 之上；弱 = 相反。由強檔掉下來的越來越多，代表行情轉差。</span></li>
+  </ul>
+  <h3 style="margin-top:14px">J Law <a class="ts" href="https://www.youtube.com/watch?v=lEraW1ntbag&t=330s">V2 5:30</a></h3><ul>
+   <li><span class="en">His own recent win rate first: when it drops, trade less. Then the index: four heavy-volume down days within 2–4 weeks is a warning. Don't catch the first days of a crash; at peak panic, look for the stocks holding up best.</span><span class="zh">先看自己最近順不順，勝率低就少做；然後看大盤：兩至四週內出現四天放量下跌要提高警覺。暴跌頭幾天別急著接，到最恐慌時找最抗跌的股票。</span></li>
+  </ul>
+  <h3 style="margin-top:14px">Qullamaggie <span class="note">V4</span></h3><ul>
+   <li><span class="en">Momentum market = NASDAQ 10-day and 20-day MAs rising (at least one) with the 10 above the 20. Otherwise breakouts fail a lot; sitting in cash for months is fine. Most years have a 3–6 month stretch where you make little and a 3–6 month run where accounts double or triple.</span><span class="zh">動量市 = 納指 10 日及 20 日線向上（至少一條）且 10 日在 20 日之上；否則突破失敗率高，空倉幾個月也沒問題。每年通常有三至六個月賺得很少，也有三至六個月可令戶口翻倍甚至三倍。</span></li>
+  </ul></div>
+  <div class="card"><h3><span class="en">Regime self-check</span><span class="zh">市況自我檢查</span></h3>
+   <div class="form" style="grid-template-columns:minmax(0,1fr)">
+    <label><span class="en">My last 10 trades</span><span class="zh">我最近 10 宗交易</span><select id="r1"><option value="2">Mostly working 大多奏效</option><option value="1" selected>Mixed 有好有壞</option><option value="0">Stops piling up 接連止蝕</option></select></label>
+    <label><span class="en">The index (QQQ / IWM / Nasdaq)</span><span class="zh">指數</span><select id="r2"><option value="2" selected>Above rising 9/21 EMA (10 &gt; 20-day) 在上升均線之上</option><option value="1">Choppy, or up weeks with no pullback 反覆，或連升多週</option><option value="0">Below falling averages, or 4 distribution days 在下跌均線之下或四天放量跌</option></select></label>
+    <label><span class="en">My watchlist</span><span class="zh">觀察名單</span><select id="r3"><option value="2">Many strong, breakouts holding 多數強、突破企穩</option><option value="1" selected>Mixed 參半</option><option value="0">Names dropping out of strong 強檔不斷掉落</option></select></label>
+   </div>
+   <div id="rOut"></div>
+   <p class="note"><span class="en">The scoring is a teaching heuristic built from the three traders' rules, not a rule any of them states.</span><span class="zh">此評分是根據三人規則整理的教學經驗法則，並非他們任何一人的規則。</span></p>
+  </div>
+ </div>
+ <label class="done"><input type="checkbox" data-done="m6"><span class="en">Mark module done</span><span class="zh">完成此單元</span></label>
+</div></section>
+
+<section class="band" id="v1"><div class="wrap">
+ <h2><span class="en">Video 1's ten methods: a map, not a to-do list</span><span class="zh">影片 1 十大方法：當地圖看，不是清單照做</span></h2>
+ <p><span class="en">Only #10 and #8 belong to this framework's family. Three are leveraged crypto, one is shorting, three are indicator or reversal systems. Names are as spoken in the video; ones the auto-transcript may have garbled are marked.</span><span class="zh">只有第 10 及第 8 位與本框架同一系統。三個是槓桿加密貨幣、一個是做空、三個是指標或反轉系統。人名按影片讀音；自動字幕可能有誤的已標示。</span></p>
+ <div class="card scroll" style="margin-top:14px"><table class="stack">
+  <thead><tr><th>#</th><th><span class="en">Trader / method</span><span class="zh">交易者／方法</span></th><th><span class="en">Core rules</span><span class="zh">核心規則</span></th><th><span class="en">Fit and risk</span><span class="zh">關聯與風險</span></th></tr></thead>
+  <tbody id="v1Body"></tbody></table></div>
+ <p class="note" style="margin-top:10px"><span class="en">Return and income figures in this table are the video's claims, not verified.</span><span class="zh">表內回報及收入數字均為影片所述，未經核實。</span></p>
+</div></section>
+
+<section class="band" id="cases"><div class="wrap">
+ <h2><span class="en">Case studies: pull up each real chart and mark it yourself</span><span class="zh">個案：打開真實圖表，自己標記</span></h2>
+ <p><span class="en">For each case: watch the chapter, open the daily chart on TradingView, then mark the trend, the setup, the entry, the stop and where your exit rule would have fired.</span><span class="zh">每個個案：先看該章節，在 TradingView 打開日線圖，再標出趨勢、setup、入市、止蝕及出市規則觸發位置。</span></p>
+ <div class="grid" id="caseGrid" style="margin-top:16px"></div>
+</div></section>
+
+<section class="band alt" id="practice"><div class="wrap">
+ <h2><span class="en">Practice: drills, quiz and flashcards</span><span class="zh">練習：圖表題、測驗、記憶卡</span></h2>
+ <div class="two">
+  <div class="card"><h3><span class="en">Chart drill</span><span class="zh">圖表練習</span> <span class="note" id="dScore">0/0</span></h3>
+   <p class="blk" id="dQ" style="font-weight:600"></p>
+   <div class="fig" style="min-height:280px"><svg id="dSvg" role="img" aria-label="Drill chart"></svg></div>
+   <div class="row" id="dBtns" style="margin-top:10px"></div>
+   <div id="dFb"></div>
+   <div class="row" style="margin-top:12px"><button class="pri" id="dNext"><span class="en">New chart</span><span class="zh">下一題</span></button></div>
+  </div>
+  <div class="card"><h3><span class="en">Quiz</span><span class="zh">測驗</span> <span class="note" id="qMeta"></span></h3>
+   <div id="quiz"></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:18px;max-width:720px"><h3><span class="en">Flashcards: tap to flip</span><span class="zh">記憶卡：點擊翻轉</span> <span class="note" id="fMeta"></span></h3>
+  <div class="flash" id="flash" tabindex="0" role="button" aria-label="Flip card"><div class="fc"><div class="f" id="fF"></div><div class="b" id="fB"></div></div></div>
+  <div class="row" style="margin-top:12px"><button id="fPrev"><span class="en">Previous</span><span class="zh">上一張</span></button><button id="fNext" class="pri"><span class="en">Next</span><span class="zh">下一張</span></button><button id="fShuf"><span class="en">Shuffle</span><span class="zh">洗牌</span></button></div>
+ </div>
+</div></section>
+
+<section class="band" id="toolkit"><div class="wrap">
+ <h2><span class="en">Toolkit: run the checklist before every trade, log every trade after</span><span class="zh">工具：每宗交易前跑清單，交易後必記錄</span></h2>
+ <div class="two">
+  <div class="card"><h3><span class="en">Pre-trade checklist</span><span class="zh">入市前清單</span> <span class="note" id="cMeta"></span></h3><ul class="chk" id="chk" style="padding:0;margin:0"></ul>
+   <div class="row" style="margin-top:12px"><button id="cReset"><span class="en">Reset for next trade</span><span class="zh">重設</span></button></div></div>
+  <div class="card"><h3><span class="en">Add a trade</span><span class="zh">新增交易</span></h3>
+   <div class="form">
+    <label><span class="en">Date</span><span class="zh">日期</span><input type="date" id="jD"></label>
+    <label><span class="en">Ticker</span><span class="zh">代號</span><input type="text" id="jT" maxlength="12"></label>
+    <label>Setup<select id="jS"><option>VCP</option><option>Pullback</option><option>Breakout</option><option>EP</option></select></label>
+    <label><span class="en">Entry</span><span class="zh">入市價</span><input type="number" id="jE" step="0.01"></label>
+    <label><span class="en">Stop</span><span class="zh">止蝕價</span><input type="number" id="jSt" step="0.01"></label>
+    <label><span class="en">Exit (blank if open)</span><span class="zh">出市價（未平倉留空）</span><input type="number" id="jX" step="0.01"></label>
+   </div>
+   <div class="row" style="margin-top:12px"><button class="pri" id="jAdd"><span class="en">Add to journal</span><span class="zh">加入日誌</span></button></div>
+   <div id="jErr"></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:18px"><h3><span class="en">Trade journal</span><span class="zh">交易日誌</span></h3>
+  <p class="note" id="jSample"><span class="en">The first rows are fictional samples showing how R is counted. Clear them when you start.</span><span class="zh">首幾行為虛構示範，用來說明 R 的計法。開始記錄時請清除。</span></p>
+  <div class="row" id="jStats" style="gap:10px 28px;margin-bottom:10px"></div>
+  <div class="scroll"><table><thead><tr><th><span class="en">Date</span><span class="zh">日期</span></th><th><span class="en">Ticker</span><span class="zh">代號</span></th><th>Setup</th><th class="num"><span class="en">Entry</span><span class="zh">入市</span></th><th class="num"><span class="en">Stop</span><span class="zh">止蝕</span></th><th class="num"><span class="en">Exit</span><span class="zh">出市</span></th><th class="num">R</th><th></th></tr></thead><tbody id="jBody"></tbody></table></div>
+  <div class="row" style="margin-top:12px"><button id="jClear"><span class="en">Clear samples</span><span class="zh">清除示範</span></button><button id="jCopy"><span class="en">Copy as CSV</span><span class="zh">複製為 CSV</span></button><span class="note" id="jMsg"></span></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="notes"><div class="wrap">
+ <h2><span class="en">Transcript answers: the gaps are filled</span><span class="zh">逐字稿答案：缺口已補上</span></h2>
+ <p><span class="en">These were the open questions before the transcripts arrived. Each card gives the answer from the video; add your own notes underneath. Notes save in this browser only.</span><span class="zh">以下是收到逐字稿前的待查證問題。每張卡列出影片中的答案，你可以在下面加自己的筆記，筆記只儲存在此瀏覽器。</span></p>
+ <div class="grid" id="gaps" style="margin-top:14px"></div>
+ <div class="grid" style="margin-top:22px">
+  <details class="card"><summary><b><span class="en">Video 1 chapters: ten methods</span><span class="zh">影片 1 章節：十大方法</span></b></summary><ul class="vid" id="ch1" style="margin-top:10px;columns:1"></ul></details>
+  <details class="card"><summary><b><span class="en">Video 2 chapters: J Law, VCP</span><span class="zh">影片 2 章節：J Law VCP</span></b></summary><ul class="vid" id="ch2" style="margin-top:10px;columns:1"></ul></details>
+  <details class="card"><summary><b><span class="en">Video 3 chapters: Martin Luk</span><span class="zh">影片 3 章節：Martin Luk</span></b></summary><ul class="vid" id="ch3" style="margin-top:10px;columns:1"></ul></details>
+ </div>
+ <p class="note" style="margin-top:14px"><span class="en">V4 is the Qullamaggie "Swing trading school" stream transcript you uploaded; no link was included with it.</span><span class="zh">V4 是你上載的 Qullamaggie「Swing trading school」直播逐字稿，沒有附連結。</span></p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <p><span class="en">Educational material, not investment advice. I'm not a licensed financial adviser. Returns and statistics are as stated in the video transcripts and the USIC coverage linked below; I haven't audited them. The videos themselves warn that trading usually loses money.</span><span class="zh">本頁為學習材料，並非投資建議，本人亦非持牌投資顧問。回報及統計數字均為影片逐字稿及下列 USIC 報道所述，未經獨立審核。影片本身亦提醒交易通常會虧損。</span></p>
+ <p><b><span class="en">Sources</span><span class="zh">資料來源</span></b><br>
+ <a href="https://www.youtube.com/watch?v=lEraW1ntbag">V2 J Law VCP (Speculation Lab)</a> · <a href="https://www.youtube.com/watch?v=Y7Xb8LjXacI">V3 Martin Luk (Speculation Lab)</a> · <a href="https://www.youtube.com/watch?v=T1CawPmNG-0">V1 Top 10 methods (Speculation Lab)</a> · V4 Qullamaggie stream transcript (uploaded) · <a href="https://www.chartmill.com/documentation/technical-analysis/chart-patterns/531-Volatility-Contraction-Pattern-VCP-How-to-Spot-and-Trade-It">ChartMill: VCP</a> · <a href="https://www.chartmill.com/documentation/stock-screener/technical-analysis-trading-strategies/496-Mark-Minervini-Trend-Template-A-Step-by-Step-Guide-for-Beginners">ChartMill: Trend Template</a> · <a href="https://www.luxalgo.com/library/concept/volatility-contraction-pattern/">LuxAlgo: VCP</a> · <a href="https://www.financialwisdomtv.com/post/martin-luk-s-pullback-trading-strategy-how-the-2025-u-s-investing-champion-finds-low-risk-high-re">Financial Wisdom: Martin Luk pullbacks</a> · <a href="https://completetradersedge.com/?p=237705">Martin Luk USIC profile</a> · <a href="https://www.financialwisdomtv.com/post/the-episodic-pivot-strategy-qullamaggie-s-high-momentum-setup-explained">Episodic pivot explained</a> · <a href="https://stonkscapital.substack.com/p/modeling-kullamagi-part-2-momentum">Qullamaggie breakout notes</a></p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const B=(e,z)=>e===z?`<span>${e}</span>`:`<span class="en">${e}</span><span class="zh">${z}</span>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f2=(n,d=2)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+let S={done:{},check:{},journal:null,notes:{},lang:'both'};
+try{const t=JSON.parse(localStorage.getItem('vcpfw')||'null');if(t&&typeof t==='object')S=Object.assign(S,t)}catch(e){}
+const save=()=>{try{localStorage.setItem('vcpfw',JSON.stringify(S))}catch(e){}};
+const num=id=>parseFloat($(id).value);
+
+/* language */
+const setLang=l=>{document.body.dataset.lang=l;$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));S.lang=l;save()};
+$$('.seg button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+setLang(S.lang||'both');
+
+/* charts */
+const rng=seed=>{let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647};
+function gen(w,seed){
+ const r=rng(seed),out=[];let prev=w[0].p;
+ out.push({o:prev,h:prev*1.005,l:prev*.995,c:prev,v:1});
+ for(let j=1;j<w.length;j++){
+  const a=w[j-1],b=w[j],len=b.i-a.i,n=b.n??.012,v=b.v??1;
+  for(let k=1;k<=len;k++){
+   const t=k/len,base=a.p+(b.p-a.p)*t;
+   const o=(k===1&&b.gap)?b.gap:prev;
+   const c=k===len?b.p*(1+(r()-.5)*n*.3):base*(1+(r()-.5)*n);
+   const h=Math.max(o,c)*(1+r()*n*.7),l=Math.min(o,c)*(1-r()*n*.7);
+   out.push({o,h,l,c,v:v*(.65+.7*r())});prev=c;
+  }
+ }
+ return out;
+}
+const ema=(cs,m)=>{const k=2/(m+1);let e=cs[0].c;return cs.map(c=>e=c.c*k+e*(1-k))};
+function draw(svg,cs,o={}){
+ const R=svg.getBoundingClientRect(),W=R.width,H=R.height;if(!W||!H)return;
+ const narrow=W<520,ml=6,mr=(o.lines&&o.lines.length)?(narrow?56:84):10,mt=12,mb=4;
+ const vh=o.vol===false?0:Math.round(H*.17),ph=H-mt-mb-vh-(vh?10:0);
+ const n=cs.length,bw=(W-ml-mr)/n;
+ let lo=Math.min(...cs.map(c=>c.l)),hi=Math.max(...cs.map(c=>c.h));
+ (o.lines||[]).forEach(L=>{lo=Math.min(lo,L.p);hi=Math.max(hi,L.p)});
+ const pad=(hi-lo)*.07;lo-=pad*(o.labels?2.4:1);hi+=pad*(o.top||1.4);
+ const y=p=>mt+(hi-p)/(hi-lo)*ph,x=i=>ml+bw*i+bw/2;
+ const vmax=Math.max(...cs.map(c=>c.v));let g='';
+ if(vh){const vb=H-mb;cs.forEach((c,i)=>{const hh=c.v/vmax*vh;g+=`<rect class="${c.c>=c.o?'vu':'vd'}" x="${(x(i)-bw*.36).toFixed(1)}" y="${(vb-hh).toFixed(1)}" width="${Math.max(1,bw*.72).toFixed(1)}" height="${hh.toFixed(1)}"/>`})}
+ (o.ma||[]).forEach((m,mi)=>{const e=ema(cs,m);g+=`<polyline class="ma ma${mi}" points="${e.map((v,i)=>i<m/2?'':`${x(i).toFixed(1)},${y(v).toFixed(1)}`).filter(Boolean).join(' ')}"/>`});
+ cs.forEach((c,i)=>{const up=c.c>=c.o,top=y(Math.max(c.o,c.c));g+=`<line class="${up?'wu':'wd'}" x1="${x(i).toFixed(1)}" x2="${x(i).toFixed(1)}" y1="${y(c.h).toFixed(1)}" y2="${y(c.l).toFixed(1)}"/><rect class="${up?'cu':'cd'}" x="${(x(i)-bw*.36).toFixed(1)}" y="${top.toFixed(1)}" width="${Math.max(1,bw*.72).toFixed(1)}" height="${Math.max(1,Math.abs(y(c.o)-y(c.c))).toFixed(1)}"/>`});
+ const used=[];
+ (o.lines||[]).forEach(L=>{const yy=y(L.p);let ty=yy+4;while(used.some(u=>Math.abs(u-ty)<15))ty+=15;used.push(ty);g+=`<line class="hl ${L.c||''}" x1="${ml}" x2="${W-mr+4}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}"/><text class="lt ${L.c||''}" x="${W-mr+8}" y="${ty.toFixed(1)}">${narrow&&L.s?L.s:L.t}</text>`});
+ (o.labels||[]).forEach(L=>{const yy=L.pos==='above'?y(L.p)-10:y(L.p)+18;g+=`<text x="${Math.min(W-mr-4,Math.max(ml+20,x(L.i))).toFixed(1)}" y="${yy.toFixed(1)}" text-anchor="${L.a||'middle'}">${narrow&&L.s?L.s:L.t}</text>`});
+ svg.innerHTML=g;
+}
+const charts=new Map();
+const ro=new ResizeObserver(es=>es.forEach(e=>{const f=charts.get(e.target);if(f)f()}));
+const mount=(svg,fn)=>{charts.set(svg,fn);fn();ro.observe(svg)};
+
+function vcp(d,opt={}){
+ const w=[];let i=0;
+ if(opt.down){w.push({i:0,p:120});i=34;w.push({i,p:80,v:1.1,n:.014})}else{w.push({i:0,p:55});i=34;w.push({i,p:100,v:1.3,n:.013})}
+ let Hk=w[w.length-1].p;const marks=[];let lastStart=i,baseStart=i;
+ const vol=opt.vol||d.map((_,k)=>Math.max(.28,1.05-k*.27));
+ d.forEach((dd,k)=>{
+  const last=k===d.length-1,lo=Hk*(1-dd/100),n=Math.min(.02,Math.max(.004,dd/100*.08));
+  if(last)lastStart=i;
+  const dn=Math.max(3,Math.round(dd*.5)),up=Math.max(3,Math.round(dd*.45));
+  i+=dn;w.push({i,p:lo,v:vol[k],n});marks.push({i,p:lo,d:dd,k});
+  const nh=last?Hk*.99:Hk*.995;i+=up;w.push({i,p:nh,v:vol[k]*1.1,n});
+  if(!last)Hk=nh;
+ });
+ const preEnd=i;
+ if(opt.breakout){i+=1;w.push({i,p:Hk*1.06,v:2.8,n:.012});i+=7;w.push({i,p:Hk*1.15,v:1.5,n:.012})}
+ return{w,marks,lastStart,preEnd,baseStart};
+}
+function vcpChart(d,opt,seed){
+ const m=vcp(d,opt),cs=gen(m.w,seed);
+ const seg=cs.slice(m.lastStart,m.preEnd+1);
+ const pivot=Math.max(...seg.map(c=>c.h)),stop=Math.min(...seg.map(c=>c.l));
+ const lows=m.marks.map(mk=>{let bi=mk.i,bl=cs[mk.i].l;for(let j=mk.i-2;j<=mk.i+2;j++)if(cs[j]&&cs[j].l<bl){bl=cs[j].l;bi=j}return{i:bi,p:bl,d:mk.d,k:mk.k}});
+ return{cs,pivot,stop,lows,m};
+}
+
+/* hero */
+{const H=vcpChart([24,12,5],{breakout:true},11);const svg=$('#hero');
+ mount(svg,()=>draw(svg,H.cs,{ma:[21],lines:[{p:H.pivot,t:'Pivot',c:'piv'},{p:H.stop,t:'Stop 止蝕',s:'Stop',c:'stp'}],labels:[...H.lows.map(l=>({i:l.i,p:l.p,t:`T${l.k+1} −${l.d}%`,s:`T${l.k+1}`})),{i:H.cs.length-1,p:H.cs[H.cs.length-1].h,t:'Breakout 突破',s:'Breakout',pos:'above',a:'end'}]}))}
+
+/* M0 expectancy */
+function ex(){const w=Math.min(100,Math.max(0,num('#exW')||0)),a=num('#exA')||0,l=num('#exL')||0;
+ const e=w/100*a-(1-w/100)*l,be=a+l>0?l/(a+l)*100:0,pr=l>0?a/l:0;
+ $('#exOut').textContent=(e>=0?'+':'−')+f2(Math.abs(e))+'%';$('#exOut').style.color=e>=0?'var(--up)':'var(--dn)';
+ const g=Math.round(w);$('#exSq').innerHTML=Array.from({length:100},(_,i)=>`<i class="${i<g?'w':''}"></i>`).join('');
+ $('#exKv').innerHTML=`<dt>${B('Payoff ratio (win ÷ loss)','盈虧比')}</dt><dd>${f2(pr,1)} : 1</dd><dt>${B('Break-even win rate','打和勝率')}</dt><dd>${f2(be,1)}%</dd><dt>${B('In R per trade','每宗以 R 計')}</dt><dd>${l>0?(e>=0?'+':'−')+f2(Math.abs(e/l))+'R':'—'}</dd><dt>${B('100 trades, simple sum','100 宗簡單加總')}</dt><dd>${e>=0?'+':'−'}${f2(Math.abs(e*100),0)}%</dd>`}
+['#exW','#exA','#exL'].forEach(s=>$(s).addEventListener('input',ex));
+$$('[data-ex]').forEach(b=>b.addEventListener('click',()=>{const [w,a,l]=b.dataset.ex.split(',');$('#exW').value=w;$('#exA').value=a;$('#exL').value=l;ex()}));ex();
+
+/* M1 trend template */
+function tt(){const p=num('#tPx'),a=num('#t50'),b=num('#t150'),c=num('#t200'),cp=num('#t200p'),hi=num('#tHi'),lo=num('#tLo'),rs=num('#tRs');
+ const rows=[[p>b&&p>c,'Price above the 150- and 200-day MA','股價在 150 及 200 日均線之上'],[b>c,'150-day MA above 200-day MA','150 日線在 200 日線之上'],[c>cp,'200-day MA trending up for at least 1 month','200 日線至少上升一個月'],[a>b&&a>c,'50-day MA above both 150- and 200-day','50 日線在 150 及 200 日線之上'],[p>a,'Price above the 50-day MA','股價在 50 日線之上'],[p>=lo*1.3,'Price at least 30% above the 52-week low','股價較 52 週低位高最少 30%'],[p>=hi*.75,'Price within 25% of the 52-week high','股價距 52 週高位 25% 以內'],[rs>=70,'Relative strength rating 70 or higher','相對強度評級 70 或以上']];
+ const ok=rows.filter(r=>r[0]).length;$('#tScore').textContent=ok+'/8';$('#tScore').style.color=ok===8?'var(--up)':'var(--dn)';
+ $('#tVerdict').innerHTML=ok===8?B('Stage 2 candidate','符合第二階段'):B('Not a candidate yet','暫不合格');
+ $('#tRes').innerHTML=rows.map(r=>`<li><span class="m ${r[0]?'y':'n'}">${r[0]?'✓':'✗'}</span><span>${B(r[1],r[2])}</span></li>`).join('')}
+['#tPx','#t50','#t150','#t200','#t200p','#tHi','#tLo','#tRs'].forEach(s=>$(s).addEventListener('input',tt));tt();
+
+/* M2 builder */
+function bld(){const d=[+$('#b1').value,+$('#b2').value,+$('#b3').value];d.forEach((v,i)=>$('#o'+(i+1)).textContent=v);
+ const C=vcpChart(d,{},5),svg=$('#bld');
+ mount(svg,()=>draw(svg,C.cs,{vol:true,lines:[{p:C.pivot,t:'Pivot',c:'piv'},{p:C.stop,t:'Stop',c:'stp'}],labels:C.lows.map(l=>({i:l.i,p:l.p,t:`T${l.k+1}`}))}));
+ const wks=Math.max(1,Math.round((C.m.preEnd-C.m.baseStart)/5));$('#bFp').textContent=`${wks}W ${Math.max(...d)}/${d[2]} 3T`;
+ const con=d[1]<=d[0]*.8&&d[2]<=d[1]*.8,tight=d[2]<=10;
+ const f=d[0]>60?['bad',B("First pullback beyond J Law's 50–60% limit.",'第一次回調超過 J Law 五六成的上限。')]:d[0]>35?['mid',B('First pullback deeper than his ideal 20–35%. At 50–60% the base needs 6–12 months.','第一次回調深過理想的兩成至三成五；若達五六成，底部要橫半年至一年。')]:d[0]>=20?['good',B("First pullback inside J Law's ideal 20–35%.",'第一次回調在 J Law 理想的兩成至三成五之內。')]:['mid',B('First pullback shallower than his ideal 20–35%.','第一次回調淺過他理想的兩成至三成五。')];
+ $('#bV').innerHTML=`<div class="flag ${f[0]}">${f[1]}</div><div class="flag ${con?'good':'bad'}">${con?B('Contracting: each pullback clearly shallower than the last.','有收縮：每次回調明顯比上次淺。'):B('Not contracting: a later pullback is as deep or deeper. Not a VCP.','沒有收縮：後面的回調一樣深或更深，不是 VCP。')}</div><div class="flag ${tight?'good':'bad'}">${tight?B('Final pullback within 10%: passes J Law.','最後回調在一成以內：符合 J Law。'):B('Final pullback wider than 10%: J Law would wait.','最後回調超過一成：J Law 會繼續等。')}</div>`}
+['#b1','#b2','#b3'].forEach(s=>$(s).addEventListener('input',bld));bld();
+
+/* M3 setups */
+{const p=gen([{i:0,p:40},{i:30,p:70,v:1.3,n:.014},{i:38,p:62.5,v:.55,n:.01},{i:39,p:64,v:1.5,n:.012},{i:47,p:74,v:1.2,n:.013}],3);
+ const e1=p[38].h,s1=p[39].l;const sv=$('#s1');mount(sv,()=>draw(sv,p,{ma:[9,21],lines:[{p:e1,t:'Entry',c:'ent'},{p:Math.min(s1,p[38].l),t:'Stop',c:'stp'}]}));
+ const b=gen([{i:0,p:40},{i:25,p:70,v:1.3,n:.014},{i:37,p:69,v:.45,n:.006},{i:38,p:73.5,v:2.6,n:.012},{i:46,p:81,v:1.2,n:.012}],8);
+ const sv2=$('#s2');mount(sv2,()=>draw(sv2,b,{ma:[9,21],lines:[{p:b[37].h,t:'Entry',c:'ent'},{p:b[38].l,t:'Stop',c:'stp'}]}));
+ const ep=gen([{i:0,p:44},{i:28,p:40,v:.55,n:.012},{i:29,p:47.5,gap:46.5,v:5,n:.02},{i:37,p:53,v:1.8,n:.014}],4);
+ ep[29].l=Math.min(ep[29].l,ep[29].o*.955);ep[29].h=Math.max(ep[29].h,ep[29].c*1.01);
+ const sv3=$('#s3');mount(sv3,()=>draw(sv3,ep,{ma:[9,21],lines:[{p:ep[29].o,t:'Entry',c:'ent'},{p:ep[29].l,t:'Stop',c:'stp'}],labels:[{i:29,p:ep[29].h,t:'Gap',pos:'above'}]}))}
+
+/* M4 position size */
+function ps(){const A=num('#pA'),r=num('#pR'),E=num('#pE'),St=num('#pS');
+ if(!(A>0&&r>0&&E>0&&St>0)||St>=E){$('#pSh').textContent='—';$('#pKv').innerHTML='';$('#pF').innerHTML=`<div class="flag bad">${B('Enter a stop below the entry price (long trades).','止蝕價須低於入市價（做好倉）。')}</div>`;return}
+ const rps=E-St,sp=rps/E*100,ra=A*r/100,sh=Math.floor(ra/rps),pos=sh*E,pp=pos/A*100;
+ $('#pSh').textContent=sh.toLocaleString('en-US');
+ $('#pKv').innerHTML=`<dt>${B('Risk amount (1R)','風險金額 (1R)')}</dt><dd>$${f2(sh*rps)}</dd><dt>${B('Stop distance','止蝕距離')}</dt><dd>${f2(sp)}%</dd><dt>${B('Position value','倉位市值')}</dt><dd>$${f2(pos,0)}</dd><dt>${B('Position % of account','佔戶口 %')}</dt><dd>${f2(pp,1)}%</dd><dt>+1R</dt><dd>$${f2(E+rps)}</dd><dt>+3R</dt><dd>$${f2(E+3*rps)}</dd><dt>+5R</dt><dd>$${f2(E+5*rps)}</dd>`;
+ let fl=sp>8?`<div class="flag bad">${B("Stop wider than 8%: beyond J Law's absolute limit.",'止蝕超過 8%：超出 J Law 的極限。')}</div>`:sp>5?`<div class="flag bad">${B("Stop wider than 5%: beyond Martin's cap; J Law calls 7–8% the limit.",'止蝕超過 5%：超出 Martin 上限；J Law 以七八個點為極限。')}</div>`:sp>3?`<div class="flag mid">${B('Stop 3–5%: Martin would usually skip; inside J Law\'s ideal 3–5%.','止蝕 3% 至 5%：Martin 一般不做；在 J Law 理想的三至五個點之內。')}</div>`:`<div class="flag good">${B("Stop within 3%: passes Martin's filter.",'止蝕在 3% 以內：符合 Martin 的篩選。')}</div>`;
+ if(pp>100)fl+=`<div class="flag bad">${B('Position is larger than the account: this needs margin. Lower the risk % or skip the trade.','倉位大於戶口：需要孖展。減低風險 % 或放棄。')}</div>`;
+ else if(pp>30)fl+=`<div class="flag mid">${B('Above 30% of the account: more than Martin usually holds (25–30%) and Qullamaggie\'s 25% guide.','超過戶口三成：多於 Martin 一般的兩成五至三成，及 Qullamaggie 的 25% 指引。')}</div>`;
+ $('#pF').innerHTML=fl}
+['#pA','#pR','#pE','#pS'].forEach(s=>$(s).addEventListener('input',ps));
+$$('[data-pr]').forEach(b=>b.addEventListener('click',()=>{$('#pR').value=b.dataset.pr;ps()}));ps();
+
+/* M6 regime */
+function rg(){const s=+$('#r1').value+ +$('#r2').value+ +$('#r3').value;
+ $('#rOut').innerHTML=s>=5?`<div class="flag good">${B('Conditions supportive: normal risk per trade.','環境有利：正常每宗風險。')}</div>`:s>=3?`<div class="flag mid">${B('Mixed: halve risk per trade and take only A+ setups.','好壞參半：每宗風險減半，只做最佳 setup。')}</div>`:`<div class="flag bad">${B('Hostile: pause or paper trade, and review your journal.','環境不利：暫停或只做模擬盤，並檢討日誌。')}</div>`}
+['#r1','#r2','#r3'].forEach(s=>$(s).addEventListener('change',rg));rg();
+
+/* cases */
+const V1='https://www.youtube.com/watch?v=T1CawPmNG-0&t=',V2='https://www.youtube.com/watch?v=lEraW1ntbag&t=',V3='https://www.youtube.com/watch?v=Y7Xb8LjXacI&t=';
+const cases=[
+ {t:'WuXi Biologics 藥明生物 (2269.HK)',s:'VCP breakout · J Law',u:V2+'344s',l:'V2 5:44',
+  e:['Base began in June of the prior year. First drop 98.5 → 44.5 (over 50%), so the base had to be long: it ran over a year.','Then pullbacks of 25%, 12%, under 10%, and 6%; the highs all near 85 = pivot.','28 Oct: broke 85 on volume. Entry 85, stop 79.5 under the last low: 6.5%, wider than his 3–5% but inside the limit.','Never hit the stop; high of 121.3 within four months, +40% or more. Year not stated [待查證].'],
+  z:['底部由前一年 6 月開始。首次由 98.5 跌到 44.5（逾五成），所以底部要橫得久：橫了一年多。','之後回調兩成五、一成二、不到一成、六個點；幾次高點都在 85 附近，即 pivot。','10 月 28 日放量升穿 85。85 入市，止蝕 79.5 放在最後低點下，6.5%，闊過他想要的三至五個點但仍在極限內。','從未觸及止蝕；不到四個月最高 121.3，賺四成以上。年份未列明（待查證）。']},
+ {t:'Super Micro Computer 超微電腦 (SMCI)',s:'Multi-advantage pullback · J Law',u:V2+'387s',l:'V2 6:27',
+  e:['Twice rejected near $306, then broke out on volume in early January of his contest year.','He didn\'t chase. Bought the retest near 306 where three supports stacked: the old highs, the 20-day MA and a broken down-trendline.','That evening the company pre-announced results far above expectations; next day +36%.','Sold everything near $630 at overhead resistance (sell into strength): +106%.'],
+  z:['兩次升到 306 美元附近都回落，比賽那年 1 月初放量突破。','他沒有追，等回踩 306 附近，前兩次高點、20 日線、被突破的下降趨勢線三樣支持疊在一起才買。','當晚公司提前公布業績，遠勝預期；翌日升 36%。','升到上方阻力位，在 630 美元附近全部賣出（趁強賣），賺 106%。']},
+ {t:"J Law's wife 太太",s:'Sell into weakness',u:V2+'417s',l:'V2 6:57',
+  e:['Same system, same division, finished second.','Only sells into weakness, raising her stop along the 10-day line, so she held longer: +157%.','J Law\'s own verdict: his system says hold like she did; his early sale was discretionary.'],
+  z:['同一套系統、同一組別，拿亞軍。','只趁弱賣，跟著 10 日線上移止盈，拿得更久：賺 157%。','J Law 自己的結論：按系統應該像她那樣拿著，自己是主觀賣早了。']},
+ {t:'Amprius (AMPX)',s:'Pullback · Martin',u:V3+'507s',l:'V3 8:27',
+  e:['From about $2 in May to 9.66 on 8 Aug 2025 (earnings, huge volume, closed off the high). Then about five weeks of base.','AVWAP anchored on 8 Aug. 8 Sep reclaimed it; three days later retested, with the 9 and 21 EMA squeezed against it. Pre-marked support: 7.40–7.50.','11 Sep: opened +4% at 7.68, minute one flushed to 7.42, minute two snapped back; bought about 7.57, stop at the flush low, 1.98% away.','A week later above $11. Sold 10% on 18 Sep at 24R, the other 90% on 24 Sep at 23R. He sold early on suspicion of an extended market; the stock then rose another 40%.'],
+  z:['由 5 月兩美元多升到 2025 年 8 月 8 日的 9.66（業績、巨量、衝高回落），之後整理約五週。','AVWAP 起點放在 8 月 8 日。9 月 8 日重上此線，三天後回踩，9、21 EMA 與 AVWAP 擠在一起。開市前標好支持：7.40 至 7.50。','9 月 11 日高開 4% 至 7.68，第一分鐘砸到 7.42，第二分鐘拉回；約 7.57 買入，止蝕放剛砸出的低點，距離 1.98%。','一週後升過 11 美元。9 月 18 日先賣一成，24R；9 月 24 日賣餘下九成，23R。他因大盤已升很久起疑而賣早，之後股價再升四成。']},
+ {t:'SoFi (SOFI)',s:'Breakout · Martin',u:V3+'567s',l:'V3 9:27',
+  e:['Nov 2024: ran from about $7 to around $11, then based for over a week; last three days drifted down along the 9 EMA with lower highs. Last high 11.13.','5 Nov, 6–7 minutes after the open, price cleared 11.13: bought 11.16, stop 10.94 (a cent under the day\'s low), 1.97%. The range top at 11.50 was still overhead; he didn\'t wait for it.','Three days later at 12.52 sold one-eighth: 6R.','9 Dec closed under the 9 EMA; next day sold the rest intraday at 15.41: 19R.'],
+  z:['2024 年 11 月：由約 7 美元升到 11 美元上下，橫行一週多；最後三天貼住 9 EMA 回落、高點逐日降低，最後一天高位 11.13。','11 月 5 日開市六七分鐘升穿 11.13，於 11.16 買入，止蝕 10.94（當日低位下一仙），距離 1.97%。整理區頂部 11.50 仍在上方，他沒有等。','三天後升到 12.52 賣八分之一：6R。','12 月 9 日收市跌穿 9 EMA，翌日盤中掉頭即在 15.41 全部賣出：19R。']},
+ {t:'Planet Labs (PL)',s:'EP · Martin',u:V3+'603s',l:'V3 10:03',
+  e:['8 Sep 2025: record quarterly revenue before the open. Prior close 6.53, opened 7.70 (+18%).','Ran to 8.22 in two minutes, then fell to 7.29 below the open in three: the opening false breakout, not his entry.','The next 5-min bar held with a high of 7.53; he bought as the following bar cleared it. The day\'s low was over 3% away, so the stop went under the breakout bar\'s low: 2.38%.','Closed at 9.66 (+48% on the day). Sold 12% on 23 Sep at 23R and the rest into strength on 29 Sep at 27R; the stock rose another 30% after.'],
+  z:['2025 年 9 月 8 日開市前公布季度收入新高。前收 6.53，開 7.70（高開 18%）。','頭兩分鐘衝到 8.22，再三分鐘跌到 7.29、低過開市價：這是開市假突破，不是他的買點。','下一根五分鐘 K 線橫住、高位 7.53；再下一根剛升穿就買。當日低位已超過 3%，止蝕改放突破 K 線低位之下：2.38%。','當日收 9.66（升 48%）。9 月 23 日賣 12%，23R；9 月 29 日趁升賣光，27R；之後股價再升三成。']},
+ {t:'IonQ (IONQ)',s:'One winner vs many stops',u:V3+'653s',l:'V3 10:53',
+  e:['He loses on nearly four of every five trades.','Several attempts on IONQ were stopped out before 9 Sep 2025 finally worked: about 27R.','In his words, one trade like that is worth about thirty stop-outs.'],
+  z:['他每五宗約輸四宗。','IONQ 試了好幾次都被止蝕，到 2025 年 9 月 9 日才做成：約 27R。','他說一宗這樣的交易抵得上三十次止蝕。']}];
+$('#caseGrid').innerHTML=cases.map(c=>`<div class="card"><h3>${esc(c.t)}</h3><p class="note" style="margin-bottom:8px"><b>${esc(c.s)}</b> · <a class="ts" href="${c.u}">${c.l}</a></p><ul>${c.e.map((x,i)=>`<li>${B(esc(x).replace('[待查證]','<span class="todo">[待查證]</span>'),esc(c.z[i]).replace('（待查證）','<span class="todo">（待查證）</span>'))}</li>`).join('')}</ul></div>`).join('');
+
+/* video 1 */
+const TEN=[
+ [10,27,'"Christian", Swedish trader (spelling 待查證; the rules match Qullamaggie\'s)','瑞典交易員 Christian（拼寫待查證；規則與 Qullamaggie 一致）','Breakout after a 30–100% run over 1–3 months; base of 2 weeks to 2 months with higher lows and a narrowing range. Buy the daily breakout or a 5-min/1-hour close. Position 10–20% of the account, risk 0.25–1% (0.5–1.5% under $1M). Stop at the day\'s low, never wider than ADR/ATR. Around day 5 sell 1/3 and move the stop to entry; trail the rest on EMA10, then EMA20. Win rate about 35%.','1 至 3 個月升 30% 至 100% 後突破；整固兩週至兩個月，低點上移、區間收窄。日線突破或五分鐘／一小時收市入場。倉位佔戶口一至兩成，風險 0.25% 至 1%（100 萬美元以下可 0.5% 至 1.5%）。止蝕當日低位，不闊過 ADR／ATR。約第五日賣三分一、止蝕移到成本；餘下跟 EMA10、EMA20。勝率約 35%。','Same family as M3/M5.','與 M3／M5 同一系統。','good'],
+ [9,218,'比特浪浪 (crypto)','比特浪浪（加密貨幣）','Six-stage coin cycle; only trade stages 1 and 4 (then 2) with the trend, entering at a turn on the 15-min chart after the higher timeframe sets the room above. Splits trading capital into three fixed parts and opens with one part only. Win rate about 42%.','幣種六階段；只做第 1、4 階段（其次第 2 階段），先在大級別判斷上方空間，再於 15 分鐘圖找企穩拐點。資金分三份固定倉位，每次只用一份開倉。勝率約 42%。','Leveraged crypto contracts.','槓桿加密貨幣合約。','bad'],
+ [8,494,'Mark Minervini, SEPA','Mark Minervini，SEPA','Trend template, wait for a catalyst, then a VCP or cup-with-handle. Stop under the breakout bar\'s low or below the second base low. Video quotes 25% above the 52-week low; the book says 30%.','趨勢模板、等催化劑，再等 VCP 或杯柄形態。止蝕放突破 K 線低位或第二個底之下。影片說高於 52 週低位 25%，原書為 30%。','This framework\'s core (M1–M2).','本框架核心（M1–M2）。','good'],
+ [7,723,'浮盈滾倉 (BTC pyramiding)','浮盈滾倉（比特幣）','Start at 50x leverage; each time equity doubles, add the profit and cut leverage (30x, 20x, 15x, 10x, 5x). The video itself says each attempt has over a 90% chance of going to zero.','由 50 倍槓桿開始；本金每翻倍即加倉並降槓桿（30、20、15、10、5 倍）。影片自己說每次歸零機率超過九成。','Not part of this framework. Not recommended.','不屬本框架，不建議。','bad'],
+ [6,955,'半神 MACD triple divergence','半神 MACD 三段背離','MACD 12/26/9. Three price highs while the histogram shrinks twice (top), or the reverse (bottom). Enter at the daily close after confirmation; stop at the third peak or trough; exit next day if the histogram doesn\'t keep shrinking. Valid for 15–50 bars; daily or 4-hour.','MACD 12/26/9。價格三個高點而柱狀圖兩次縮短（頂背離），底背離相反。確認當日收市入場；止蝕放第三個波峰或波谷；翌日柱體未繼續縮短即止蝕。有效期 15 至 50 根 K 線；日線或四小時。','The channel\'s own indicator; counter-trend.','頻道自家指標；逆勢。','mid'],
+ [5,1130,'Flight, Korean crypto forum (name 待查證)','Flight，韓國幣圈論壇（名字待查證）','Buy the bounce after huge-volume capitulation candles hit major support. 1% of capital per trade at 20x, at most 3 open, 10 trades a day, stop about 2%.','急跌放天量 K 線到達關鍵支持時博反彈。每次投入資金 1%、20 倍槓桿，同時最多 3 單、每日最多 10 次，止蝕約 2%。','Catching knives with leverage.','用槓桿接刀。','bad'],
+ [4,1274,'"Jacrosco", US trader (name 待查證)','美國交易員 Jacrosco（名字待查證）','Four Stochastics (9-3-1, 14-3-1, 40-4-1, 60-10-1; the last as heard). Signal 1: all four under 20, then a bullish divergence on the 9-3; buy that close, stop under the divergence low, at least 1:1. Signal 2: price above the 50 EMA pulls to the 20/50 EMA while the 9-3 nears 20 and the 60-10 stays above 85; take partial when the 9-3 crosses 80, stop to breakeven.','四組隨機指標（9-3-1、14-3-1、40-4-1、60-10-1；最後一組按讀音）。訊號一：四組全跌穿 20 後 9-3 出現底背離，收市買入，止蝕放背離低點下，盈虧比至少 1:1。訊號二：股價在 50 EMA 之上回調至 20／50 EMA，9-3 近 20 而 60-10 保持 85 以上；9-3 升穿 80 先賣部分，止蝕移成本。','Indicator system, 5-min to 1-hour.','指標系統，五分鐘至一小時。','mid'],
+ [3,1479,'Larry Williams','Larry Williams','1987 contest: $10,000 to $1,137,600 (as stated). Outside-bar reversal: a daily outside bar closing below the prior low → buy the next open; short is the reverse. Stops: prior bar\'s extreme plus an ATR buffer, ATR-based, or fixed. Exits: prior high/low, an R target, or the first profitable open.','1987 年比賽：1 萬美元做到 1,137,600 美元（影片所述）。外包線反轉：日線外包線收市低過前一根低位，翌日開市買入；做空相反。止蝕：前一根高低位加 ATR 緩衝、ATR 動態或固定點數。止盈：前高前低、R 目標或轉天開盤獲利。','Video warns the high win rate comes from a wide stop and tiny target; backtest per market.','影片提醒高勝率來自闊止蝕及細目標，須逐個品種回測。','mid'],
+ [2,1775,'胡子哥 Alex','胡子哥 Alex','Short parabolic runners: at least three strong up days, ideally accelerating. Never anticipate; wait for the first red day. Main size only below the prior day\'s close (a small test if it opens high and breaks the open). Stop at once if it reclaims and holds the prior close. Max loss no more than two days\' average profit.','做空拋物線式急升：至少連續三日大升、一段比一段強。不可預判，等第一根陰線；跌破前一日收市價才入主要倉位（高開後跌穿開市價可小注試倉）。重上並企穩前一日收市即止蝕。單次最大虧損不超過兩日平均盈利。','Shorting. Qullamaggie (V4): don\'t short until you\'ve made your first million.','做空。Qullamaggie（V4）：未賺到第一個一百萬前不要做空。','bad'],
+ [1,1990,'优妹 (name 待查證): trader stages','优妹（名字待查證）：交易員成長階段','1 Beginner: tiny or paper money, one market and one method, risk ≤1% (ideally 0.5%), written plan, live notes, post-session review, 2–4 weeks or more. 2 Developing: written rules per setup, replay backtest 3 years, track R, 2–6 months. 3 Consistency: fix problems with data, keep 1–2 core models in a playbook. 4 Scaling: raise size 20–30% at a time; after a big trade, go smaller; 1–2 years. 5 Professional: 3–5 proven models.','一、新手：小資金或模擬盤，一個市場一種方法，每筆風險 ≤1%（最好 0.5%），盤前計劃、盤中記錄、盤後對比，練 2 至 4 週以上。二、發展：每個 setup 寫規則，用回放回測三年，追蹤 R，2 至 6 個月。三、一致：用數據解決問題，保留一兩個核心模型寫成手冊。四、放大：每次加倉兩三成，大倉之後下一單要減；1 至 2 年。五、專業：3 至 5 個穩定模型。','This page\'s 4-week plan is stage 1.','本頁四週計劃即第一階段。','good']];
+$('#v1Body').innerHTML=TEN.map(r=>`<tr><td><b>${r[0]}</b><br><a class="ts" href="${V1}${r[1]}s">${Math.floor(r[1]/60)}:${String(r[1]%60).padStart(2,'0')}</a></td><td>${B('<b>'+esc(r[2]).replace('待查證','<span class="todo">待查證</span>')+'</b>','<b>'+esc(r[3]).replace('待查證','<span class="todo">待查證</span>')+'</b>')}</td><td>${B(esc(r[4]),esc(r[5]))}</td><td><span class="flag ${r[8]}" style="display:block;margin:0">${B(esc(r[6]),esc(r[7]))}</span></td></tr>`).join('');
+
+/* drills */
+const valids=[[24,12,5],[30,16,8],[18,9,4],[22,11,6],[28,14,6]];
+const invalid=[{d:[20,18,17],w:['Not contracting: 20%, 18%, 17% are about the same depth.','沒有收縮：20%、18%、17% 深度相若。']},{d:[10,22,6],w:['The second pullback is deeper than the first.','第二次回調比第一次深。']},{d:[22,11,5],down:1,w:['No prior uptrend: the base forms inside a downtrend (Stage 4).','之前沒有升浪：底部在下跌趨勢中形成（第四階段）。']},{d:[25,13,6],vol:[.5,.9,1.5],w:['Volume is expanding into the final contraction instead of drying up.','最後收縮時成交量放大而非萎縮。']}];
+let D={n:0,ok:0,cur:null};
+function drill(){const r=Math.random(),seed=1+Math.floor(Math.random()*9000);let q;
+ if(r<.5){const bad=Math.random()<.5;const v=bad?invalid[Math.floor(Math.random()*invalid.length)]:{d:valids[Math.floor(Math.random()*valids.length)]};
+  const C=vcpChart(v.d,{down:v.down,vol:v.vol},seed);q={type:'valid',ans:bad?'n':'y',C,why:bad?v.w:['Uptrend first, pullbacks '+v.d.join('% → ')+'%, volume drying up.','先有升浪，回調 '+v.d.join('% → ')+'%，成交量萎縮。']};
+  q.opts={vol:true,ma:[21]};
+  $('#dQ').innerHTML=B('Is this a valid VCP?','這是有效的 VCP 嗎？');$('#dBtns').innerHTML=`<button data-a="y">${B('Yes','是')}</button><button data-a="n">${B('No','否')}</button>`;
+ }else{const d=valids[Math.floor(Math.random()*valids.length)],C=vcpChart(d,{},seed),ask=Math.random()<.5?'piv':'stp';
+  const items=[{k:'piv',p:C.pivot},{k:'stp',p:C.stop},{k:'x',p:C.lows[0].p}].sort(()=>Math.random()-.5);const L=['A','B','C'];
+  q={type:ask,C,ans:L[items.findIndex(t=>t.k===ask)],why:ask==='piv'?['The pivot is the high of the final, tightest contraction.','Pivot 是最後、最窄收縮區的高位。']:['The stop goes under the low of the final contraction, not under T1.','止蝕放在最後收縮的低位之下，而不是 T1 之下。']};
+  q.opts={vol:true,lines:items.map((t,i)=>({p:t.p,t:L[i]}))};
+  $('#dQ').innerHTML=ask==='piv'?B('Which line is the pivot?','哪條線是 pivot？'):B('Which line is the stop for a pivot breakout?','突破 pivot 時止蝕應放在哪條線？');
+  $('#dBtns').innerHTML=L.map(l=>`<button data-a="${l}">${l}</button>`).join('')}
+ D.cur=q;$('#dFb').innerHTML='';const svg=$('#dSvg');mount(svg,()=>draw(svg,q.C.cs,q.opts));
+ $$('#dBtns button').forEach(b=>b.addEventListener('click',()=>{if(D.cur.done)return;D.cur.done=1;const ok=b.dataset.a===D.cur.ans;D.n++;if(ok)D.ok++;$('#dScore').textContent=D.ok+'/'+D.n;
+  b.style.borderColor=ok?'var(--up)':'var(--dn)';$('#dFb').innerHTML=`<div class="flag ${ok?'good':'bad'}">${ok?B('Correct.','答對。'):B('Not quite.','未對。')} ${B(D.cur.why[0],D.cur.why[1])}</div>`}))}
+$('#dNext').addEventListener('click',drill);drill();
+
+/* quiz */
+const Q=[
+ [['Martin: 731 losses of 940 trades, average loss about 2%, average win about 14%. Expectancy per trade is roughly…','Martin：940 宗輸 731 宗，平均虧損約 2%、平均贏幅約 14%。每宗期望值約為…'],[['−0.8%','−0.8%'],['+1.6%','+1.6%'],['+5%','+5%'],['0%','0%']],1,['0.222 × 14 − 0.778 × 2 ≈ 3.11 − 1.56 ≈ +1.55%.','0.222 × 14 − 0.778 × 2 ≈ +1.55%。']],
+ [['A 25% gain with a 1.5% stop is about how many R?','止蝕 1.5%、升 25%，約等於多少 R？'],[['8R','8R'],['17R','17R'],['25R','25R']],1,['25 ÷ 1.5 ≈ 16.7R. With a 3% stop it would be about 8R.','25 ÷ 1.5 ≈ 16.7R；止蝕 3% 則約 8R。']],
+ [['Which is NOT a Trend Template criterion?','以下哪項不是 Trend Template 條件？'],[['Price above the 150- and 200-day MA','股價在 150 及 200 日線之上'],['50-day MA above the 150- and 200-day','50 日線在 150 及 200 日線之上'],['P/E ratio below 20','市盈率低於 20'],['Within 25% of the 52-week high','距 52 週高位 25% 以內']],2,['The template is about price, moving averages and relative strength. Valuation is not in it.','Trend Template 只看價格、均線和相對強度，不包括估值。']],
+ [["J Law's two selection criteria added in 2026 are…","J Law 2026 年新增的兩項選股條件是…"],[['P/E below 30 and a dividend','市盈率低於 30 及有派息'],['A good-news catalyst with a volume surge, and the sector rising together','好消息帶出放量大升，及同板塊一齊上升'],['Price above $50 and market cap above $10B','股價高於 50 美元及市值逾 100 億']],1,['Earnings beat or raised guidance sparking a high-volume surge; and a sector move.','業績超預期或上調指引帶出放量大升；以及板塊齊升。']],
+ [['Pullbacks of 20%, 18%, 17%. Valid VCP?','回調 20%、18%、17%，是有效 VCP 嗎？'],[['Yes, three contractions','是，三次收縮'],['No, nothing is contracting','不是，沒有收縮'],['Yes, if volume rises','是，只要成交量上升']],1,['Each pullback must be clearly shallower than the last.','每次回調都必須明顯比上次淺。']],
+ [["J Law's final contraction should be within…","J Law 要求最後一次回調在…以內"],[['10%, on low volume','一成以內，成交量很小'],['25%','兩成五'],['Any depth if volume is high','成交量大就不限']],0,['Final pullback within 10%, with very small volume on the down days.','最後一次回調在一成以內，下跌那幾天成交量要很小。']],
+ [['Account $50,000, risk 0.5%, entry $40.00, stop $39.40. How many shares?','戶口 $50,000，風險 0.5%，入市 $40.00，止蝕 $39.40，應買多少股？'],[['250','250'],['416','416'],['625','625'],['1,250','1,250']],1,['Risk $250 ÷ $0.60 a share = 416 shares (rounded down).','風險 $250 ÷ 每股 $0.60 = 416 股（向下取整）。']],
+ [['The stop would be 3.8% below the entry. Martin would usually…','止蝕距入市價 3.8%，Martin 一般會…'],[['Take it with half size','以一半倉位入市'],['Skip it and wait for another entry','放棄，等下一個買點'],['Move the stop to 3%','把止蝕移到 3%']],1,['His cap is half the ADR and 5% at most, but in practice he skips trades needing more than 3%.','他的上限是 ADR 一半、最多 5%，實際上超過 3% 一般不做。']],
+ [["J Law's absolute maximum stop is about…","J Law 的止蝕極限約為…"],[['2%','2%'],['7–8%','七八個點'],['15%','15%']],1,['Ideal 3–5%, limit 7–8%. WuXi at 6.5% was wide but allowed.','理想三至五個點，極限七八個點。藥明生物 6.5% 偏闊但仍可接受。']],
+ [['Martin is buying a pullback 20 minutes after the open. Which chart does he trigger on?','Martin 開市後 20 分鐘做回調，用哪個圖找買點？'],[['1-minute','一分鐘'],['5-minute','五分鐘'],['Daily','日線']],1,['First 5 minutes: 1-min; from 5 minutes to 1 hour: 5-min; after that: 15-min.','頭五分鐘用一分鐘圖，五分鐘至一小時用五分鐘圖，之後用十五分鐘圖。']],
+ [["Martin's first partial sale usually comes…","Martin 第一次部分賣出通常在…"],[['At +1R','+1R'],['At 3R or more, when the 1-hour chart is stretched; about 15% at a time','3R 或以上、一小時圖已遠離均線時，每次約一成半'],['The next day, always','一定是翌日']],1,['In 2025 his big winners\' first sale mostly came after 15R+. The rest trails the daily 9 EMA.','2025 年大單第一批多半 15R 以上才賣，其餘跟日線 9 EMA。']],
+ [['In a VCP, the pivot is…','VCP 的 pivot 是…'],[['The low of T1','T1 的低位'],['The highest price of the final, tightest section','最後、最緊一段的最高價'],['The 50-day MA','50 日線']],1,['You buy as price crosses the top of the final tight area.','股價升穿最後窄幅區頂部時買入。']],
+ [['Qullamaggie calls it a momentum market when…','Qullamaggie 所說的動量市是…'],[['VIX is below 15','VIX 低於 15'],['Nasdaq 10- and 20-day MAs rise and the 10 is above the 20','納指 10、20 日線向上且 10 日在 20 日之上'],['Gold is rising','金價上升']],1,['Otherwise breakouts fail a lot, and sitting in cash is fine.','否則突破失敗率高，空倉也沒問題。']],
+ [['Risk 0.5% with a 1.5% stop. Position size as % of account?','風險 0.5%、止蝕 1.5%，倉位佔戶口多少？'],[['0.75%','0.75%'],['3%','3%'],['About 33%','約 33%'],['100%','100%']],2,['Position % = 0.5 ÷ 1.5 ≈ 33%.','倉位 % = 0.5 ÷ 1.5 ≈ 33%。']],
+ [['Average win 14%, average loss 2%. Break-even win rate?','平均贏 14%、平均輸 2%，打和勝率是？'],[['12.5%','12.5%'],['22%','22%'],['50%','50%']],0,['2 ÷ (14 + 2) = 12.5%.','2 ÷（14 + 2）= 12.5%。']],
+ [['Martin\'s EP entry today is usually…','Martin 現時做 EP 通常…'],[['Buy the 1-minute opening-range high immediately','即買一分鐘開市區間高位'],['Wait for the opening flush, then buy when a 5- or 15-min bar clears the prior bar\'s high','先等開市沽壓，再於五或十五分鐘圖升穿前一根高位才買'],['Buy at the previous close','以前收市價買入']],1,['2025 had many opening false breakouts; reclaiming after breaking the opening-range low worked better.','2025 年開市假突破多；先跌穿開市區間低位再收復的成功率更高。']]];
+let qi=0,qs=0,qa=false;
+function quiz(){if(qi>=Q.length){$('#qMeta').textContent=`${qs}/${Q.length}`;$('#quiz').innerHTML=`<p class="big">${qs}/${Q.length}</p><p>${qs>=13?B('Strong. Move on to paper trading.','很好，可以開始模擬交易。'):B('Review the modules you missed, then retry.','重溫答錯的單元再試。')}</p><button class="pri" id="qR">${B('Restart','重新開始')}</button>`;$('#qR').addEventListener('click',()=>{qi=0;qs=0;quiz()});return}
+ const q=Q[qi];qa=false;$('#qMeta').textContent=`${qi+1}/${Q.length} · ${qs}`;
+ $('#quiz').innerHTML=`<p style="font-weight:600">${B(q[0][0],q[0][1])}</p><div class="opts">${q[1].map((o,i)=>`<button data-i="${i}">${B(o[0],o[1])}</button>`).join('')}</div><div id="qFb"></div>`;
+ $$('#quiz .opts button').forEach(b=>b.addEventListener('click',()=>{if(qa)return;qa=true;const i=+b.dataset.i,ok=i===q[2];if(ok)qs++;
+  $$('#quiz .opts button')[q[2]].classList.add('r');if(!ok)b.classList.add('x');
+  $('#qFb').innerHTML=`<div class="flag ${ok?'good':'bad'}">${B(q[3][0],q[3][1])}</div><div class="row" style="margin-top:10px"><button class="pri" id="qN">${B('Next','下一題')}</button></div>`;$('#qN').addEventListener('click',()=>{qi++;quiz()})}))}
+quiz();
+
+/* flashcards */
+let F=[['R-multiple','風險倍數','Profit or loss divided by the initial risk. A $600 gain on $200 risk is +3R.','盈虧除以原始風險。冒 $200 風險賺 $600 即 +3R。'],['VCP','波動收縮形態','A base where each pullback is shallower and volume dries up, ending in a tight pivot. J Law: first 20–35%, final within 10%.','每次回調更淺、成交量萎縮，最後形成窄幅 pivot 的底部。J Law：首次兩成至三成五，最後一成以內。'],['Pivot','突破點','The highest price in the final, tightest section of the base.','底部最後、最緊一段的最高價。'],['Multi-advantage entry','多重優勢進場點',"J Law's pullback buy: first low-volume retest of the breakout level where the 10/20-day MA also supports.",'J Law 的回踩買法：突破後首次縮量回到突破位，且有 10／20 日線承托。'],['Trend Template','趨勢模板',"Minervini's 8 checks for a Stage 2 uptrend: MAs, 52-week range, RS.",'Minervini 判斷第二階段升浪的 8 項檢查：均線、52 週區間、相對強度。'],['ADR %','平均每日波幅','Average daily range: mean of (high ÷ low − 1) over 14–20 days. Martin wants 5%+.','平均每日波幅：14 至 20 日（最高 ÷ 最低 − 1）的平均。Martin 要 5% 以上。'],['Dollar volume','成交額','Price × shares traded. Martin wants about $100M a day for his list.','股價 × 成交股數。Martin 名單一般要每日約 1 億美元。'],['AVWAP','錨定成交量加權平均價','VWAP started from a chosen bar. Martin anchors it on the base\'s highest bar or a huge-volume gap day.','由指定 K 線開始計算的 VWAP。Martin 錨在整理區最高 K 線或巨量跳空日。'],['Inside day','內包日',"A day whose high and low both sit inside the prior day's range: a sign of tightening before Martin's breakouts.",'當日高低點都在前一日範圍內，是 Martin 突破前收窄的訊號。'],['EP (Episodic Pivot)','事件性轉折','A gap on news such as earnings that can start a new trend.','因業績等消息跳空，可展開新趨勢。'],['ORH','開市區間高位','Opening range high: the high of the first 1-, 5- or 60-minute bar.','開市首根一、五或六十分鐘 K 線的高位。'],['LOD','當日低位','Low of day: the stop for 60–70% of Martin\'s trades and Qullamaggie\'s default.','當日低位：Martin 六七成交易及 Qullamaggie 的預設止蝕位。'],['Sell into strength','趁強賣','Sell while price is rising: at resistance, at a multiple of risk, or when far above the 9 EMA.','在上升時賣：到阻力位、賺到風險數倍，或遠離 9 EMA 時。'],['Sell into weakness','趁弱賣','Hold until price breaks a line, such as the 10-day MA or daily 9 EMA.','不跌破某條線（如 10 日線或日線 9 EMA）就一直持有。'],['Distribution day','派發日',"A heavy-volume down day in the index. J Law: four within 2–4 weeks is a warning.",'指數放量下跌的一天。J Law：兩至四週內四天就要警惕。'],['Momentum market','動量市','Qullamaggie: Nasdaq 10- and 20-day MAs rising with the 10 above the 20.','Qullamaggie：納指 10、20 日線向上且 10 日在 20 日之上。'],['Expectancy','期望值','Average result per trade: win% × avg win − loss% × avg loss.','每宗平均結果：勝率 × 平均贏 − 敗率 × 平均輸。'],['Drawdown','回撤',"Fall from the account's peak. Martin's December 2025: 26.6%.",'戶口由高峰回落的幅度。Martin 2025 年 12 月：26.6%。']],fi=0;
+function fc(){const c=F[fi];$('#flash').classList.remove('on');$('#fF').innerHTML=`<span class="en">${esc(c[0])}</span><span class="zh">${esc(c[1])}</span>`;$('#fB').innerHTML=`<p class="blk">${B(esc(c[2]),esc(c[3]))}</p>`;$('#fMeta').textContent=`${fi+1}/${F.length}`}
+$('#flash').addEventListener('click',()=>$('#flash').classList.toggle('on'));
+$('#flash').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#flash').classList.toggle('on')}if(e.key==='ArrowRight'){fi=(fi+1)%F.length;fc()}if(e.key==='ArrowLeft'){fi=(fi-1+F.length)%F.length;fc()}});
+$('#fNext').addEventListener('click',()=>{fi=(fi+1)%F.length;fc()});$('#fPrev').addEventListener('click',()=>{fi=(fi-1+F.length)%F.length;fc()});
+$('#fShuf').addEventListener('click',()=>{F=F.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);fi=0;fc()});fc();
+
+/* checklist */
+const CK=[['My recent trades are not a string of stop-outs','我最近沒有接連被止蝕'],['Index above a rising 9/21 EMA (or Nasdaq 10-day above a rising 20-day)','指數在上升的 9／21 EMA 之上（或納指 10 日線在上升的 20 日線之上）'],['Stock in an uptrend (Trend Template or 50 > 200-day, both rising) or a top 1–2% mover over 1/3/6 months','股票處於升勢（Trend Template 或 50 > 200 日線且向上），或 1／3／6 個月升幅頭 1 至 2%'],['ADR 5%+ and enough dollar volume to get in and out','ADR 5% 以上，成交額足夠進出'],['I can name the setup: VCP, multi-advantage pullback, Pullback, Breakout or EP','能說出 setup：VCP、多重優勢回踩、回調、突破或 EP'],['VCP: pullbacks shallower, final within 10% on low volume. Pullback: several supports stacked','VCP：回調變淺、最後一成以內且縮量；回調：多重支持交匯'],['Entry trigger written: pivot, prior-bar high, prior-day high or ORH','已寫下觸發點：pivot、前 K 高位、前日高位或開市區間高位'],['Stop written and within my limit (Martin skips over 3%; J Law max 7–8%; Qullamaggie no wider than ATR)','已寫下止蝕且在上限內（Martin 超過 3% 不做；J Law 最多七八個點；Qullamaggie 不闊過 ATR）'],['Shares calculated from risk (about 0.3–0.5% of the account)','已按風險（約戶口 0.3% 至 0.5%）計算股數'],['Exit plan written, and no earnings in the next ~3 days unless this is an EP','已寫出市計劃；未來約三日沒有業績公佈（EP 除外）']];
+function ck(){$('#chk').innerHTML=CK.map((c,i)=>`<li><label><input type="checkbox" data-c="${i}" ${S.check[i]?'checked':''}><span>${B(c[0],c[1])}</span></label></li>`).join('');
+ const n=CK.filter((_,i)=>S.check[i]).length;$('#cMeta').innerHTML=n===CK.length?`<b style="color:var(--up)">${B('Ready 10/10','準備就緒 10/10')}</b>`:`${n}/${CK.length}`;
+ $$('#chk input').forEach(x=>x.addEventListener('change',()=>{S.check[x.dataset.c]=x.checked;save();ck()}))}
+$('#cReset').addEventListener('click',()=>{S.check={};save();ck()});ck();
+
+/* journal */
+if(!Array.isArray(S.journal))S.journal=[{d:'2026-10-02',t:'ABCD',s:'VCP',e:52,st:51.2,x:55.6,sm:1},{d:'2026-10-06',t:'EFGH',s:'Breakout',e:31.5,st:30.9,x:30.9,sm:1},{d:'2026-10-09',t:'IJKL',s:'Pullback',e:78,st:77.1,x:77.1,sm:1},{d:'2026-10-14',t:'MNOP',s:'EP',e:24,st:23.4,x:28.2,sm:1},{d:'2026-10-20',t:'QRST',s:'Pullback',e:105,st:103.6,x:'',sm:1}];
+const Rof=j=>j.x===''||j.x==null||isNaN(+j.x)?null:(j.x-j.e)/(j.e-j.st);
+function jr(){const J=S.journal;$('#jBody').innerHTML=J.length?J.map((j,i)=>{const r=Rof(j);return`<tr><td>${esc(j.d)}</td><td><b>${esc(j.t)}</b>${j.sm?' <span class="note">sample</span>':''}</td><td>${esc(j.s)}</td><td class="num">${f2(j.e)}</td><td class="num">${f2(j.st)}</td><td class="num">${r===null?'open':f2(j.x)}</td><td class="num" style="color:${r===null?'inherit':r>=0?'var(--up)':'var(--dn)'};font-weight:700">${r===null?'—':(r>=0?'+':'−')+f2(Math.abs(r),1)+'R'}</td><td><button data-del="${i}" aria-label="Delete row" style="min-height:36px;padding:0 10px">×</button></td></tr>`}).join(''):`<tr><td colspan="8" class="note">${B('No trades yet. Add your first paper trade above.','暫無交易，請在上方加入第一宗模擬交易。')}</td></tr>`;
+ const cl=J.map(Rof).filter(r=>r!==null),w=cl.filter(r=>r>0),l=cl.filter(r=>r<=0),avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:0;
+ $('#jStats').innerHTML=[[B('Closed trades','已平倉'),cl.length],[B('Win rate','勝率'),cl.length?f2(w.length/cl.length*100,0)+'%':'—'],[B('Avg win','平均贏'),w.length?'+'+f2(avg(w),1)+'R':'—'],[B('Avg loss','平均輸'),l.length?f2(avg(l),1)+'R':'—'],[B('Expectancy','期望值'),cl.length?(avg(cl)>=0?'+':'')+f2(avg(cl))+'R':'—'],[B('Total','總計'),cl.length?(cl.reduce((s,v)=>s+v,0)>=0?'+':'')+f2(cl.reduce((s,v)=>s+v,0),1)+'R':'—']].map(s=>`<div><div class="note">${s[0]}</div><div style="font:800 22px/1.2 Archivo,sans-serif;white-space:nowrap">${s[1]}</div></div>`).join('');
+ $('#jSample').style.display=J.some(j=>j.sm)?'':'none';
+ $$('[data-del]').forEach(b=>b.addEventListener('click',()=>{S.journal.splice(+b.dataset.del,1);save();jr()}))}
+$('#jD').value=new Date().toISOString().slice(0,10);
+$('#jAdd').addEventListener('click',()=>{const e=num('#jE'),st=num('#jSt'),xv=$('#jX').value,t=$('#jT').value.trim().toUpperCase();
+ if(!t||!(e>0)||!(st>0)||st>=e){$('#jErr').innerHTML=`<div class="flag bad">${B('Need a ticker, an entry, and a stop below the entry.','請填代號、入市價，以及低於入市價的止蝕。')}</div>`;return}
+ $('#jErr').innerHTML='';S.journal.push({d:$('#jD').value,t,s:$('#jS').value,e,st,x:xv===''?'':parseFloat(xv)});save();jr();['#jT','#jE','#jSt','#jX'].forEach(s=>$(s).value='')});
+$('#jClear').addEventListener('click',()=>{S.journal=S.journal.filter(j=>!j.sm);save();jr()});
+$('#jCopy').addEventListener('click',()=>{const csv=['date,ticker,setup,entry,stop,exit,R',...S.journal.map(j=>{const r=Rof(j);return[j.d,j.t,j.s,j.e,j.st,j.x,r===null?'':r.toFixed(2)].join(',')})].join('\n');
+ try{navigator.clipboard.writeText(csv).then(()=>$('#jMsg').textContent='Copied 已複製',()=>$('#jMsg').textContent='Copy blocked 無法複製')}catch(e){$('#jMsg').textContent='Copy blocked 無法複製'}});
+jr();
+
+/* notes and chapters */
+const G=[
+ ['g1',V2+'130s','V2 2:10',"J Law's two extra 2026 selection criteria",'J Law 2026 年新增兩項選股條件','A good-news catalyst (earnings beat, raised guidance) that sparks a high-volume surge; and the same sector rising together.','有業績超預期、上調指引等好消息帶出放量大升；以及同板塊一齊上升。'],
+ ['g2',V2+'194s','V2 3:14','Why the pullback buy beats the breakout buy','回踩買入為何勝過突破買入','About half of VCP breakouts retest the pivot. Buying the first low-volume retest where the 10/20-day MA also supports lifts his win rate from about 20% to 40–50%.','約一半 VCP 突破會回踩 pivot。在首次縮量回踩、又有 10／20 日線承托時買，勝率由約兩成升至四五成。'],
+ ['g3',V2+'221s','V2 3:41',"Where J Law puts the stop and how he sizes",'J Law 的止蝕與倉位','Breakout: under the final consolidation low. Pullback: under the stacked supports, with a little room. Ideal 3–5%, limit 7–8%. Risk about 0.3% of the account per trade.','突破買：最後整理段低點之下；回踩買：多重支持之下，留少少空間。理想三至五個點，極限七八個點。每筆風險約戶口千分之三。'],
+ ['g4',V2+'312s','V2 5:12','Selling at the prior high and in parabolic moves','到前高及拋物線時如何賣','Ran straight up: trim at resistance. Built a VCP under resistance: hold for the breakout. Parabolic: sell gradually; a gap down or trendline break means scale out.','一口氣衝上來：碰阻力先減。在阻力下先走出 VCP：拿著等突破。拋物線：慢慢賣；跳空大跌或跌破上升趨勢線就分批走。'],
+ ['g5',V3+'178s','V3 2:58',"Martin's three daily pullback conditions",'Martin 回調的三項日線條件','(1) Uptrend: 9 > 21 > 50 EMA, all rising. (2) Early: the first pullback after a breakout from a higher-low base. (3) Deep enough: at least back to the daily 9 EMA.','（一）趨勢向上：9 > 21 > 50 EMA 且向上。（二）位置要早：低點上移的整理區突破後第一次回調。（三）回調到位：至少回到日線 9 EMA。'],
+ ['g6',V3+'386s','V3 6:26','When the stop is not at the day\'s low','止蝕不放當日低位的情況','If the day\'s low is too far, the low of the trigger bar or the bar before it. Cap: half the ADR and 5% at most; in practice over 3% means skip.','當日低位太遠，就改放觸發 K 線或前一根的低位。上限是 ADR 一半、最多 5%；實際上超過 3% 就不做。'],
+ ['g7',V3+'668s','V3 11:08','His exact trade-less signals','他減少交易的具體訊號','Stops piling up → lower risk, often a 1–2 day break. QQQ and IWM vs a rising 9/21 EMA; no heavy buying after weeks up without a pullback. Watchlist names dropping from strong (above 50 EMA above 150 EMA).','接連止蝕 → 調低風險，常停一兩天。看 QQQ、IWM 是否在上升的 9／21 EMA 之上；連升數週無回調就不大量開倉。觀察名單由強檔（50 EMA 之上且 50 在 150 之上）掉落的增加。']];
+$('#gaps').innerHTML=G.map(g=>`<div class="card"><h3>${B(g[3],g[4])} <a class="ts" href="${g[1]}">${g[2]}</a></h3><p>${B(g[5],g[6])}</p><label class="note" for="${g[0]}" style="display:block;margin-bottom:4px">${B('My notes','我的筆記')}</label><textarea id="${g[0]}"></textarea></div>`).join('');
+G.forEach(g=>{const t=$('#'+g[0]);t.value=S.notes[g[0]]||'';t.addEventListener('input',()=>{S.notes[g[0]]=t.value;save()})});
+const ch1=[['0:27','#10 Christian: breakout'],['3:38','#9 比特浪浪: six stages'],['8:14','#8 Minervini: SEPA, VCP'],['12:03','#7 BTC pyramiding'],['15:55','#6 MACD triple divergence'],['18:50','#5 Flight: capitulation bounce'],['21:14','#4 Four Stochastics'],['24:39','#3 Larry Williams: outside bar'],['29:35','#2 Alex: parabolic short'],['33:10','#1 Trader stages']];
+const ch2=[['0:00','Teacher turned trader, 1,499% in two years'],['0:38','Win rate 45–50%, wins 10%+, losses 4–5%'],['0:56','Logic: buy after sellers exhaust'],['1:21','Step 1 selection'],['2:10','Two extra 2026 criteria'],['2:20','Step 2 pattern'],['2:41','Measure pullbacks with software'],['3:00','Step 3 breakout buy'],['3:14','Pullback buy'],['3:41','Step 4 stop and sizing'],['4:18','Contest account'],['4:42','Step 5 exits'],['5:12','Prior highs and parabolic moves'],['5:30','When to trade less'],['5:44','WuXi Biologics'],['6:27','Super Micro'],['6:57',"Wife's trade"]];
+const ch3=[['0:00','940 trades, 731 losses'],['0:38','Gains unpredictable, losses predefined'],['0:58','R accounting'],['1:18','EMA, AVWAP, dollar volume, ADR'],['1:51','Scanners'],['2:40','Pullback: why and conditions'],['3:58','Pullback entry'],['4:33','Breakout'],['5:33','EP'],['6:21','Stops'],['6:51','Position sizing'],['7:24','Exits'],['8:27','AMPX'],['9:27','SOFI'],['10:03','PL'],['10:53','IONQ'],['11:08','When to trade less'],['11:50','December drawdown']];
+const sec=t=>{const [m,s]=t.split(':');return +m*60+ +s};
+const chl=(a,base)=>a.map(c=>`<li><a class="ts" href="${base}${sec(c[0])}s">${c[0]}</a> ${esc(c[1])}</li>`).join('');
+$('#ch1').innerHTML=chl(ch1,V1);$('#ch2').innerHTML=chl(ch2,V2);$('#ch3').innerHTML=chl(ch3,V3);
+
+/* progress */
+const MODS=['m0','m1','m2','m3','m4','m5','m6'];
+function pg(){$$('[data-done]').forEach(x=>x.checked=!!S.done[x.dataset.done]);const n=MODS.filter(m=>S.done[m]).length;$('#progTxt').textContent=n+'/7';$('#progBar').style.width=(n/7*100)+'%';$$('#nav a[data-m]').forEach(a=>a.classList.toggle('ok',!!S.done[a.dataset.m]))}
+$$('[data-done]').forEach(x=>x.addEventListener('change',()=>{S.done[x.dataset.done]=x.checked;save();pg()}));pg();
+$$('table.stack').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(th=>(th.querySelector('.en')||th).textContent.trim());t.querySelectorAll('tbody tr').forEach(tr=>{let i=0;[...tr.children].forEach(td=>{td.dataset.l=hs[i]||'';i+=td.colSpan||1})})});
+}
+</script>
+</body>
+</html>
