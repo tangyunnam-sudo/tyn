@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECON1220 Mastery Studio (Chapters 7–11 + Final Exam Arena)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cuhk-purple: #4B2E83;
+      --cuhk-purple-dark: #331d5c;
+      --cuhk-gold: #C59B27;
+      --cuhk-gold-light: #f3e8c8;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    /* Language Visibility Rules */
+    body.lang-en .zh { display: none !important; }
+    body.lang-zh .en { display: none !important; }
+
+    /* Scaffold Mode Rules */
+    body.mode-exam .foundation-only { display: none !important; }
+    body.mode-foundation .exam-only-badge { opacity: 0.85; }
+
+    /* Custom Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #4B2E83;
+      border: 3px solid #C59B27;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #4B2E83;
+      border: 3px solid #C59B27;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body class="lang-bilingual mode-foundation min-h-screen flex flex-col antialiased">
+
+  <!-- =====================================================================
+       TOP HEADER: CUHK PURPLE & GOLD + DOWNLOAD BUTTON + GLOBAL CONTROLS
+  ====================================================================== -->
+  <header class="bg-[#4B2E83] text-white sticky top-0 z-40 shadow-xl border-b-4 border-[#C59B27]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Brand & Title -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 text-xs font-black uppercase tracking-wider bg-[#C59B27] text-slate-950 rounded-full">
+              CUHK ECON1220 • Prof. Kwong
+            </span>
+            <span class="px-2.5 py-0.5 text-xs font-bold bg-white/15 text-purple-100 rounded-full">
+              Chapters 7–11 Complete Edition
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-black tracking-tight text-white">
+            <span class="en">ECON1220 Mastery Studio</span>
+            <span class="zh text-[#f3e8c8] block sm:inline sm:ml-2">經濟學期末滿分特訓室（第7至11章）</span>
+          </h1>
+        </div>
+
+        <!-- Global Controls: Download + Language + Scaffold Mode -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Prominent Download Complete HTML Button -->
+          <button onclick="downloadCompleteHTML()" class="px-3.5 py-2 rounded-xl bg-[#C59B27] hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-md transition flex items-center gap-1.5">
+            <span>⬇️</span>
+            <span>Download Complete HTML (.html)</span>
+          </button>
+
+          <!-- Language Switcher -->
+          <div class="flex bg-[#331d5c] p-1 rounded-xl border border-purple-400/30 text-xs font-bold">
+            <button id="btn-lang-bilingual" onclick="setLanguage('bilingual')" class="px-2.5 py-1.5 rounded-lg bg-white text-[#4B2E83] shadow">
+              Bilingual (EN + 廣東話)
+            </button>
+            <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1.5 rounded-lg text-purple-200 hover:text-white">
+              English Only
+            </button>
+            <button id="btn-lang-zh" onclick="setLanguage('zh')" class="px-2.5 py-1.5 rounded-lg text-purple-200 hover:text-white">
+              廣東話 Only
+            </button>
+          </div>
+
+          <!-- Scaffold Mode Switcher -->
+          <div class="flex bg-[#331d5c] p-1 rounded-xl border border-purple-400/30 text-xs font-bold">
+            <button id="btn-mode-foundation" onclick="setScaffoldMode('foundation')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 shadow">
+              🌱 Foundation Mode
+            </button>
+            <button id="btn-mode-exam" onclick="setScaffoldMode('exam')" class="px-2.5 py-1.5 rounded-lg text-purple-200 hover:text-white">
+              🔥 Exam-Crunch Mode
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mastery Progress Strip -->
+      <div class="mt-3 bg-[#331d5c]/90 rounded-xl px-3.5 py-2 border border-purple-400/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 font-bold text-purple-100">
+          <span>🎓 Overall Course Mastery 總進度:</span>
+          <span id="global-pct" class="text-[#C59B27] font-black text-sm">0%</span>
+          <span id="global-counts" class="text-purple-300 font-medium hidden md:inline"></span>
+        </div>
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <div class="w-full bg-purple-950 rounded-full h-2 overflow-hidden">
+            <div id="global-bar" class="bg-gradient-to-r from-[#C59B27] to-emerald-400 h-2 rounded-full transition-all duration-500" style="width:0%"></div>
+          </div>
+          <button onclick="openResetModal()" class="text-purple-300 hover:text-rose-300 underline shrink-0 font-semibold">
+            Reset 重設
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 Top-Level Navigation Tabs -->
+    <nav class="bg-[#331d5c] border-t border-purple-700/60 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex space-x-1.5 min-w-max">
+        <button onclick="selectTab('ch7')" id="tab-ch7" class="top-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-[#C59B27] text-slate-950 shadow">
+          1. Ch. 7: <span class="en">Work Incentives</span> <span class="zh">工作誘因</span>
+        </button>
+        <button onclick="selectTab('ch8')" id="tab-ch8" class="top-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-purple-100 hover:bg-purple-800">
+          2. Ch. 8: <span class="en">Market Intervention</span> <span class="zh">市場干預</span>
+        </button>
+        <button onclick="selectTab('ch9')" id="tab-ch9" class="top-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-purple-100 hover:bg-purple-800">
+          3. Ch. 9: <span class="en">Asset Prices &amp; EMH</span> <span class="zh">資產價格與效率市場</span>
+        </button>
+        <button onclick="selectTab('ch10')" id="tab-ch10" class="top-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-purple-100 hover:bg-purple-800">
+          4. Ch. 10: <span class="en">Investment Portfolios</span> <span class="zh">投資組合與風險</span>
+        </button>
+        <button onclick="selectTab('ch11')" id="tab-ch11" class="top-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-purple-100 hover:bg-purple-800">
+          5. Ch. 11: <span class="en">Current Affairs &amp; Review</span> <span class="zh">時事與總複習</span>
+        </button>
+        <button onclick="selectTab('spelling')" id="tab-spelling" class="top-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-emerald-300 border border-emerald-400/40 hover:bg-emerald-500/20">
+          6. <span class="en">Global Spelling Lab (55)</span> <span class="zh">串字特訓</span>
+        </button>
+        <button onclick="selectTab('arena')" id="tab-arena" class="top-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-amber-300 border border-amber-400/40 hover:bg-amber-500/20">
+          7. <span class="en">Final Exam Arena</span> <span class="zh">終極模擬試場</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       MAIN WORKSPACE
+  ====================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- Chapter Workspace (Tabs 1–5) -->
+    <div id="chapter-view" class="space-y-5">
+      <!-- Chapter Banner + 5 Sub-Tabs -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <span id="ch-badge" class="px-2.5 py-0.5 text-xs font-extrabold uppercase bg-purple-100 text-[#4B2E83] rounded-full"></span>
+            <h2 id="ch-title" class="text-xl sm:text-2xl font-black text-slate-900 mt-1.5"></h2>
+            <p id="ch-desc" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <div id="ch-progress-badge" class="px-3.5 py-2 rounded-xl bg-purple-50 border border-purple-200 text-xs font-extrabold text-[#4B2E83] self-start md:self-auto">
+            Chapter Mastery: 0%
+          </div>
+        </div>
+
+        <!-- 5 Structured Sub-Tabs -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-4">
+          <button onclick="selectSubTab('flow')" id="sub-flow" class="sub-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-[#4B2E83] text-white shadow text-center">
+            1. 🗺️ <span class="en">Logical Flow Map</span> <span class="zh">邏輯推演圖</span>
+          </button>
+          <button onclick="selectSubTab('sim')" id="sub-sim" class="sub-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-purple-50 text-center">
+            2. ⚡ <span class="en">Interactive Simulator</span> <span class="zh">互動模擬器</span>
+          </button>
+          <button onclick="selectSubTab('practice')" id="sub-practice" class="sub-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-purple-50 text-center">
+            3. 📝 <span class="en">Practice Lab (20 Qs)</span> <span class="zh">分層實戰題庫</span>
+          </button>
+          <button onclick="selectSubTab('spell')" id="sub-spell" class="sub-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-purple-50 text-center">
+            4. 🔤 <span class="en">Chapter Spelling (11)</span> <span class="zh">本章串字</span>
+          </button>
+          <button onclick="selectSubTab('teach')" id="sub-teach" class="sub-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-purple-50 text-center col-span-2 sm:col-span-1">
+            5. 🎤 <span class="en">Teach-It-Back</span> <span class="zh">費曼討論題</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Sub-Tab Content -->
+      <div id="subtab-body"></div>
+    </div>
+
+    <!-- Global Spelling Lab View (Tab 6) -->
+    <div id="spelling-view" class="hidden"></div>
+
+    <!-- Final Exam Arena View (Tab 7) -->
+    <div id="arena-view" class="hidden"></div>
+  </main>
+
+  <!-- Quick Glossary Peek Modal -->
+  <div id="glossary-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-[#4B2E83] text-white flex items-center justify-between border-b-2 border-[#C59B27]">
+        <div>
+          <h3 class="text-base sm:text-lg font-black"><span class="en">Quick Glossary Peek (55 ECON1220 Terms)</span> <span class="zh text-[#f3e8c8] ml-1">經濟學詞彙速覽表</span></h3>
+          <p class="text-xs text-purple-200">Click 🔊 to hear pronunciation. Study definitions before spelling blind!</p>
+        </div>
+        <button onclick="closeGlossary()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">✕ Close</button>
+      </div>
+      <div id="glossary-body" class="p-4 overflow-y-auto space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (No native confirm/alert) -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <h3 class="text-lg font-black text-slate-900">Reset All Saved Progress? 重設所有進度？</h3>
+      <p class="text-sm text-slate-600">This will clear your mastered steps, quiz answers, spelling streaks, and Feynman checkmarks stored in this browser.</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">Cancel 取消</button>
+        <button onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Confirm Reset 確定重設</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-[#C59B27] text-xs sm:text-sm font-bold"></div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: COMPLETE CURRICULUM DATA, SIMULATORS & ENGINES
+  ====================================================================== -->
+  <script>
+    /* -------------------------------------------------------------------
+       1. DOWNLOAD COMPLETE HTML FUNCTION
+    -------------------------------------------------------------------- */
+    function downloadCompleteHTML() {
+      try {
+        const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "ECON1220_Mastery_Studio_Ch7_to_Ch11.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("✅ Downloaded ECON1220_Mastery_Studio_Ch7_to_Ch11.html!");
+      } catch (e) {
+        showToast("⚠️ Download blocked by browser preview. Use Ctrl+S / Cmd+S to save.");
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 3500);
+    }
+
+    /* -------------------------------------------------------------------
+       2. SPELLING LAB DATA (11 TERMS PER CHAPTER = 55 TERMS TOTAL)
+    -------------------------------------------------------------------- */
+    const SPELLING_TERMS = [
+      // Chapter 7 (11 terms)
+      { id:"s01", ch:"ch7", term:"incentive compatibility", zh:"誘因相容", defEn:"Condition ensuring the agent works in the interest of the principal.", defZh:"確保代理人（員工）按委託人（老細）利益行事嘅條件。", hint:"The Principal-Agent problem requires satisfying the ________ condition." },
+      { id:"s02", ch:"ch7", term:"hidden action", zh:"隱藏行動", defEn:"When the worker's actual effort cannot be directly observed by the boss.", defZh:"老細無法直接觀察到員工實際努力程度嘅問題。", hint:"Unobservable worker effort creates a ________ problem." },
+      { id:"s03", ch:"ch7", term:"principal-agent", zh:"委託代理", defEn:"Relationship where a boss (principal) hires a worker (agent) to act on their behalf.", defZh:"老細（委託人）聘請員工（代理人）代為工作嘅關係。", hint:"Aligning worker and owner goals solves the ________ problem." },
+      { id:"s04", ch:"ch7", term:"high-power incentive", zh:"高強度誘因", defEn:"A pay scheme where the variable commission rate x% is large.", defZh:"浮動佣金比率 x% 非常高嘅薪酬制度。", hint:"Property agents are paid under a ________ scheme with high x%." },
+      { id:"s05", ch:"ch7", term:"stock option", zh:"認股權", defEn:"A coupon allowing the holder to buy company shares at a specified price.", defZh:"容許持有人按指定價格買入公司股票嘅優惠券。", hint:"Start-ups motivate engineers and CEOs using a ________ plan." },
+      { id:"s06", ch:"ch7", term:"assessment review", zh:"績效評估", defEn:"Periodic supervisor evaluation based on specified criteria in non-profits.", defZh:"非牟利機構（如中大）由上司按指定表現標準定期進行嘅評核。", hint:"CUHK uses periodic ________ of teaching, research, and admin service." },
+      { id:"s07", ch:"ch7", term:"risk absorption", zh:"風險承擔", defEn:"Workers bearing monthly income fluctuations caused by uncontrollable external factors.", defZh:"員工被迫承擔受外在不可控因素影響而產生嘅收入波動。", hint:"A very high x% forces workers into heavy ________." },
+      { id:"s08", ch:"ch7", term:"pareto optimality", zh:"柏拉圖最優", defEn:"Resource allocation where no one can be made better off without hurting another.", defZh:"無法喺唔損害其他人嘅情況下令任何人變得更好嘅配置狀態。", hint:"Reducing x% to provide income stability can improve ________." },
+      { id:"s09", ch:"ch7", term:"ratchet effect", zh:"棘輪效應", defEn:"Holding back effort initially because revealing high output tempts the boss to raise the bar.", defZh:"員工開頭留力，避免暴露真實生產力後被老細提高未來要求。", hint:"Because of the ________, workers increase effort gradually." },
+      { id:"s10", ch:"ch7", term:"multi-task bias", zh:"多任務偏差", defEn:"Focusing only on rewarded measurable tasks while neglecting unrewarded vital tasks.", defZh:"只專注有獎賞嘅易量度任務而忽略其他同樣重要但無獎賞嘅任務。", hint:"Paying teachers only for public exam grades causes ________." },
+      { id:"s11", ch:"ch7", term:"subjective perception", zh:"主觀認知", defEn:"How monetary pay alters self-view and social view of altruistic acts.", defZh:"金錢報酬改變自己同別人對原本出於善心行為嘅睇法。", hint:"Paying blood donors backfires because it changes their ________." },
+
+      // Chapter 8 (11 terms)
+      { id:"s12", ch:"ch8", term:"interventionist", zh:"干預學派", defEn:"School of thought believing government has the responsibility and capability to fix market failures.", defZh:"認為政府有責任亦有能力干預市場以解決市場失靈嘅學派。", hint:"The ________ school favors taxes and subsidies to restore PO." },
+      { id:"s13", ch:"ch8", term:"laissez-faire", zh:"自由放任學派", defEn:"School of thought arguing market failures are rare and government action is inefficient.", defZh:"主張市場失靈罕見且政府官僚干預效率低落嘅學派。", hint:"The ________ school argues stakeholders can bargain on their own." },
+      { id:"s14", ch:"ch8", term:"market failure", zh:"市場失靈", defEn:"Situations where competitive equilibrium fails to achieve Pareto Optimality.", defZh:"競爭均衡無法達至柏拉圖最優配置嘅情況。", hint:"Natural monopoly and externalities are classic cases of ________." },
+      { id:"s15", ch:"ch8", term:"natural monopoly", zh:"自然壟斷", defEn:"Market dominated by large firms with cost advantages that restrict output and raise prices.", defZh:"由具規模優勢嘅大企業主導、限制產量並抬高價錢嘅市場。", hint:"IS proposes price regulation and merger bans to control a ________." },
+      { id:"s16", ch:"ch8", term:"externality", zh:"外部性", defEn:"Positive or negative spillover effects on third parties not reflected in market prices.", defZh:"未反映喺市場價格入面、影響第三方嘅正面或負面副作用。", hint:"Smoking creates a negative ________ for nearby non-smokers." },
+      { id:"s17", ch:"ch8", term:"collective bargaining", zh:"集體談判", defEn:"Direct negotiation between affected parties to resolve externalities without government.", defZh:"受影響持份者直接協商以解決外部性問題。", hint:"LFS notes smokers and non-smokers can achieve PO via ________." },
+      { id:"s18", ch:"ch8", term:"public goods", zh:"公共物品", defEn:"Essential facilities (street lighting, roads, law enforcement) private firms won't supply.", defZh:"私人企業無誘因提供但社會必需嘅設施（街燈、道路、執法）。", hint:"Law enforcement and street lighting are examples of ________." },
+      { id:"s19", ch:"ch8", term:"lack of information", zh:"資訊不足 / 不對稱", defEn:"When one side of the market knows more than the other, risking consumer exploitation.", defZh:"市場其中一方比另一方掌握更多資訊，令消費者易受騙。", hint:"Food safety and stock disclosures involve ________." },
+      { id:"s20", ch:"ch8", term:"warranty", zh:"保養保證", defEn:"Producer guarantee used under LFS to build reputation and win consumer confidence.", defZh:"自由放任學派下商家為建立聲譽及贏取信心而提供嘅品質保證。", hint:"Producers offer a ________ and quality control to win trust." },
+      { id:"s21", ch:"ch8", term:"inheritance tax", zh:"遺產稅", defEn:"Tax on wealth passed to family members; IS views it as low-distortion, LFS opposes it.", defZh:"對傳承俾家人嘅遺產徵收嘅稅項（IS 支持、LFS 反對）。", hint:"IS argues ________ has very little distortionary effect." },
+      { id:"s22", ch:"ch8", term:"distortionary", zh:"具扭曲性", defEn:"Taxes that destroy incentives to work, study, and invest, slowing economic growth.", defZh:"破壞人工作、讀書同投資誘因並拖慢增長嘅稅收特性。", hint:"LFS opposes heavy income taxes because they are ________." },
+
+      // Chapter 9 (11 terms)
+      { id:"s23", ch:"ch9", term:"tangible asset", zh:"有形資產", defEn:"Physical or financial asset yielding future income (stocks, bonds, property, gold).", defZh:"具有實體或金融憑證嘅資產（股票、債券、物業、黃金）。", hint:"Bonds, real property, and gold are examples of a ________." },
+      { id:"s24", ch:"ch9", term:"intangible asset", zh:"無形資產", defEn:"Non-physical, non-marketable asset with no price quotation (education, skills, networks).", defZh:"無實體、不可轉讓買賣且無公開報價嘅資產（學歷、技能、人脈）。", hint:"Education and personal skills are non-marketable ________." },
+      { id:"s25", ch:"ch9", term:"marketable asset", zh:"可買賣資產", defEn:"Asset whose ownership can be transferred from one investor to another.", defZh:"所有權可以喺投資者之間自由轉讓買賣嘅資產。", hint:"Stocks and mutual funds are publicly listed ________." },
+      { id:"s26", ch:"ch9", term:"time value", zh:"時間價值", defEn:"Key principle of asset valuation: $1 today is worth more than $1 in the future.", defZh:"資產估值核心原則：今日嘅 $1 比將來嘅 $1 更值錢。", hint:"The key to asset valuation is the ________ of future income." },
+      { id:"s27", ch:"ch9", term:"undervalued", zh:"被低估", defEn:"Asset whose market price is below its formula true worth; expected to rise.", defZh:"現時市價低於公式真實價值嘅資產，預期價格將會上升。", hint:"Traders try to buy an ________ stock and wait for its price to rise." },
+      { id:"s28", ch:"ch9", term:"overvalued", zh:"被高估", defEn:"Asset whose market price is above its formula true worth; expected to fall.", defZh:"現時市價高於公式真實價值嘅資產，預期價格將會下跌。", hint:"An ________ asset has a price above its true worth." },
+      { id:"s29", ch:"ch9", term:"efficient market hypothesis", zh:"有效市場假說", defEn:"Theory that asset prices adjust instantly to new info and price changes are unpredictable.", defZh:"認為資產價格瞬間反映新資訊、價格變動無法預測嘅假說。", hint:"Under the ________, every asset is already at its true worth." },
+      { id:"s30", ch:"ch9", term:"random walk", zh:"隨機漫步", defEn:"Hypothesis that asset price changes are random because only unpredictable new info moves prices.", defZh:"因只有不可預測嘅新資訊先會郁動股價而令價格變動呈隨機狀態。", hint:"Because new news is unpredictable, stock prices follow a ________." },
+      { id:"s31", ch:"ch9", term:"trading rules", zh:"交易法則", defEn:"Buy/sell strategies built from historical price charts; ineffective under EMH.", defZh:"根據過去股價圖表制定嘅買賣規則，喺 EMH 下無法賺取超額利潤。", hint:"Historical prices are old info, so chart ________ cannot beat the market." },
+      { id:"s32", ch:"ch9", term:"public information", zh:"公開資訊", defEn:"Media news, analyst reports, and company announcements already absorbed into current prices.", defZh:"傳媒新聞、分析員報告及公司公告，已反映喺現價入面。", hint:"Evidence 2 shows analysts using ________ have no advantage." },
+      { id:"s33", ch:"ch9", term:"insider information", zh:"內幕資訊", defEn:"Private non-public info; Evidence 3 finds results on profiting from it inconclusive.", defZh:"未公開嘅私人內幕消息，實證研究對能否靠佢賺錢無定論。", hint:"Evidence 3 tests whether private ________ yields abnormal profits." },
+
+      // Chapter 10 (11 terms)
+      { id:"s34", ch:"ch10", term:"rate of return", zh:"回報率", defEn:"Total return (capital gain plus income) divided by initial purchase price P.", defZh:"總回報（資本增值加收入）除以買入價 P。", hint:"One-year ________ equals [(P' - P) + d] / P." },
+      { id:"s35", ch:"ch10", term:"capital gain", zh:"資本增值", defEn:"Selling price minus purchase price (P' - P).", defZh:"賣出價減去買入價 (P' - P)。", hint:"Total return equals ________ plus dividend or rental income." },
+      { id:"s36", ch:"ch10", term:"ex ante", zh:"事前（預期）", defEn:"Forward-looking, uncertain future rate of return modeled as a random variable.", defZh:"向前睇、不確定嘅未來預期回報率，視為隨機變數。", hint:"Because P' and d are uncertain, ________ ROR follows a distribution." },
+      { id:"s37", ch:"ch10", term:"ex post", zh:"事後（實際）", defEn:"Backward-looking, actual realized rate of return calculated from past data.", defZh:"向後睇、根據過去實際數據計算出嚟嘅已實現回報率。", hint:"Measuring last year's actual return gives the ________ ROR." },
+      { id:"s38", ch:"ch10", term:"normal distribution", zh:"常態分佈", defEn:"Bell-shaped probability curve completely described by mean and variance.", defZh:"由平均值同方差完全描述嘅鐘形概率分佈曲線。", hint:"Ex ante ROR is assumed to follow a ________." },
+      { id:"s39", ch:"ch10", term:"standard deviation", zh:"標準差", defEn:"Spread of the return distribution formally defined as Risk (σ).", defZh:"回報分佈嘅離散程度，正式定義為「風險 (σ)」。", hint:"The ________ of the return distribution is formally called risk." },
+      { id:"s40", ch:"ch10", term:"variance", zh:"方差", defEn:"Square of standard deviation measuring the spread of outcomes around the mean.", defZh:"標準差嘅平方，量度結果圍繞平均值嘅分散程度。", hint:"A normal distribution is completely described by mean and ________." },
+      { id:"s41", ch:"ch10", term:"portfolio", zh:"投資組合", defEn:"A basket of multiple assets where each asset is assigned a percentage weight.", defZh:"按百分比權重分配資金嘅一籃子資產。", hint:"A ________ mean ROR is the weighted average of individual means." },
+      { id:"s42", ch:"ch10", term:"diversification", zh:"分散投資", defEn:"Holding multiple assets across industries and countries to reduce portfolio risk.", defZh:"將資金分散投資於多間公司、行業及國家以降低組合風險。", hint:"Investing in all available assets achieves full ________." },
+      { id:"s43", ch:"ch10", term:"correlation", zh:"相關性", defEn:"Statistical co-movement between assets; negative correlation maximizes risk reduction.", defZh:"資產之間走勢嘅關聯程度；負相關令分散風險效果最強。", hint:"Diversification is strongest when assets are negatively ________." },
+      { id:"s44", ch:"ch10", term:"no free lunch", zh:"無免費午餐", defEn:"Equilibrium risk-return tradeoff: high return requires high risk, low risk gives low return.", defZh:"均衡狀態下嘅風險回報權衡：高回報必伴隨高風險、低風險只有低回報。", hint:"The Markowitz curve illustrates the ________ hypothesis." },
+
+      // Chapter 11 (11 terms)
+      { id:"s45", ch:"ch11", term:"fertility rate", zh:"生育率", defEn:"Average births per woman (HK fell to 0.73 in 2026 vs 2.1 replacement level).", defZh:"每名女性平均生育子女數目（香港2026年跌至0.73，維持人口需2.1）。", hint:"Rising costs and falling benefits pushed HK's ________ down to 0.73." },
+      { id:"s46", ch:"ch11", term:"aging society", zh:"人口老化社會", defEn:"Demographic shift from low birth rates causing high tax burden and healthcare costs.", defZh:"低生育率導致嘅人口結構老化，帶嚟沉重稅務及醫療開支負擔。", hint:"A shrinking workforce creates an ________ with rising social payments." },
+      { id:"s47", ch:"ch11", term:"creative destruction", zh:"創造性破壞", defEn:"Technological progress creating winners and losers and testing social institutions.", defZh:"科技進步同時產生贏家與輸家並考驗社會制度嘅過程。", hint:"AI progress creates gainers and losers through ________." },
+      { id:"s48", ch:"ch11", term:"institutional resilience", zh:"制度韌性", defEn:"Society's capacity to manage rising tension between tech gainers and displaced losers.", defZh:"社會制度化解科技贏家與失業輸家之間矛盾張力嘅能力。", hint:"Social tension between AI gainers and losers is a test of ________." },
+      { id:"s49", ch:"ch11", term:"inelastic supply", zh:"缺乏彈性嘅供應", defEn:"When housing quantity cannot easily expand despite surging prices due to land limits.", defZh:"因政府土地拍賣及補地價限制而令新樓供應難以大幅增加。", hint:"Government land ownership makes HK housing ________." },
+      { id:"s50", ch:"ch11", term:"land premium", zh:"補地價", defEn:"Payment required by the HK government to redevelop existing land.", defZh:"發展商重建已發展土地時須向香港政府繳付嘅費用。", hint:"Redeveloping land in HK requires approval and payment of ________." },
+      { id:"s51", ch:"ch11", term:"quantitative easing", zh:"量化寬鬆", defEn:"Central bank injecting more paper money into circulation to keep interest rates low.", defZh:"央行向市場投放更多銀紙流通以壓低利率嘅貨幣政策。", hint:"________ keeps interest rates low but inflates asset and goods prices." },
+      { id:"s52", ch:"ch11", term:"asset price inflation", zh:"資產價格通脹", defEn:"Surge in housing and stock prices caused by QE, worsening wealth inequality.", defZh:"量化寬鬆推高樓價同股價，加劇貧富懸殊及住屋負擔問題。", hint:"QE triggers ________, making HK housing unaffordable." },
+      { id:"s53", ch:"ch11", term:"linked exchange rate", zh:"聯繫匯率", defEn:"HK's peg of 1 USD = 7.8 HKD within the 7.75 to 7.85 convertibility band.", defZh:"香港將港元與美元掛鈎於 7.75 至 7.85 區間嘅匯率制度。", hint:"Under the ________ system, HK and US interest rates move together." },
+      { id:"s54", ch:"ch11", term:"interest rate", zh:"利率", defEn:"Cost of borrowing determined by money D&S; used by HKMA to defend the HKD peg.", defZh:"由貨幣供求決定嘅借貸成本；金管局亦透過調節利率捍衛聯匯。", hint:"When US cuts its ________, HKMA must lower HK's rate to keep the peg." },
+      { id:"s55", ch:"ch11", term:"retraining", zh:"再培訓", defEn:"Helping workers displaced by AI acquire new skills for emerging jobs.", defZh:"協助被人工智能取代嘅失業工人學習新技能以轉型新職位。", hint:"Displaced workers need ________ to transition into new AI-era jobs." }
+    ];
+
+    /* -------------------------------------------------------------------
+       3. COMPLETE CURRICULUM DATA FOR CHAPTERS 7–11
+    -------------------------------------------------------------------- */
+    const CHAPTERS = {
+      ch7: {
+        badge: "Chapter 7 • Work Incentives",
+        titleEn: "Work Incentives & Principal-Agent Theory",
+        titleZh: "第七章：工作誘因與委託代理理論",
+        descEn: "Hidden actions, incentive schemes, 4 ways incentives backfire, and the Israeli Kibbutzim puzzle.",
+        descZh: "隱藏行動問題、三大誘因制度、四大反效果（考試重災區），以及以色列集體農莊之謎。",
+        flow: [
+          { id:"c7f1", en:"1. Incentive Definition", zh:"1. 誘因定義", textEn:"Anything motivating effort (money, marks, power, fame, virtues). Economics focuses on MONEY (piece rate, pay raise, bonus, commission).", textZh:"任何推動努力嘅嘢（錢、分數、權力、名譽、美德）。經濟學集中研究「金錢」工具。", nextEn:"Because money motivates effort, bosses want to pay workers based on how hard they work—leading to Step 2.", nextZh:"既然錢可以推動努力，老細自然想按員工努力程度出糧——引發第二步。" },
+          { id:"c7f2", en:"2. Hidden Action & Principal-Agent", zh:"2. 隱藏行動與委託代理問題", textEn:"Boss (Principal) cannot observe worker's (Agent's) effort -> Hidden Action Problem. Principal-Agent Problem requires satisfying Incentive Compatibility.", textZh:"老細（委託人）睇唔到員工（代理人）努力 -> 隱藏行動問題。必須設計滿足「誘因相容條件」嘅制度。", nextEn:"Since effort is hidden, pay must be tied to an observable output indicator—leading to Step 3.", nextZh:"既然努力睇唔到，薪酬必須同可觀察嘅表現指標掛鈎——進入第三步。" },
+          { id:"c7f3", en:"3. Three Incentive Schemes", zh:"3. 三大誘因制度", textEn:"(a) Basic Salary + x% Commission (high x% = high-power); (b) Stock Option Plan (coupon to buy shares at set price; used for CEOs/IT/start-ups); (c) Assessment Review (CUHK/non-profits).", textZh:"(a) 底薪 + x% 佣金（高 x% = 高強度誘因）；(b) 認股權計劃（CEO/IT/初創）；(c) 績效評估（中大等非牟利機構）。", nextEn:"However, designing aggressive pay incentives can trigger unexpected behavioral side effects—leading to Step 4.", nextZh:"然而，設計過激嘅金錢誘因往往會引發意想不到嘅反效果——進入第四步。" },
+          { id:"c7f4", en:"4. Backfire Part I: Risk & Ratchet", zh:"4. 反效果（上）：風險承擔與棘輪效應", textEn:"Risk Absorption: high x% exposes pay to luck/economy; lowering x% improves Pareto Optimality. Ratchet Effect: high output tempts boss to raise the bar, so workers hold back effort initially.", textZh:"風險承擔：x% 太高令人工受運氣/經濟波動影響，調低 x% 更符合 Pareto Optimality。棘輪效應：表現太好會令老細提高要求，員工唯有開頭留力。", nextEn:"Beyond risk and dynamic target-raising, incentives also distort multi-dimensional jobs and intrinsic motives—leading to Step 5.", nextZh:"除咗風險同提高目標，誘因仲會扭曲多任務工種同內在動機——進入第五步。" },
+          { id:"c7f5", en:"5. Backfire Part II: Multi-Task & Perception", zh:"5. 反效果（下）：多任務偏差與主觀認知", textEn:"Multi-Task Bias: rewarding only exam grades makes teachers neglect creativity/citizenship (worse than no incentive). Subjective Perception: paying blood donors/volunteers destroys pride & altruism.", textZh:"多任務偏差：只獎賞公開試成績會令老師忽略創意與品德（仲衰過無誘因）。主觀認知：俾錢捐血者或義工會破壞自豪感同善心。", nextEn:"If non-monetary pride and social norms can drive effort without pay, how far can a community go without pay incentives?—Step 6.", nextZh:"既然自豪感同社會規範可以唔靠錢推動努力，一個社區完全唔靠金錢誘因又點運作？——第六步。" },
+          { id:"c7f6", en:"6. Case Study: Kibbutzim in Israel", zh:"6. 案例：以色列集體農莊", textEn:"Common property & equal pay should fail, yet Kibbutzim flourished via socialist pride, high living standards, close monitoring & peer pressure. Recent reforms among younger generations confirm incentive theory.", textZh:"財產公有、收入平分理應失敗，但早期農莊靠社會主義自豪感、高生活水平、緊密監察與朋輩壓力成功。近年年輕一代改革反而印證誘因理論。", nextEn:"Mastery Check: You can now explain both why incentives work and when they backfire!", nextZh:"掌握完成：你已經可以完整解釋誘因幾時有效、幾時會弄巧反拙！" }
+        ],
+        mcqs: [
+          { id:"c7m1", level:"foundation", qEn:"What is the 'Hidden Action Problem' in workplace economics?", qZh:"職場經濟學入面嘅「隱藏行動問題」(Hidden Action Problem) 係指咩？", opts:["Workers hide company profits from tax authorities","The principal cannot directly observe how hard the agent works","Customers hide their true willingness to pay","Managers hide stock prices from employees"], ans:1, expEn:"The boss (principal) cannot directly observe the effort exerted by the worker (agent).", expZh:"老細（委託人）無法直接觀察員工（代理人）付出嘅努力程度。" },
+          { id:"c7m2", level:"foundation", qEn:"A pay contract satisfies 'Incentive Compatibility' when:", qZh:"當薪酬合約滿足「誘因相容」(Incentive Compatibility) 時，代表：", opts:["All employees earn identical fixed pay","The agent works in the interest of the principal","External market risks are zero","Workers choose their own working hours"], ans:1, expEn:"Incentive compatibility ensures that by pursuing their own pay, the agent acts in the principal's interest.", expZh:"誘因相容確保代理人為自己賺錢嘅同時，亦符合委託人嘅利益。" },
+          { id:"c7m3", level:"foundation", qEn:"What is a 'Stock Option'?", qZh:"咩係「認股權」(Stock Option)？", opts:["A guaranteed annual cash dividend","A coupon allowing the holder to buy company shares at a specified price","A government bond issued to start-ups","A fixed salary paid in foreign currency"], ans:1, expEn:"A stock option is a coupon allowing the holder to buy the company's shares at a specified price; its value rises if the stock price rises.", expZh:"認股權係一張容許持有人按指定價格買入公司股票嘅優惠券，股價升就越值錢。" },
+          { id:"c7m4", level:"foundation", qEn:"How does CUHK evaluate faculty performance since non-profits lack profit indicators?", qZh:"中大等非牟利機構無利潤指標，點樣評估教職員表現？", opts:["Stock option plans","Pure commission on tuition","Periodic Assessment Review based on teaching, research, and admin service","Equal income sharing"], ans:2, expEn:"Non-profits specify performance criteria (teaching, research, admin service at CUHK) and conduct periodic assessment reviews.", expZh:"非牟利機構訂立表現準則（中大睇教學、研究、行政服務），並由上司定期做績效評估。" },
+          { id:"c7m5", level:"exam", qEn:"Why can REDUCING the commission rate x% in a high-power scheme improve Pareto Optimality?", qZh:"點解喺高強度誘因制度下，「調低佣金比率 x%」反而可以改善柏拉圖最優 (Pareto Optimality)？", opts:["Workers dislike unstable income from uncontrollable external factors and accept lower average pay for stability","Lower x% always increases worker effort","Lower x% eliminates multi-task bias","Employers prefer paying higher fixed costs"], ans:0, expEn:"Risk Absorption: High x% exposes pay to luck/economy. Workers dislike risk and trade lower average pay for greater stability.", expZh:"風險承擔：x% 太高令人工受運氣同經濟波動影響，員工討厭風險，寧願平均人工低少少換取穩定。" },
+          { id:"c7m6", level:"exam", qEn:"Under the Ratchet Effect, how does a worker respond to a piece-rate bonus?", qZh:"喺棘輪效應 (Ratchet Effect) 下，員工面對計件花紅會有咩反應？", opts:["Exert 100% effort immediately on Day 1","Hold back effort initially and increase gradually so the boss won't raise future targets","Quit immediately","Ignore all bonuses"], ans:1, expEn:"Revealing true productivity tempts the employer to raise the bar, making future bonuses harder to earn.", expZh:"暴露真實生產力會令老細提高要求，以後更難拎花紅，所以員工會開頭留力慢慢加。" },
+          { id:"c7m7", level:"exam", qEn:"Paying secondary teachers bonuses strictly for public exam scores often leads to:", qZh:"只按學生公開試成績向中學老師派花紅，往往會導致：", opts:["Balanced attention to creativity and citizenship","Multi-task bias—teachers drill exams and neglect creativity/citizenship, worse than no incentive","Elimination of hidden actions","Higher student altruism"], ans:1, expEn:"Multi-task bias: incentivizing only one measurable task causes neglect of equally vital unrewarded tasks.", expZh:"多任務偏差：只獎賞易量度任務會令老師忽略創意同品德，結果仲衰過無誘因。" },
+          { id:"c7m8", level:"exam", qEn:"Why have many Israeli Kibbutzim reformed their equal-sharing rules in recent years?", qZh:"點解近年好多以色列集體農莊要改革收入平分嘅規矩？", opts:["Younger generations do not share the founders' socialist ideals, weakening non-monetary motivation","The Israeli government banned farming","Stock options replaced agriculture","Peer pressure became illegal"], ans:0, expEn:"Without shared socialist ideals among younger generations, Kibbutzim had to conform more with standard incentive theories.", expZh:"年輕一代唔再信奉創辦人嘅社會主義理想，非金錢動力減弱，唯有改革以符合誘因理論。" }
+        ],
+        tfs: [
+          { id:"c7t1", level:"foundation", ans:true, qEn:"If worker effort were directly observable, there would be no hidden action problem.", qZh:"如果員工努力程度可以直接觀察，就唔會存在隱藏行動問題。", expEn:"TRUE. Direct observation lets the boss pay strictly according to effort exerted.", expZh:"正確。直接睇到努力程度就可以按努力出糧。" },
+          { id:"c7t2", level:"exam", ans:false, qEn:"Setting commission rate x% = 100% is always Pareto optimal because it maximizes effort.", qZh:"將佣金比率設為 x% = 100% 永遠係柏拉圖最優，因為佢令員工最努力。", expEn:"FALSE (Trap!). x%=100% maximizes Risk Absorption from luck/economy. Reducing x% improves Pareto Optimality.", expZh:"錯誤（伏位！）。x%=100% 令員工承受極大外在風險，降低 x% 換穩定先更符合 Pareto Optimality。" },
+          { id:"c7t3", level:"foundation", ans:false, qEn:"Stock options are mainly used in government departments and public universities.", qZh:"認股權主要用於政府部門同公立大學。", expEn:"FALSE (Trap!). Non-profits have no stock price and use Assessment Reviews. Listed firms/start-ups use Stock Options.", expZh:"錯誤（伏位！）。非牟利機構無股價，用績效評估；上市公司同初創先用認股權。" },
+          { id:"c7t4", level:"exam", ans:true, qEn:"In a multi-task job, giving incentives for one task can produce a worse outcome than giving no incentives at all.", qZh:"喺多任務工種入面，只針對一項任務俾誘因，結果可能衰過完全唔俾誘因。", expEn:"TRUE. Without incentives, effort is divided evenly; rewarding only one task causes total neglect of the others.", expZh:"正確。無誘因時精力平均分配；只獎賞一項會令其他重要任務被完全忽略。" },
+          { id:"c7t5", level:"exam", ans:false, qEn:"Paying blood donors a small cash fee always increases blood donations because money adds extra incentive.", qZh:"向捐血者派發少少現金永遠會增加捐血量，因為金錢增加額外誘因。", expEn:"FALSE (Trap!). Subjective Perception: pay destroys the pride and altruism of donating blood, often reducing supply.", expZh:"錯誤（伏位！）。主觀認知改變咗捐血嘅善心同自豪感，往往反而減少捐血。" },
+          { id:"c7t6", level:"foundation", ans:true, qEn:"Close monitoring and peer pressure helped traditional Kibbutzim succeed without monetary pay incentives.", qZh:"緊密監察同朋輩壓力幫助傳統集體農莊喺無金錢誘因下依然成功。", expEn:"TRUE. Peer pressure, close monitoring, and socialist pride sustained effort.", expZh:"正確。朋輩壓力、緊密監察同社會主義理想維持咗成員嘅努力。" }
+        ],
+        blanks: [
+          { id:"c7b1", before:"Unobservable worker effort is known as the", after:"problem.", ans:["hidden action"], hintZh:"提示：隱藏行動 (2個字)" },
+          { id:"c7b2", before:"A contract aligns worker and boss goals when it satisfies the", after:"condition.", ans:["incentive compatibility"], hintZh:"提示：誘因相容 (2個字)" },
+          { id:"c7b3", before:"A scheme with a very high commission rate x% is called a", after:"incentive scheme.", ans:["high-power"], hintZh:"提示：高強度 (連字號)" },
+          { id:"c7b4", before:"Reducing x% to shield workers from uncontrollable luck improves", after:".", ans:["pareto optimality"], hintZh:"提示：柏拉圖最優" },
+          { id:"c7b5", before:"Workers hold back initial effort to stop bosses raising targets under the", after:".", ans:["ratchet effect"], hintZh:"提示：棘輪效應" },
+          { id:"c7b6", before:"Paying volunteers backfires because it alters their", after:"of their own actions.", ans:["subjective perception"], hintZh:"提示：主觀認知" }
+        ],
+        teach: [
+          { qEn:"1. “The market works because there is no incentive compatibility problem.” Why?", qZh:"1. 「市場之所以運作良好，係因為無誘因相容問題。」點解？", stepsEn:["In a free market, each seller/buyer is their own principal and keeps 100% of the gains from their effort.","Pursuing self-interest naturally leads sellers to serve buyers efficiently.","No separation between principal and agent means no hidden action problem."], stepsZh:["自由市場中買賣雙方都係自己嘅老細，自己努力成果全歸自己。","追求私利自然推動賣家滿足買家需要。","無委託人同代理人分離，唔存在隱藏行動問題。"], kw:["Principal = Agent","Self-interest","No Hidden Action"] },
+          { qEn:"2. Give examples of jobs paid by high-power incentive schemes and give reasons.", qZh:"2. 舉出高強度誘因工種例子並解釋原因。", stepsEn:["Examples: Property agents, insurance agents, fashion sales reps, taxi drivers.","Reason 1: High hidden action—hard for boss to monitor effort outside office.","Reason 2: Clear performance indicator—sales/commissions are easily measured."], stepsZh:["例子：地產經紀、保險經紀、時裝 Sales、的士司機。","原因一：嚴重隱藏行動，老細難直接監察。","原因二：有清晰可量度嘅表現指標（營業額/佣金）。"], kw:["Hidden Action","Performance Indicator","High x%"] },
+          { qEn:"3. Who would be paid high-power incentive schemes: young workers or old workers?", qZh:"3. 年輕員工定年長員工較多採用高強度誘因制度？", stepsEn:["Young workers are more likely to accept high-power schemes.","They have fewer family/mortgage burdens and higher tolerance for income volatility (Risk Absorption).","Older workers prefer stable pay (lower x%) and already have an observable track record."], stepsZh:["年輕員工較多採用高強度誘因。","後生仔家庭供樓負擔較細，較能承受收入波動 (Risk Absorption)。","年長員工偏好穩定收入（低 x%），且過往能力已有口碑。"], kw:["Young Workers","Risk Absorption","Income Stability"] },
+          { qEn:"4. How would you reward a CEO?", qZh:"4. 你會點樣獎賞一位大公司 CEO？", stepsEn:["Use Base Salary + Stock Option Plan (and profit bonus).","Individual CEO effort is hard to measure directly, so stock price serves as the performance indicator.","Keep some base salary to avoid excessive risk absorption and prevent short-term manipulation."], stepsZh:["採用「固定底薪 + 認股權計劃 (Stock Option)」。","CEO 個人貢獻難直接量度，故用股價作表現指標。","保留底薪避免過度風險承擔及短期炒作。"], kw:["Stock Option Plan","Stock Price Indicator","Risk Absorption"] },
+          { qEn:"5. How should a fashion retailer pay the sales rep? What does x% depend on?", qZh:"5. 時裝零售商應點樣出糧俾 Sales？x% 取決於咩？", stepsEn:["Pay Basic Salary + x% commission on sales.","x% should be higher if sales depend strongly on rep persuasion/effort.","x% should be lower if external shocks (luck/economy) cause high Risk Absorption, or if rep must do non-sales tasks (Multi-task bias)."], stepsZh:["底薪 + x% 銷售佣金。","若業績高度依賴 Sales 推銷努力，x% 應設高啲。","若天氣/經濟波動大（Risk Absorption）或兼顧執衫/幫同事（Multi-task bias），x% 應調低。"], kw:["Effort Sensitivity","Risk Absorption","Multi-task Bias"] },
+          { qEn:"6. If you work as a volunteer, would you work harder if you are paid?", qZh:"6. 如果你做義工，俾錢你會唔會令你更努力？", stepsEn:["Standard theory says yes, but Subjective Perception shows it often backfires.","Volunteering without pay brings pride, altruism, and a sense of mission.","Paying a small wage shifts self/social perception from noble charity to cheap labor."], stepsZh:["傳統理論話會，但主觀認知理論顯示往往會弄巧反拙。","無償做義工帶嚟自豪感、善心同使命感。","俾少少錢會將崇高義舉降格做低薪打工。"], kw:["Subjective Perception","Altruism","Crowding Out"] },
+          { qEn:"7. Is there an incentive problem in group projects?", qZh:"7. 大學 Group Project 有無誘因問題？", stepsEn:["Yes: equal group grades create a free-rider / hidden action problem like a Kibbutz.","Slackers get the same grade while hard workers share their gains.","Fix via peer evaluation (Assessment Review), clear individual task indicators, and peer pressure."], stepsZh:["有：全組同分好似集體農莊平分，產生搭便車同隱藏行動問題。","偷懶者照拎高分，努力者被攤薄成果。","解決方法：組員互評 (Assessment Review)、清晰個人分工指標及朋輩壓力。"], kw:["Hidden Action","Equal Sharing","Assessment Review","Peer Pressure"] }
+        ]
+      },
+
+      ch8: {
+        badge: "Chapter 8 • Market Intervention",
+        titleEn: "Market Intervention: IS vs. LFS",
+        titleZh: "第八章：市場干預 — 干預學派 vs 自由放任學派",
+        descEn: "Compare Interventionist (IS) and Laissez-Faire (LFS) arguments across all 5 market failures.",
+        descZh: "全面對比干預學派 (IS) 同自由放任學派 (LFS) 喺五大市場失靈議題上嘅攻防論點。",
+        flow: [
+          { id:"c8f1", en:"1. The Market is Not Perfect", zh:"1. 市場並非完美", textEn:"Competitive equilibrium is Pareto Optimal (PO) ONLY under ideal conditions. Real markets suffer 5 failures: Natural Monopoly, Externalities, Public Goods, Lack of Info, Income Inequality.", textZh:"競爭均衡只喺理想條件下先係柏拉圖最優。現實有五大市場失靈：自然壟斷、外部性、公共物品、資訊不足、收入不均。", nextEn:"Because market failures exist, economists split into two rival camps on what government should do—Step 2.", nextZh:"既然市場會失靈，經濟學家對於政府應否出手分成兩大對立陣營——第二步。" },
+          { id:"c8f2", en:"2. IS vs. LFS Core Philosophies", zh:"2. 干預學派 vs 自由放任學派核心理念", textEn:"IS (Progressives): Market failures are serious; govt has responsibility AND capability (power, incentive, info, tech) to fix them. LFS (Conservatives): Failures are rare; govt is an inefficient bureaucracy lacking info & incentives.", textZh:"IS（進步派）：市場失靈嚴重，政府有責任亦有能力解決。LFS（保守派）：市場失靈罕見，政府官僚低效且缺乏資訊與誘因。", nextEn:"Let's apply this clash to market power and side effects—Step 3.", nextZh:"將兩派觀點套用到市場壟斷同副作用——第三步。" },
+          { id:"c8f3", en:"3. Natural Monopoly & Externalities", zh:"3. 自然壟斷與外部性", textEn:"Monopoly: IS bans mergers & regulates prices; LFS says tech destroys monopolies and govt creates monopolies via nepotism. Externalities: IS uses taxes/subsidies; LFS prefers stakeholder bargaining (e.g. smokers vs non-smokers).", textZh:"壟斷：IS 禁併購及管制價格；LFS 話科技會打破壟斷，政府反而製造裙帶壟斷。外部性：IS 用稅收/津貼；LFS 主張持份者直接談判。", nextEn:"Next, what happens when private firms refuse to produce essential goods or hide product quality?—Step 4.", nextZh:"跟住睇下當私人企業唔肯生產必需品或者隱瞞產品質素時點算？——第四步。" },
+          { id:"c8f4", en:"4. Public Goods & Lack of Information", zh:"4. 公共物品與資訊不足", textEn:"Public Goods (roads, street lights, police): IS says govt must produce; LFS says contract out design/build/operate to efficient private firms. Lack of Info (food safety, stocks): IS regulates; LFS relies on reviews, 3rd-party endorsements, warranties & reputation.", textZh:"公共物品：IS 話政府必須自己做；LFS 主張外判俾私營機構設計建造營運。資訊不足：IS 立法規管；LFS 靠評論、第三方認證、保養及商譽。", nextEn:"Finally, even if a market is efficient, what if the income gap is huge?—Step 5.", nextZh:"最後，就算市場有效率，如果貧富懸殊極度嚴重又點算？——第五步。" },
+          { id:"c8f5", en:"5. Income Inequality & Poverty", zh:"5. 收入不均與貧窮", textEn:"IS: Redistribute via taxes & transfers; gaps are morally unfair, cause social tension, and inheritance tax has low distortion. LFS: Taxes violate property rights (including passing wealth to family) and destroy incentives to work/invest.", textZh:"IS：用稅收及轉移支付再分配；懸殊不公平且引發社會動盪，遺產稅扭曲少。LFS：稅收侵犯產權（包括傳承財富）並破壞工作投資誘因。", nextEn:"Synthesize both extremes onto the political spectrum—Step 6.", nextZh:"將兩個極端放上政治光譜作總結——第六步。" },
+          { id:"c8f6", en:"6. Striking a Societal Balance", zh:"6. 社會平衡與政治光譜", textEn:"IS and LFS are two extremes. Conservatives favor larger markets / smaller govt; Progressives favor more govt action. Every society must strike a balance.", textZh:"IS 同 LFS 代表光譜兩端。保守派主張大市場小政府；進步派主張更多政府干預。每個社會都必須喺兩者之間取得平衡。", nextEn:"Mastery Check: You can now argue BOTH IS and LFS sides for any policy!", nextZh:"掌握完成：你已經可以就任何政策同時寫出 IS 同 LFS 雙方論點！" }
+        ],
+        mcqs: [
+          { id:"c8m1", level:"foundation", qEn:"According to the Interventionist School (IS), 'government capability' refers to:", qZh:"根據干預學派 (IS)，政府解決市場失靈嘅「能力」係指：", opts:["Power, incentive, information, and technology","Low taxes, deregulation, and privatization","Nepotism and political favoritism","Complete elimination of private property"], ans:0, expEn:"IS believes government has the power, incentive, information, and technology to design policies improving allocation.", expZh:"IS 認為政府擁有權力、誘因、資訊同科技去制定政策改善資源配置。" },
+          { id:"c8m2", level:"foundation", qEn:"Why does the Laissez-Faire School (LFS) distrust government intervention?", qZh:"點解自由放任學派 (LFS) 唔信任政府干預？", opts:["Government has superior technology","Government is a large bureaucracy with no superior info, weak incentives, and inefficiency","Market failures never exist in theory","Taxation always increases work effort"], ans:1, expEn:"LFS views government as a large bureaucracy with weak incentives, diverse objectives, insufficient info, and backward tech.", expZh:"LFS 認為政府係龐大官僚機構，無更佳資訊、誘因弱、目標分歧且效率低。" },
+          { id:"c8m3", level:"exam", qEn:"How does LFS argue a Natural Monopoly will be resolved without government price regulation?", qZh:"LFS 認為喺無政府價格管制下，自然壟斷會點樣被打破？", opts:["Rapid technological change allows new firms to emerge and destroy the monopoly, while govt can lower entry barriers","Monopolists voluntarily lower prices to zero","Consumers stop buying electricity and water","Government nationalizes all firms"], ans:0, expEn:"LFS argues tech changes rapidly so new entrants destroy monopolies, and govt should reduce barriers to entry (e.g. foreign firms).", expZh:"LFS 指出科技日新月異會令新企業打破壟斷，政府只需降低准入門檻（如引入外資）鼓勵競爭。" },
+          { id:"c8m4", level:"exam", qEn:"How does LFS propose solving externalities like second-hand smoke without taxes?", qZh:"LFS 主張點樣喺唔徵稅嘅情況下解決二手煙等外部性問題？", opts:["Banning all tobacco production","Collective bargaining between smokers and non-smokers, aided by lower IT bargaining costs","Government subsidies to cigarette makers","Ignoring non-smokers completely"], ans:1, expEn:"Stakeholders can bargain (smokers pay non-smokers or vice versa) to raise the cost of smoking and achieve PO, aided by IT.", expZh:"持份者（煙民與非煙民）可直接集體談判，無論邊方俾錢都提高咗食煙成本，達至 PO。" },
+          { id:"c8m5", level:"foundation", qEn:"How does LFS suggest providing Public Goods like tunnels and roads efficiently?", qZh:"LFS 建議點樣有效率地提供隧道同道路等公共物品？", opts:["Leave society with zero roads","Government contracts out designing, building, and operating to private firms","Force charities to build highways","Print unlimited money"], ans:1, expEn:"LFS notes government can contract out the design, building, and operation of public facilities to more efficient private firms.", expZh:"LFS 指出政府可以將設計、建造同營運外判俾更有效率、更懂顧客需要嘅私營機構。" },
+          { id:"c8m6", level:"exam", qEn:"Under LFS, how do markets protect consumers when there is Lack of Information (e.g. food safety)?", qZh:"喺資訊不足（如食品安全）情況下，LFS 認為市場點樣保障消費者？", opts:["Consumers use reviews/3rd-party experts, while producers offer warranties, 3rd-party endorsements, and protect reputation","Consumers buy blindly without checking","Government inspects every kitchen daily","Prices are fixed by law"], ans:0, expEn:"Reviews, third-party endorsements, warranties/guarantees, and reputation incentives protect consumers without heavy regulation.", expZh:"消費者可睇評論同第三方專家；商家為建立商譽會提供保養保證、第三方認證同嚴格品控。" },
+          { id:"c8m7", level:"exam", qEn:"Why does IS specifically favor Inheritance Tax for income redistribution?", qZh:"點解干預學派 (IS) 特別支持用「遺產稅」進行收入再分配？", opts:["It violates property rights","It has very little distortionary effect on work incentives","It eliminates all monopolies","It raises interest rates"], ans:1, expEn:"IS argues taxes/transfers provide immediate relief, reduce social tension, and inheritance tax has little distortionary effect.", expZh:"IS 認為稅收及轉移支付見效快、緩和社會張力，而且遺產稅對工作誘因嘅扭曲極少。" },
+          { id:"c8m8", level:"foundation", qEn:"On the political spectrum, Conservatives and Progressives correspond respectively to:", qZh:"喺政治光譜上，保守派 (Conservatives) 同進步派 (Progressives) 分別對應：", opts:["LFS (larger market, smaller govt) and IS (more govt action)","IS and LFS","Monopolists and regulators","Savers and borrowers"], ans:0, expEn:"Conservatives promote a larger role for the market (LFS), while Progressives promote more government action (IS).", expZh:"保守派支持大市場小政府（LFS），進步派支持更多政府行動解決市場失靈同不公（IS）。" }
+        ],
+        tfs: [
+          { id:"c8t1", level:"foundation", ans:true, qEn:"Competitive market equilibrium is Pareto Optimal only under ideal conditions without market failures.", qZh:"競爭市場均衡只喺無市場失靈嘅理想條件下先係柏拉圖最優。", expEn:"TRUE. When natural monopoly, externalities, public goods, info asymmetry, or severe inequality exist, the market fails.", expZh:"正確。當出現五大市場失靈時，市場無法自行達至 PO。" },
+          { id:"c8t2", level:"exam", ans:false, qEn:"LFS believes government price regulation is the best way to stop natural monopolies from overcharging.", qZh:"自由放任學派認為政府價格管制係防止自然壟斷濫收費嘅最佳方法。", expEn:"FALSE (Trap!). That is the IS view! LFS says govt lacks info/resources to regulate prices well and often creates monopolies via nepotism.", expZh:"錯誤（伏位！）。呢個係 IS 觀點！LFS 認為政府無足夠資訊同資源去管制價格，仲成日製造裙帶壟斷。" },
+          { id:"c8t3", level:"exam", ans:true, qEn:"According to LFS, whether smokers pay non-smokers or non-smokers pay smokers, bargaining increases the cost of smoking and can restore PO.", qZh:"根據 LFS，無論煙民俾錢非煙民定非煙民俾錢煙民，集體談判都提高咗食煙成本並可達至 PO。", expEn:"TRUE. In both cases, smoking carries an explicit opportunity/direct cost, achieving the same effect as a tax.", expZh:"正確。兩種情況下食煙嘅成本都提高咗，達到同徵稅一樣嘅效果。" },
+          { id:"c8t4", level:"foundation", ans:true, qEn:"Large private organizations like CUHK sometimes provide their own public services (e.g., campus security, roads, lighting).", qZh:"好似中大呢類大型機構有時會自己提供校園公共服務（保安、道路、街燈）。", expEn:"TRUE. Prof. Kwong cites CUHK as an example where non-government organizations provide local public goods.", expZh:"正確。鄺教授舉中大為例，說明大型機構可以自行提供社區公共設施。" },
+          { id:"c8t5", level:"exam", ans:false, qEn:"LFS supports inheritance tax because individual property rights end at death.", qZh:"自由放任學派支持遺產稅，因為個人產權喺去世時終止。", expEn:"FALSE (Trap!). LFS argues property rights extend to passing wealth to designated family members and wants to abolish inheritance tax!", expZh:"錯誤（伏位！）。LFS 認為產權包括將財富傳承俾家人，主張廢除遺產稅！" },
+          { id:"c8t6", level:"foundation", ans:true, qEn:"Every real-world society strikes a balance somewhere between the IS and LFS extremes.", qZh:"現實中每個社會都喺干預學派同自由放任學派兩個極端之間取得平衡。", expEn:"TRUE. IS and LFS represent theoretical endpoints of the policy spectrum.", expZh:"正確。IS 同 LFS 代表政策光譜兩端，現實社會各有取捨。" }
+        ],
+        blanks: [
+          { id:"c8b1", before:"The", after:"school believes government has both responsibility and capability to fix market failures.", ans:["interventionist"], hintZh:"提示：干預學派" },
+          { id:"c8b2", before:"The", after:"school views government as a large bureaucracy with weak incentives and poor info.", ans:["laissez-faire"], hintZh:"提示：自由放任學派" },
+          { id:"c8b3", before:"IS restores PO under externalities by imposing a", after:"on goods with negative externalities.", ans:["tax"], hintZh:"提示：稅收 (3個字母)" },
+          { id:"c8b4", before:"LFS argues smokers and non-smokers can reach PO through", after:"aided by IT.", ans:["collective bargaining"], hintZh:"提示：集體談判" },
+          { id:"c8b5", before:"Under LFS, producers win consumer trust without regulation by offering a", after:"and quality control.", ans:["warranty"], hintZh:"提示：保養保證" },
+          { id:"c8b6", before:"LFS opposes heavy income redistribution because taxes are", after:"and reduce work incentives.", ans:["distortionary"], hintZh:"提示：具扭曲性" }
+        ],
+        teach: [
+          { qEn:"1. Food Safety — Compare IS vs. LFS", qZh:"1. 食品安全 — 對比 IS 與 LFS 論點", stepsEn:["IS: Consumers lack info about hidden toxins and are easily cheated; govt must set strict safety laws & inspections.","LFS: Consumers read reviews/3rd-party reports; firms build reputation via strict quality control, warranties, and 3rd-party endorsements.","Balance: Govt sets minimum safety baseline while market reputation enforces higher quality."], stepsZh:["IS：消費者缺乏資訊易受騙，政府必須立法規管及巡查。","LFS：消費者可參考評論及第三方測試；商家為保商譽會嚴格品控、提供保養及第三方認證。","平衡：政府設最低安全底線，市場商譽推動更高質素。"], kw:["Lack of Information","Reputation & Warranty","3rd-Party Endorsement"] },
+          { qEn:"2. Building of Tunnels — Compare IS vs. LFS", qZh:"2. 興建隧道 — 對比 IS 與 LFS 論點", stepsEn:["IS: Tunnels are essential public infrastructure requiring huge capital and uncertain profit; govt must build/provide them.","LFS: Govt is slow and inefficient; govt should contract out design, building, and operation (BOT) to private firms.","Example: HK's cross-harbour tunnels built/operated via private concessions."], stepsZh:["IS：隧道係必需基建，投資大回報不確定，政府必須主導提供。","LFS：政府效率低，應將設計、建造同營運外判俾私營機構（如 BOT 模式）。","例子：香港多條海底隧道採用專營權外判模式。"], kw:["Public Goods","Contract Out","Private Efficiency"] },
+          { qEn:"3. Smoking Reduction — Compare IS vs. LFS", qZh:"3. 減少吸煙 — 對比 IS 與 LFS 論點", stepsEn:["IS: Second-hand smoke is a negative externality; govt must impose heavy tobacco taxes to raise price and reduce consumption.","LFS: Govt lacks info on exact optimal tax and faces enforcement/smuggling costs; smokers and non-smokers can bargain or use private venue rules.","Note: Lower IT/communication costs make stakeholder rules easier."], stepsZh:["IS：二手煙係負外部性，政府必須徵收重煙草稅提高價格以減少吸煙。","LFS：政府唔知最佳稅率且執法成本高；煙民與非煙民可透過協商或場所規矩解決。","補充：資訊科技進步降低談判成本。"], kw:["Negative Externality","Taxation","Collective Bargaining"] },
+          { qEn:"4. Income Tax — Compare IS vs. LFS", qZh:"4. 所得稅（薪俸稅/利得稅）— 對比 IS 與 LFS 論點", stepsEn:["IS: Market produces unfair income gaps and poverty; progressive income tax & transfers provide immediate relief and prevent social unrest.","LFS: Income tax violates property rights and is distortionary—destroying incentives to work, study, and invest, slowing growth.","Tradeoff: Equity vs. Efficiency."], stepsZh:["IS：市場造成貧富懸殊，累進所得稅及福利轉移見效快並緩和社會動盪。","LFS：所得稅侵犯產權且具扭曲性，打擊工作、讀書同投資誘因，拖慢經濟增長。","權衡：公平 vs 效率。"], kw:["Income Inequality","Distortionary Tax","Property Rights"] },
+          { qEn:"5. Copyright for Book Authors — Compare IS vs. LFS", qZh:"5. 作者版權保護 — 對比 IS 與 LFS 論點", stepsEn:["IS: Books/ideas are non-excludable once published; without govt copyright law, pirates copy freely and authors have zero incentive to write.","LFS: Strict copyright creates a temporary legal monopoly (higher prices, restricted output), and digital tech/contracts or crowdfunding can reward authors.","Balance: Time-limited copyright balances innovation incentive against monopoly deadweight loss."], stepsZh:["IS：書籍知識一旦出版易被翻版，無政府版權法保護會令作者無誘因創作。","LFS：版權製造咗政府賦予嘅合法壟斷（高價低產），數碼合約或眾籌亦可回饋作者。","平衡：設限期嘅版權法喺創作誘因與壟斷代價之間取捨。"], kw:["Public Goods / Non-excludable","Temporary Monopoly","Innovation Incentive"] }
+        ]
+      },
+
+      ch9: {
+        badge: "Chapter 9 • Asset Prices & EMH",
+        titleEn: "What Drives Asset Prices? (New Information)",
+        titleZh: "第九章：乜嘢驅動資產價格？（新資訊）",
+        descEn: "Tangible vs. intangible assets, present value discounting, mispricing, and the Efficient Market Hypothesis.",
+        descZh: "有形與無形資產、未來收入折現公式、高估低估資產，以及效率市場假說 (EMH) 三大證據。",
+        flow: [
+          { id:"c9f1", en:"1. Broad Definition of an Asset", zh:"1. 資產嘅廣義定義", textEn:"Anything giving future income is an asset. Tangible: stocks, bonds, mutual funds, property, bank deposits, patents, gold, collectibles. Intangible (non-marketable, no price quote): education, knowledge, skills, social networks.", textZh:"任何帶嚟未來收入嘅嘢都係資產。有形資產：股票、債券、基金、物業、存款、專利、黃金、收藏品。無形資產（不可買賣）：學歷、知識、技能、人脈。", nextEn:"Once we know an asset generates future income, how do we calculate its true worth today?—Step 2.", nextZh:"知道資產會產生未來收入之後，點樣計出佢今日嘅真實價值？——第二步。" },
+          { id:"c9f2", en:"2. Time Value & Asset Valuation Formula", zh:"2. 時間價值與資產估值公式", textEn:"$1 today > $1 tomorrow. Asset Value = x1/(1+r) + x2/(1+r)^2 + ... + xn/(1+r)^n. If future income is uncertain, use expected income (risk). Note: When interest rate r rises, Asset Value FALLS!", textZh:"今日 $1 比將來 $1 值錢。資產價值 = x1/(1+r) + x2/(1+r)^2 + ... + xn/(1+r)^n。若未來收入不確定則用預期收入。注意：利率 r 上升，資產價值下跌！", nextEn:"Traders compare this formula value (true worth) against the market price to spot bargains—Step 3.", nextZh:"交易員將公式計出嘅真實價值同市價比較，尋找賺錢機會——第三步。" },
+          { id:"c9f3", en:"3. Under-Valued vs. Over-Valued Assets", zh:"3. 被低估與被高估資產", textEn:"Undervalued: Market Price < True Worth (traders buy, pushing price UP). Overvalued: Market Price > True Worth (traders sell, pushing price DOWN). Prices gravitate back to true worth.", textZh:"被低估 (Undervalued)：市價 < 真實價值（交易員買入推高價格）。被高估 (Overvalued)：市價 > 真實價值（交易員沽出壓低價格）。價格最終回歸真實價值。", nextEn:"If millions of traders compete to buy undervalued and sell overvalued assets instantly, what happens?—Step 4.", nextZh:"如果成千上萬交易員瞬間搶買低估資產、沽出高估資產，結果會點？——第四步。" },
+          { id:"c9f4", en:"4. Efficient Market Hypothesis (EMH)", zh:"4. 效率市場假說 (EMH)", textEn:"EMH: Price movements are NOT predictable; market price equals true worth at all times. When new info arrives, investors revise valuations and trade so fast that current price already reflects all info.", textZh:"EMH：價格變動無法預測，資產市價時刻等於真實價值。每當新資訊出現，投資者極速買賣令現價瞬間反映所有資訊。", nextEn:"How do economists test EMH in the real world? Through 3 levels of empirical evidence—Step 5.", nextZh:"經濟學家點樣喺現實中驗證 EMH？透過三個層次嘅實證證據——第五步。" },
+          { id:"c9f5", en:"5. Three Levels of Market Evidence", zh:"5. 三大市場實證證據", textEn:"Evidence 1 (Past Prices): Price charts/trading rules cannot earn abnormal profits (charts are old info). Evidence 2 (Public Info): Media news & analyst reports are already priced in. Evidence 3 (Insider Info): Inconclusive; private info may be false or already acted on.", textZh:"證據一（過去價格）：股價圖表／交易法則無法賺取超額利潤（舊資訊）。證據二（公開資訊）：新聞與分析員報告已反映於現價。證據三（內幕消息）：無定論，消息可能失實或已被人搶先交易。", nextEn:"Combine EMH and the 3 evidences into Prof. Kwong's final investment takeaway—Step 6.", nextZh:"將 EMH 同三大證據歸納成鄺教授嘅終極投資結論——第六步。" },
+          { id:"c9f6", en:"6. Random Walk & 'No Investment Expert'", zh:"6. 隨機漫步與「投資無專家」", textEn:"Only NEW (unpredictable) info moves prices -> asset price changes follow a Random Walk. There is no expert in picking stocks; big gains are luck rather than skill, and your purchase price is irrelevant when deciding to sell!", textZh:"只有不可預測嘅「新資訊」先會郁動價格 -> 價格變動呈隨機漫步 (Random Walk)。投資無專家，大賺靠運氣多過技術；決定賣出股票時，當年買入價完全無關！", nextEn:"Mastery Check: You can calculate present value and refute any 'chart-reading guru' using EMH!", nextZh:"掌握完成：你已經識計折現值，亦識用 EMH 反駁任何「睇圖表必勝大師」！" }
+        ],
+        mcqs: [
+          { id:"c9m1", level:"foundation", qEn:"Which of the following is a NON-MARKETABLE intangible asset?", qZh:"以下邊項屬於「不可買賣」嘅無形資產？", opts:["Gold bars","Listed company shares","University education and personal skills","Government bonds"], ans:2, expEn:"Education, knowledge, skills, and social networks are intangible assets with no physical nature and no market price quotation.", expZh:"學歷、知識、技能同人脈屬於無實體、無市場報價嘅無形資產。" },
+          { id:"c9m2", level:"foundation", qEn:"Which tangible assets do NOT give a continuous stream of future income?", qZh:"以下邊類有形資產「唔會」提供持續嘅未來現金收入流？", opts:["Rental apartments and stocks","Gold, precious metals, and collectibles","Corporate bonds and bank deposits","Patents and mutual funds"], ans:1, expEn:"Prof. Kwong explicitly notes that most assets give continuous income EXCEPT gold, precious metals, and collectibles.", expZh:"鄺教授指出大部份資產都有持續收入，唯獨黃金、貴金屬同收藏品無持續現金流。" },
+          { id:"c9m3", level:"exam", qEn:"An asset pays $100 at the end of Year 1, $100 at the end of Year 2, and is sold for $3,000 at the end of Year 3. If interest rate r = 5%, its value is:", qZh:"某資產第1及第2年底各派 $100，第3年底以 $3,000 賣出。若利率 r = 5%，其現值為：", opts:["$3,200.00","$2,777.51","$3,047.62","$2,500.00"], ans:1, expEn:"100/1.05 + 100/(1.05)^2 + 3000/(1.05)^3 = 95.24 + 90.70 + 2591.51 = $2,777.51.", expZh:"100/1.05 + 100/1.1025 + 3000/1.1576 = $2,777.51。" },
+          { id:"c9m4", level:"exam", qEn:"What happens to the true worth of an asset when the market interest rate (r) INCREASES?", qZh:"當市場利率 (r) 上升時，資產嘅真實價值會點變？", opts:["Asset value increases","Asset value decreases","Asset value stays unchanged","Asset value doubles"], ans:1, expEn:"Because (1+r)^t is in the denominator of the valuation formula, higher r reduces the discounted present value.", expZh:"由於 (1+r)^t 喺分母，利率 r 上升會令折現值下跌。" },
+          { id:"c9m5", level:"foundation", qEn:"If an asset's current market price is BELOW its formula value (true worth), the asset is:", qZh:"如果某資產嘅現時市價低於公式真實價值，該資產係：", opts:["Overvalued and its price should fall","Undervalued and traders will buy it, pushing its price up","Worthless","Immune to new information"], ans:1, expEn:"An undervalued asset has Price < True Worth; traders buy it to profit as its price rises back to true worth.", expZh:"被低估資產（市價 < 真實價值）會吸引交易員買入，推高價格回歸真實價值。" },
+          { id:"c9m6", level:"exam", qEn:"According to EMH Evidence 1, why is studying historical stock price charts unlikely to generate abnormal profits?", qZh:"根據 EMH 證據一，點解研究過去股價圖表好難賺取超額利潤？", opts:["Price charts are illegal to publish","Historical prices are old info already reflected in current prices","Stock prices never change","Computers cannot read charts"], ans:1, expEn:"Historical prices have been studied extensively and contain zero new information; current prices already reflect them.", expZh:"過去股價係舊資訊，已完全反映喺現價入面，無法預測未來變動。" },
+          { id:"c9m7", level:"exam", qEn:"What does EMH Evidence 2 conclude about business news and professional investment analysts?", qZh:"EMH 證據二對財經新聞同專業投資分析員得出咩結論？", opts:["Professional analysts always beat ordinary investors","Public info is already absorbed into prices, so professionals have no advantage over ordinary investors","Media news never affects stock prices","Only analysts can buy stocks"], ans:1, expEn:"Public info has already been acted upon by analysts and is contained in present prices.", expZh:"公開資訊已被分析員消化並反映喺現價，專業投資者對普通散戶並無優勢。" },
+          { id:"c9m8", level:"exam", qEn:"Under EMH, when deciding whether to sell a stock today, is the price at which you originally bought it relevant?", qZh:"喺 EMH 下，今日決定係咪賣出一隻股票時，你當年買入嘅價錢有無關係？", opts:["Yes, never sell below your purchase price","No, your past purchase price is irrelevant; today's price already reflects all current info","Yes, it determines future dividends","Yes, it changes the interest rate"], ans:1, expEn:"Past purchase price is sunk/old info. Today's price equals true worth based on expected future income.", expZh:"當年買入價屬於過去舊資訊，完全無關；今日市價已反映所有未來預期收入。" }
+        ],
+        tfs: [
+          { id:"c9t1", level:"foundation", ans:true, qEn:"In economics, anything that generates income in the future—including skills and education—is considered an asset.", qZh:"經濟學上，任何喺未來帶嚟收入嘅嘢（包括技能同學歷）都視為資產。", expEn:"TRUE. Assets include both tangible financial/physical assets and intangible human capital.", expZh:"正確。資產包括有形金融/實物資產以及無形人力資本。" },
+          { id:"c9t2", level:"exam", ans:false, qEn:"When interest rates rise, the present value of future asset income increases.", qZh:"當利率上升時，未來資產收入嘅現值會增加。", expEn:"FALSE (Trap!). Higher interest rate r increases the discount denominator (1+r)^t, lowering asset value.", expZh:"錯誤（伏位！）。利率 r 上升令分母變大，資產現值會下跌。" },
+          { id:"c9t3", level:"foundation", ans:false, qEn:"An overvalued asset has a market price below its true worth and is expected to rise in price.", qZh:"被高估資產嘅市價低於真實價值，預期價格將會上升。", expEn:"FALSE (Trap!). Overvalued means Price > True Worth, so its price should FALL.", expZh:"錯誤（伏位！）。被高估係市價高於真實價值，預期價格應該下跌。" },
+          { id:"c9t4", level:"exam", ans:true, qEn:"Under the Efficient Market Hypothesis, asset price changes follow a random walk because only unpredictable new information moves prices.", qZh:"喺效率市場假說下，資產價格變動呈隨機漫步，因為只有不可預測嘅新資訊先會郁動價格。", expEn:"TRUE. Old and public info are already priced in; only random new news causes price changes.", expZh:"正確。舊資訊同公開消息已反映於現價，只有隨機出現嘅新消息先會令價格變動。" },
+          { id:"c9t5", level:"exam", ans:false, qEn:"EMH Evidence 3 proves conclusively that insider trading always guarantees abnormal profits.", qZh:"EMH 證據三確鑿證明內幕交易永遠保證賺取超額利潤。", expEn:"FALSE (Trap!). Evidence 3 is inconclusive due to lack of data, unreliable rumors, and other insiders acting first.", expZh:"錯誤（伏位！）。證據三無定論，因為缺乏數據、消息可能失實或已被其他內幕人士搶先行動。" },
+          { id:"c9t6", level:"foundation", ans:true, qEn:"According to EMH conclusions, big investment gains are due to luck rather than superior forecasting skill.", qZh:"根據 EMH 結論，投資獲得巨額回報係靠運氣多過預測技術。", expEn:"TRUE. Since every asset is already accurately priced, there is no true forecasting expert.", expZh:"正確。既然每項資產都已準確反映價值，投資市場並無真正嘅預測專家。" }
+        ],
+        blanks: [
+          { id:"c9b1", before:"Education, skills, and social networks are non-marketable", after:"assets.", ans:["intangible"], hintZh:"提示：無形" },
+          { id:"c9b2", before:"The key to asset valuation is the", after:"of future income.", ans:["time value"], hintZh:"提示：時間價值" },
+          { id:"c9b3", before:"An asset whose market price is below its formula true worth is", after:".", ans:["undervalued"], hintZh:"提示：被低估" },
+          { id:"c9b4", before:"The", after:"states that asset prices reflect all available info and movements are unpredictable.", ans:["efficient market hypothesis","emh"], hintZh:"提示：效率市場假說" },
+          { id:"c9b5", before:"Because only unpredictable new news moves prices, price changes follow a", after:".", ans:["random walk"], hintZh:"提示：隨機漫步" },
+          { id:"c9b6", before:"Studying past price charts to build buy/sell", after:"cannot earn abnormal profits.", ans:["trading rules"], hintZh:"提示：交易法則" }
+        ],
+        teach: [
+          { qEn:"1. What is an asset?", qZh:"1. 乜嘢係資產 (Asset)？", stepsEn:["Anything that gives us income in the future.","Includes tangible assets (stocks, bonds, property, gold, patents) and intangible assets (education, skills, networks).","Marketable assets can be bought/sold with public quotes; intangible assets cannot."], stepsZh:["任何喺未來為我哋帶嚟收入嘅嘢。","包括有形資產（股票、債券、樓、黃金、專利）同無形資產（學歷、技能、人脈）。","可買賣資產可以轉讓並有公開報價；無形資產不可買賣。"], kw:["Future Income","Tangible vs Intangible","Marketable"] },
+          { qEn:"2. Why does every investor hope to find an under-valued stock?", qZh:"2. 點解每個投資者都希望搵到被低估 (Undervalued) 嘅股票？", stepsEn:["An undervalued stock has Market Price < Formula True Worth.","Other traders will eventually recognize its true worth and buy it, pushing its price UP.","Buying low now lets the investor profit when the price converges back to true worth."], stepsZh:["被低估股票即係「市價 < 公式真實價值」。","市場其他交易員最終會發現佢嘅真實價值並買入，推高股價。","現時低價買入可以喺股價回升至真實價值時獲利。"], kw:["Price < True Worth","Price Convergence","Capital Gain"] },
+          { qEn:"3. Why is a method to predict price movement a dream of every investor?", qZh:"3. 點解預測價格走勢嘅方法係每個投資者嘅夢想？", stepsEn:["If you know a stock's price will rise tomorrow, you can buy today and sell tomorrow for guaranteed abnormal profit.","If you know it will fall, you can sell now and buy back cheaper later.","However, EMH proves such a reliable prediction method does not exist."], stepsZh:["如果預知聽日股價升，今日買聽日賣就可以穩賺超額利潤。","如果預知跌，今日沽出低位買返亦可以賺差價。","但 EMH 證明呢種可靠預測方法並不存在。"], kw:["Abnormal Profit","Buy Low Sell High","EMH Impossibility"] },
+          { qEn:"4. Why is studying price charts unlikely to give extra profits?", qZh:"4. 點解研究股價走勢圖表好難帶嚟額外利潤？", stepsEn:["Historical prices are old information already studied by thousands of traders.","Any pattern in past charts is already absorbed into the current price (Evidence 1).","Only unpredictable NEW information moves future prices."], stepsZh:["過去股價屬於舊資訊，早已被無數交易員研究透徹。","圖表上嘅任何規律都已經反映喺現價入面（證據一）。","只有不可預測嘅新資訊先會郁動未來股價。"], kw:["Old Information","Evidence 1","Already Priced In"] },
+          { qEn:"5. Are investment analysts useless?", qZh:"5. 投資分析員係咪完全無用？", stepsEn:["For picking stocks to beat the market, analysts have no advantage because public info is already priced in (Evidence 2).","However, analysts are useful in making the market efficient—their competition ensures prices quickly reflect public info!","They also help clients understand risk and build diversified portfolios (Ch. 10)."], stepsZh:["喺揀股跑贏大市方面，分析員無優勢，因為公開資訊已反映於現價（證據二）。","但佢哋嘅競爭正正令市場保持有效率，確保股價快速反映資訊。","同時佢哋亦可協助客戶評估風險同建立分散投資組合（第十章）。"], kw:["Evidence 2","Market Efficiency Enforcers","Portfolio Tailoring"] },
+          { qEn:"6. Is it possible to catch the best timing to buy a stock?", qZh:"6. 有無可能捕捉到買入股票嘅「最佳時機」(Best Timing)？", stepsEn:["No—catching the exact bottom requires predicting future price movements.","Under EMH, prices follow a random walk driven by unpredictable news.","Trying to time the market is pure guessing/luck rather than skill."], stepsZh:["無可能——捕捉最低位需要準確預測未來股價走勢。","喺 EMH 下，股價受不可預測新消息驅動而呈隨機漫步。","嘗試捕捉入市時機純屬靠運氣而唔係技術。"], kw:["Random Walk","Unpredictable News","Luck vs Skill"] },
+          { qEn:"7. When you consider selling a stock, is the price at which you bought it relevant?", qZh:"7. 當你考慮賣出一隻股票時，當年買入價有無關係？", stepsEn:["Completely irrelevant! Your purchase price is sunk historical information.","Today's market price already reflects all current information about expected future income.","You should decide based on future risk/return needs, not whether you are currently in gain or loss."], stepsZh:["完全無關！當年買入價係已過去嘅歷史舊資訊。","今日市價已經反映晒所有關於未來預期收入嘅最新資訊。","你應該根據未來風險回報需要作決定，而唔係睇當年買入價賺定蝕。"], kw:["Sunk / Old Info","Current True Worth","Forward-Looking Decision"] }
+        ]
+      },
+
+      ch10: {
+        badge: "Chapter 10 • Investment Portfolios",
+        titleEn: "Investment Return, Risk & Diversification",
+        titleZh: "第十章：投資回報、風險與分散投資",
+        descEn: "Ex-ante vs. ex-post returns, normal distribution (mean & SD), portfolio diversification, and No Free Lunch.",
+        descZh: "事前與事後回報率、常態分佈（均值與標準差）、投資組合分散風險，以及「無免費午餐」原則。",
+        flow: [
+          { id:"c10f1", en:"1. Rate of Return (ROR) & Ex-Ante vs. Ex-Post", zh:"1. 回報率與事前／事後區分", textEn:"ROR = [(P' - P) + d] / P = (Capital Gain + Income) / Purchase Price. Ex post ROR is actual past return (backward-looking). Ex ante ROR is uncertain future return (forward-looking).", textZh:"回報率 = [(P' - P) + d] / P = (資本增值 + 收入) / 買入價。事後 (Ex post) 係過去實際回報；事前 (Ex ante) 係不確定嘅未來預期回報。", nextEn:"Because ex-ante ROR is uncertain, how do we model its possible outcomes?—Step 2.", nextZh:"既然事前 ROR 係不確定嘅，我哋點樣用統計模型描述佢？——第二步。" },
+          { id:"c10f2", en:"2. Normal Distribution: Mean & Risk (σ)", zh:"2. 常態分佈：平均值與風險 (σ)", textEn:"Ex-ante ROR follows a bell-shaped Normal Distribution defined by Mean (center, a 'good') and Variance / Standard Deviation (spread, formally called RISK, a 'bad'). Investors prefer higher mean and lower risk.", textZh:"事前 ROR 呈鐘形常態分佈，由平均值（中心，好嘢）同標準差（離散度，正式稱為「風險」，壞嘢）描述。投資者偏好高均值、低風險。", nextEn:"Can an investor reduce risk WITHOUT sacrificing mean return? Yes, by combining assets—Step 3.", nextZh:"投資者可唔可以喺唔犧牲平均回報下減低風險？可以，透過組合多種資產——第三步。" },
+          { id:"c10f3", en:"3. Portfolio Mean Return", zh:"3. 投資組合平均回報", textEn:"A portfolio is a basket of assets with percentage weights. Portfolio Mean ROR is simply the weighted average of individual asset mean RORs (e.g., 20%×10% + 80%×20% = 18%).", textZh:"投資組合係按百分比權重分配嘅一籃子資產。組合平均回報率就係個別資產平均回報嘅加權平均值（如 20%×10% + 80%×20% = 18%）。", nextEn:"While portfolio mean is a simple weighted average, portfolio RISK behaves much better thanks to diversification—Step 4.", nextZh:"組合平均回報只係簡單加權平均，但組合「風險」卻可以透過分散投資大幅降低——第四步。" },
+          { id:"c10f4", en:"4. Diversification & Correlation", zh:"4. 分散投資與相關性", textEn:"Putting more assets into the basket reduces portfolio risk (Diversification Effect) because company-specific shocks cancel out. Diversification is strongest when assets are negatively correlated; full diversification spans companies, industries, and countries.", textZh:"加入更多資產可減低組合風險（分散投資效應），因個別公司衝擊互相抵銷。資產呈負相關時效果最強；全面分散須跨公司、跨行業、跨國家。", nextEn:"Once all investors diversify efficiently, what relationship emerges between risk and return across assets?—Step 5.", nextZh:"當所有投資者都充分分散風險後，市場上唔同資產嘅風險同回報會呈現咩關係？——第五步。" },
+          { id:"c10f5", en:"5. Equilibrium Risk-Return Tradeoff", zh:"5. 均衡風險回報權衡", textEn:"If X had higher mean AND lower risk than Y, everyone would buy X and sell Y -> Price(X) rises (mean X falls) and Price(Y) falls (mean Y rises) until lower risk = lower mean.", textZh:"若 X 回報高過 Y 且風險低過 Y，所有人會買 X 沽 Y -> X 升價（回報跌）、Y 跌價（回報升），直到低風險配低回報為止。", nextEn:"This gives the famous Markowitz frontier and real-world asset ladder—Step 6.", nextZh:"呢個均衡得出著名嘅馬可維茲前緣同現實資產風險階梯——第六步。" },
+          { id:"c10f6", en:"6. 'No Free Lunch' & Asset Ranking", zh:"6. 「無免費午餐」與資產風險階梯", textEn:"Markowitz Frontier: High risk = High return; Low risk = Low return ('No Free Lunch'). Increasing risk & return order: Govt Bonds -> Corporate Bonds -> Utility Shares -> Bank Shares -> Tech Shares.", textZh:"馬可維茲曲線：高風險高回報、低風險低回報（「無免費午餐」）。風險及回報由低至高：政府債券 -> 公司債券 -> 公用事業股 -> 銀行股 -> 科技股。", nextEn:"Mastery Check: You can now compute portfolio returns, explain diversification, and rank asset risk!", nextZh:"掌握完成：你已經識計組合回報、解釋分散風險同排列資產風險高低！" }
+        ],
+        mcqs: [
+          { id:"c10m1", level:"foundation", qEn:"You buy a stock at $100, receive a $5 dividend, and sell it at $115 after 1 year. What is your ROR?", qZh:"你以 $100 買入股票，期間收 $5 股息，一年後以 $115 賣出。你嘅回報率 (ROR) 係幾多？", opts:["15%","20%","5%","11.5%"], ans:1, expEn:"ROR = [(115 - 100) + 5] / 100 = (15 + 5) / 100 = 20%.", expZh:"ROR = [(115 - 100) + 5] / 100 = 20 / 100 = 20%。" },
+          { id:"c10m2", level:"foundation", qEn:"What is the difference between 'ex ante' and 'ex post' rate of return?", qZh:"「事前」(ex ante) 同「事後」(ex post) 回報率有咩分別？", opts:["Ex ante is backward-looking actual return; ex post is uncertain","Ex ante is forward-looking uncertain future return; ex post is actual realized past return","They are always identical","Ex post applies only to bonds"], ans:1, expEn:"Ex ante = forward-looking and uncertain; Ex post = backward-looking and actual.", expZh:"Ex ante 係向前睇、不確定嘅預期回報；Ex post 係向後睇、過去實際實現嘅回報。" },
+          { id:"c10m3", level:"foundation", qEn:"In portfolio theory, what statistical measure is formally called 'Risk'?", qZh:"喺投資組合理論中，邊個統計指標正式稱為「風險」(Risk)？", opts:["Mean","Standard Deviation (σ)","Median","Sample size"], ans:1, expEn:"The standard deviation (square root of variance) of the normal return distribution is formally called risk.", expZh:"常態分佈嘅標準差（方差嘅平方根）正式稱為「風險」。" },
+          { id:"c10m4", level:"foundation", qEn:"A portfolio invests 20% in Asset A (mean ROR 10%) and 80% in Asset B (mean ROR 20%). What is the portfolio mean ROR?", qZh:"投資組合將 20% 放喺資產 A（平均回報 10%），80% 放喺資產 B（平均回報 20%）。組合平均回報率係：", opts:["15%","18%","12%","30%"], ans:1, expEn:"Portfolio Mean ROR = 0.20 × 10% + 0.80 × 20% = 2% + 16% = 18%.", expZh:"組合平均回報 = 20%×10% + 80%×20% = 2% + 16% = 18%。" },
+          { id:"c10m5", level:"exam", qEn:"When is the diversification effect in reducing portfolio risk STRONGEST?", qZh:"喺咩情況下，分散投資減低組合風險嘅效果「最強」？", opts:["When assets are perfectly positively correlated (+1)","When assets are more negatively correlated","When you invest in only one company","When all assets are in the exact same industry"], ans:1, expEn:"Diversification effect is stronger when individual assets are more negatively correlated (moving in opposite directions).", expZh:"當個別資產之間呈更強嘅「負相關」(negatively correlated) 時，波動互相抵銷，減風險效果最強。" },
+          { id:"c10m6", level:"exam", qEn:"Suppose Asset X has higher mean return AND lower risk than Asset Y. How does the market restore equilibrium?", qZh:"假設資產 X 嘅平均回報高過 Y，同時風險又低過 Y。市場點樣恢復均衡？", opts:["Investors shift from Y to X -> Price(X) rises (mean X falls) and Price(Y) falls (mean Y rises)","Investors sell X and buy Y","Both prices stay fixed forever","Risk of X drops to zero"], ans:0, expEn:"Higher demand bids up Price(X), reducing X's future ROR; selling Price(Y) lowers its price and raises Y's future ROR until lower risk = lower mean.", expZh:"投資者沽 Y 買 X -> X 價格上升（預期回報跌）、Y 價格下跌（預期回報升），直到低風險配低回報。" },
+          { id:"c10m7", level:"foundation", qEn:"Which sequence correctly ranks assets from LOWEST risk/return to HIGHEST risk/return?", qZh:"以下邊個排序正確列出資產由「最低風險及回報」到「最高風險及回報」？", opts:["Tech shares -> Bank shares -> Utility shares -> Corporate bonds -> Govt bonds","Govt bonds -> Corporate bonds -> Utility shares -> Bank shares -> Tech shares","Corporate bonds -> Govt bonds -> Tech shares -> Bank shares -> Utility shares","Utility shares -> Govt bonds -> Bank shares -> Corporate bonds -> Tech shares"], ans:1, expEn:"Prof. Kwong's ladder: Government bonds < Corporate bonds < Utility shares < Bank shares < Tech shares.", expZh:"鄺教授資產階梯：政府債券 < 公司債券 < 公用事業股 < 銀行股 < 科技股。" },
+          { id:"c10m8", level:"exam", qEn:"Why is investing in multiple companies within the SAME industry inferior to investing across multiple industries and countries?", qZh:"點解只投資「同一行業」入面多間公司，分散風險效果差過跨行業同跨國家投資？", opts:["Same-industry firms have higher dividends","Factors affecting the entire industry (industry-wide shocks) cannot be diversified away within one industry","Government forbids buying two banks","Correlation is always -1 within one industry"], ans:1, expEn:"Within one industry, company-specific risk cancels out, but industry-wide shocks remain. Full diversification requires multiple industries and countries.", expZh:"同行業只可抵銷個別公司風險，但整個行業嘅共同衝擊無法避免；全面分散須跨行業同跨國家。" }
+        ],
+        tfs: [
+          { id:"c10t1", level:"foundation", ans:true, qEn:"Total return on an asset equals Capital Gain (P' - P) plus income (d) received during the holding period.", qZh:"資產總回報等於資本增值 (P' - P) 加上持有期間收到嘅收入 (d)。", expEn:"TRUE. Dividing Total Return by purchase price P gives the Rate of Return.", expZh:"正確。總回報除以買入價 P 就係回報率。" },
+          { id:"c10t2", level:"foundation", ans:false, qEn:"Ex post rate of return is forward-looking and uncertain.", qZh:"事後 (Ex post) 回報率係向前睇且不確定嘅。", expEn:"FALSE (Trap!). Ex post is backward-looking actual return; Ex ante is forward-looking and uncertain.", expZh:"錯誤（伏位！）。Ex post 係向後睇嘅過去實際回報；Ex ante 先係向前睇且不確定。" },
+          { id:"c10t3", level:"exam", ans:false, qEn:"Portfolio risk is simply the weighted average of the standard deviations of the individual assets.", qZh:"投資組合嘅風險只係個別資產標準差嘅簡單加權平均值。", expEn:"FALSE (Exam Trap!). Portfolio MEAN return is a weighted average, whereas portfolio RISK is LOWER than the weighted average whenever correlation < +1 (diversification effect)!", expZh:"錯誤（考試大伏位！）。組合「平均回報」先係加權平均；由於分散投資效應，只要相關性唔係完全正相關，組合「風險」會低過加權平均！" },
+          { id:"c10t4", level:"foundation", ans:true, qEn:"The 'No Free Lunch' hypothesis means that in equilibrium, higher expected return requires bearing higher risk.", qZh:"「無免費午餐」假說指喺均衡狀態下，想要更高預期回報就必須承擔更高風險。", expEn:"TRUE. Represented by the upward-sloping Markowitz efficient frontier.", expZh:"正確。由向上傾斜嘅馬可維茲前緣曲線所代表。" },
+          { id:"c10t5", level:"exam", ans:true, qEn:"If an asset's price rises because everyone rushes to buy it, its expected future rate of return decreases.", qZh:"如果因為人人搶買令某資產價格上升，佢嘅預期未來回報率就會下跌。", expEn:"TRUE. Since ROR = [(P' - P) + d] / P, a higher purchase price P lowers the rate of return.", expZh:"正確。因為 ROR = [(P' - P) + d] / P，買入價 P 升會令未來回報率下降。" },
+          { id:"c10t6", level:"foundation", ans:true, qEn:"Shares of utility companies (electricity, telecom) generally carry lower risk and lower mean return than shares of tech companies.", qZh:"公用事業股（電力、電訊）嘅風險同平均回報一般低於科技股。", expEn:"TRUE. Utilities have stable demand, whereas tech companies face high uncertainty and high expected returns.", expZh:"正確。公用事業需求穩定，科技股不確定性高但預期回報亦較高。" }
+        ],
+        blanks: [
+          { id:"c10b1", before:"Selling price minus purchase price (P' - P) is called", after:".", ans:["capital gain"], hintZh:"提示：資本增值" },
+          { id:"c10b2", before:"Forward-looking, uncertain future return is called", after:"rate of return.", ans:["ex ante"], hintZh:"提示：事前 (2個字)" },
+          { id:"c10b3", before:"The standard deviation of the return distribution is formally called", after:".", ans:["risk"], hintZh:"提示：風險 (4個字母)" },
+          { id:"c10b4", before:"Putting more assets into a basket to lower overall risk is the", after:"effect.", ans:["diversification"], hintZh:"提示：分散投資" },
+          { id:"c10b5", before:"Diversification works best when two assets are negatively", after:".", ans:["correlated"], hintZh:"提示：相關" },
+          { id:"c10b6", before:"High risk high return, low risk low return is known as the", after:"hypothesis.", ans:["no free lunch"], hintZh:"提示：無免費午餐" }
+        ],
+        teach: [
+          { qEn:"1. Can you rank any 2 of the 5 assets on the Markowitz curve (Slide 13)?", qZh:"1. 你可唔可以比較馬可維茲曲線上五類資產之中任意兩類嘅風險與回報？", stepsEn:["Ranking (lowest to highest risk & return): Government bonds < Corporate bonds < Utility shares < Bank shares < Tech shares.","Example comparison: Tech shares (Nvidia/Tesla) have higher risk and higher mean ROR than Bank shares (HSBC/BOC) because tech earnings are far more uncertain.","Under No Free Lunch, investors only hold riskier tech stocks if compensated by higher mean return."], stepsZh:["由低至高排序：政府債券 < 公司債券 < 公用事業股 < 銀行股 < 科技股。","比較例子：科技股（Nvidia/Tesla）比銀行股（滙豐/中銀）風險更高、平均回報亦更高，因為科技業前景更不確定。","喺「無免費午餐」原則下，投資者只有喺獲得更高預期回報補償時先會持有高風險科技股。"], kw:["No Free Lunch","Risk-Return Ladder","Uncertainty"] },
+          { qEn:"2. Cite examples of investors who are relatively sensitive to risk vs. insensitive to risk.", qZh:"2. 舉出對風險較敏感（厭惡風險）同對風險較不敏感嘅投資者例子。", stepsEn:["Risk-sensitive investors: Retirees living on savings, parents saving for imminent university tuition, low-wealth households -> prefer Govt/Corporate bonds or utility stocks.","Risk-insensitive investors: Young professionals with steady salaries and long time horizons, wealthy billionaires -> can tolerate volatile tech stocks for higher long-run mean return."], stepsZh:["對風險敏感（求穩）：靠積蓄生活嘅退休人士、即將交學費嘅家長、低資產家庭 -> 偏好政府／公司債券或公用股。","對風險較不敏感（進取）：有穩定收入且投資年期長嘅年輕人、富豪 -> 可承受科技股大波動以博取長線高回報。"], kw:["Retirees vs Young Investors","Time Horizon","Risk Appetite"] },
+          { qEn:"3. Explain how investment consultants tailor a portfolio to a client's risk appetite.", qZh:"3. 解釋投資顧問點樣根據客戶嘅風險胃納度身訂造投資組合。", stepsEn:["First, assess the client's risk tolerance, age, and financial goals.","Second, combine diversified low-risk assets (bonds/utilities) and high-risk assets (bank/tech stocks) using custom percentage weights.","Adjusting the weights moves the client along the risk-return tradeoff curve to match their exact comfort level while maximizing diversification."], stepsZh:["第一步：評估客戶嘅風險承受能力、年齡同財務目標。","第二步：按特定百分比權重組合分散嘅低風險資產（債券／公用股）同高風險資產（銀行／科技股）。","調整權重令客戶處於風險回報權衡曲線上最啱自己嘅位置，同時發揮最大分散風險效果。"], kw:["Asset Weights","Diversification","Risk-Return Tradeoff"] }
+        ]
+      },
+
+      ch11: {
+        badge: "Chapter 11 • Current Affairs & Course Review",
+        titleEn: "HK Current Affairs & Comprehensive Course Review",
+        titleZh: "第十一章：香港時事經濟分析與全課程總複習",
+        descEn: "HK low fertility (0.73), AI creative destruction, HK housing D&S, Quantitative Easing (QE), and Linked Exchange Rate.",
+        descZh: "香港超低生育率 (0.73)、AI 創造性破壞、香港高樓價供求分析、量化寬鬆 (QE) 與聯繫匯率制度。",
+        flow: [
+          { id:"c11f1", en:"1. HK Low Fertility Rate (0.73 vs 2.1)", zh:"1. 香港超低生育率 (0.73 vs 2.1)", textEn:"HK fertility dropped to 0.73 (replacement = 2.1) -> shrinking population & aging society (high tax/healthcare burden). Economic cause: Falling benefits (pensions, independent kids, corporate firms) + Rising costs (housing, education, career, helper).", textZh:"香港生育率跌至 0.73（維持人口需 2.1）-> 人口萎縮與老化（稅務及醫療負擔沉重）。經濟原因：養兒防老/勞力回報下降 + 住屋、教育、事業及外傭成本急升。", nextEn:"Alongside demographic shifts, rapid AI adoption is reshaping labor markets—Step 2.", nextZh:"除咗人口結構轉變，人工智能迅速發展亦正重塑勞動市場——第二步。" },
+          { id:"c11f2", en:"2. AI & Creative Destruction", zh:"2. 人工智能與創造性破壞", textEn:"AI excels at mental work (coding, data, translation) & robots at menial work, but lags in human-touch/physical+mental interplay (medical, teaching, arts, haircuts). Creative destruction creates AI gainers & losers -> social tension testing institutional resilience.", textZh:"AI 擅長腦力工作及機械人擅長重複體力工，但唔擅長身心結合及人情味服務（醫療、教學、藝術、剪髮）。創造性破壞產生贏家與輸家，考驗制度韌性。", nextEn:"Now let's examine Hong Kong's defining structural issue: the world's highest housing prices—Step 3.", nextZh:"跟住分析香港最核心嘅結構性問題：全球最高樓價——第三步。" },
+          { id:"c11f3", en:"3. High Housing Prices in HK (D&S)", zh:"3. 香港高樓價（供求分析）", textEn:"Supply is limited & inelastic: Govt owns all land (public auctions, redevelopment approval + land premium), high construction costs, few large developers. High Demand: population/income growth, low tax/borrowing cost, 'nobody wants prices to drop'. High stakes for govt land revenue, banks, MTRC/URA/HA.", textZh:"供應有限且缺乏彈性：政府擁有所有土地（拍賣、重建須審批及補地價）、建築成本高、大發展商主導。需求高：人口收入增長、低借貸成本、無人想樓價跌。政府賣地收入、銀行及港鐵/市建局/房委會利益攸關。", nextEn:"Global monetary policy (QE) further fueled HK asset prices through the exchange rate peg—Step 4.", nextZh:"全球貨幣政策（量化寬鬆）透過匯率制度進一步推高香港資產價格——第四步。" },
+          { id:"c11f4", en:"4. Quantitative Easing (QE)", zh:"4. 量化寬鬆 (QE)", textEn:"QE puts more paper money into circulation -> lowers interest rates to help weak firms borrow. Side effect: inflates goods prices AND asset prices (worsening inequality & housing unaffordability). Hard to exit QE without sharp interest rate spikes.", textZh:"QE 投放更多銀紙流通 -> 壓低利率助企業借貸。副作用：引發商品通脹及「資產價格通脹」（加劇貧富懸殊及樓價難負擔）。退出 QE 時利率易急升。", nextEn:"Why does US QE directly lower Hong Kong interest rates and inflate HK housing?—Step 5.", nextZh:"點解美國搞 QE 會直接拉低香港利率並推高香港樓價？——第五步。" },
+          { id:"c11f5", en:"5. Linked Exchange Rate System (7.75–7.85)", zh:"5. 聯繫匯率制度 (7.75–7.85)", textEn:"HKD is pegged to USD at 1 USD = 7.8 HKD (band 7.75–7.85). When US does QE (US r falls), traders buy HKD/sell USD -> HKMA sells HKD, buys USD, and lowers HK r to keep peg. Thus US and HK interest rates move together!", textZh:"港元與美元掛鈎於 7.8（區間 7.75–7.85）。美國 QE 令美息跌，資金買港元沽美元 -> 金管局沽港元買美元並減港息以維持匯率。故港美息口同步！", nextEn:"Synthesize all 5 chapters for Prof. Kwong's Course Review—Step 6.", nextZh:"總結全五章重點完成鄺教授課程總複習——第六步。" },
+          { id:"c11f6", en:"6. Comprehensive Course Synthesis", zh:"6. 全課程知識貫通", textEn:"Connect Ch.7 (Incentives), Ch.8 (IS vs LFS), Ch.9 (EMH & Valuation), Ch.10 (Diversification), and Ch.11 (Macro/Current Affairs) into one coherent economic toolkit.", textZh:"將第七章（誘因）、第八章（干預 vs 放任）、第九章（效率市場）、第十章（分散投資）同第十一章（時事宏觀）融會貫通。", nextEn:"Mastery Check: You are ready to tackle the Final Exam Arena!", nextZh:"掌握完成：你已經準備好挑戰終極模擬試場！" }
+        ],
+        mcqs: [
+          { id:"c11m1", level:"foundation", qEn:"Hong Kong's fertility rate dropped to 0.73 in 2026, far below the replacement rate of:", qZh:"香港 2026 年生育率跌至 0.73，遠低於維持人口規模所需嘅：", opts:["1.2","2.1","3.0","1.5"], ans:1, expEn:"A fertility rate of 2.1 children per woman is required to keep population size stable.", expZh:"每名女性平均生育 2.1 名子女先可以維持人口規模不變。" },
+          { id:"c11m2", level:"foundation", qEn:"Which economic change explains declining fertility rates in modern societies?", qZh:"邊項經濟轉變解釋咗現代社會生育率持續下降？", opts:["Rising economic benefits of children and falling housing costs","Decreasing economic benefits of children (pensions, independent adults) and rising costs (housing, education, career)","Government bans on marriage","Lower healthcare costs"], ans:1, expEn:"Children provide fewer labor/old-age financial returns today while housing, education, and opportunity costs have surged.", expZh:"現代養兒防老及勞力回報減少，同時住屋、教育同事業機會成本大幅上升。" },
+          { id:"c11m3", level:"exam", qEn:"According to Prof. Kwong, which type of work is AI LESS good at replacing?", qZh:"根據鄺教授分析，人工智能 (AI) 較「唔擅長」取代邊類工作？", opts:["Computer programming and data analysis","Translation and script editing","Tasks requiring interplay of mental and physical skills plus personal touch (e.g. medical, teaching, haircuts)","Chess and mathematical proofs"], ans:2, expEn:"AI excels at pure mental tasks and robots at repetitive menial work, but struggles with physical+mental interplay and personal touch.", expZh:"AI 擅長純腦力同重複體力工，但唔擅長身心協調同人情味服務（醫療、教學、剪髮）。" },
+          { id:"c11m4", level:"exam", qEn:"Why is new housing supply in Hong Kong relatively inelastic?", qZh:"點解香港嘅新房屋供應相對缺乏彈性 (inelastic)？", opts:["Because private individuals own unlimited land","Because the government owns all land, controls public auctions, and requires approval plus land premium for redevelopment","Because construction labor is free","Because nobody wants to live in HK"], ans:1, expEn:"Government land ownership, limited land auctions, redevelopment premiums, and high building costs make HK housing supply inelastic.", expZh:"政府擁有所有土地、拍賣有限、重建須審批及補地價，加上建築成本高，令新樓供應缺乏彈性。" },
+          { id:"c11m5", level:"foundation", qEn:"What is the immediate monetary goal of Quantitative Easing (QE), and what is its major side effect?", qZh:"量化寬鬆 (QE) 嘅直接目標係咩？佢又有咩主要副作用？", opts:["Raise interest rates; causes deflation","Keep interest rates low to support weak businesses; side effect is goods and asset price inflation","Strengthen currency; lowers housing prices","Eliminate government debt; lowers stock prices"], ans:1, expEn:"QE injects paper money to keep interest rates low, but inflates goods prices and asset prices (worsening inequality).", expZh:"QE 印銀紙壓低利率助弱勢企業，但副作用係引發商品通脹同資產價格通脹（加劇貧富懸殊）。" },
+          { id:"c11m6", level:"exam", qEn:"Under Hong Kong's Linked Exchange Rate System, within what band does the HKMA keep the USD/HKD exchange rate?", qZh:"喺香港聯繫匯率制度下，金管局將美元兌港元匯率維持喺邊個區間之內？", opts:["7.00 to 8.00","7.75 to 7.85","7.50 to 8.50","Fixed rigidly at 7.80 with zero fluctuation"], ans:1, expEn:"The peg center is 1 USD = 7.8 HKD, and HKMA intervenes if market forces push it outside 7.75 to 7.85.", expZh:"聯繫匯率中心為 7.8，金管局承諾將波幅限制喺 7.75 至 7.85 區間之內。" },
+          { id:"c11m7", level:"exam", qEn:"When the US conducts QE and US interest rates fall, what must the HKMA do to defend the HKD peg?", qZh:"當美國推行 QE 令美息下跌時，金管局必須點做去捍衛聯繫匯率？", opts:["Buy HKD, sell USD, and raise HK interest rates","Sell HKD, buy USD, and lower HK interest rates","Stop all foreign exchange trading","Re-peg HKD to the Euro"], ans:1, expEn:"Lower US rates cause capital inflows into HKD (pushing HKD up). HKMA sells HKD, buys USD, and lowers HK interest rates to relieve appreciation pressure.", expZh:"美息跌吸引資金買港元推高匯價，金管局須沽港元、買美元並減低港息以紓緩升值壓力。" },
+          { id:"c11m8", level:"foundation", qEn:"Why are 'stakes high' if Hong Kong housing prices drop sharply?", qZh:"點解如果香港樓價急跌，各方「利害關係極大」(Stakes are high)？", opts:["Only foreign tourists are affected","Government land revenue, bank profits, construction workers, and MTRC/URA/Housing Authority all depend on property","Interest rates would drop to negative 50%","Fertility rates would jump to 5.0"], ans:1, expEn:"Govt revenue, bank mortgage profits, construction employment, and semi-govt bodies (MTRC, URA, HA) heavily depend on housing prices.", expZh:"政府賣地收入、銀行按揭利潤、建造業工人同港鐵／市建局／房委會收入都高度依賴樓市。" }
+        ],
+        tfs: [
+          { id:"c11t1", level:"foundation", ans:true, qEn:"In modern societies, pension schemes and independent adult children have reduced the economic benefit of having children.", qZh:"現代社會中，退休金制度同子女長大後獨立減低咗生育子女嘅經濟回報。", expEn:"TRUE. Combined with rising education and housing costs, this explains HK's 0.73 fertility rate.", expZh:"正確。加上教育同住屋成本上升，解釋咗香港 0.73 嘅超低生育率。" },
+          { id:"c11t2", level:"exam", ans:false, qEn:"AI technological progress benefits all workers equally without creating social tension.", qZh:"人工智能科技進步令所有打工仔平均受惠，唔會產生社會張力。", expEn:"FALSE (Trap!). Creative destruction creates AI gainers and AI losers, causing rising social tension that tests institutional resilience.", expZh:"錯誤（伏位！）。創造性破壞產生贏家與輸家，引發社會張力並考驗制度韌性。" },
+          { id:"c11t3", level:"foundation", ans:true, qEn:"All land in Hong Kong is owned by the government, and redeveloping existing land requires government approval and payment of a land premium.", qZh:"香港所有土地均屬政府所有，重建已發展土地須獲政府批准及繳付補地價。", expEn:"TRUE. This is a primary reason why HK housing supply is inelastic.", expZh:"正確。呢個係香港房屋供應缺乏彈性嘅核心原因。" },
+          { id:"c11t4", level:"exam", ans:true, qEn:"Ending Quantitative Easing (QE) is difficult because interest rates can jump markedly, especially during inflation.", qZh:"結束量化寬鬆 (QE) 好困難，因為利率可能會大幅急升，尤其喺通脹時期。", expEn:"TRUE. As seen in 2023, unwinding QE causes sharp rate hikes that hurt borrowers and asset prices.", expZh:"正確。正如 2023 年所見，退市加息會令借貸成本同資產市場受壓。" },
+          { id:"c11t5", level:"exam", ans:false, qEn:"Under the Linked Exchange Rate System, Hong Kong's exchange rate never changes at all and stays locked at exactly 7.8000.", qZh:"喺聯繫匯率制度下，港元匯率完全唔會郁，永遠鎖死喺 7.8000。", expEn:"FALSE (Trap!). Market D&S moves the rate freely within the 7.75 to 7.85 band; HKMA intervenes only to keep it inside that band.", expZh:"錯誤（伏位！）。匯率其實由市場供求喺 7.75 至 7.85 區間內浮動，金管局只喺觸及上下限時出手干預。" },
+          { id:"c11t6", level:"foundation", ans:true, qEn:"Under the Linked Exchange Rate System, US interest rates and Hong Kong interest rates generally move together.", qZh:"喺聯繫匯率制度下，美國利率同香港利率通常會同步變動。", expEn:"TRUE. Because capital flows freely to higher-rate currencies, HKMA adjusts HK rates to match US rates.", expZh:"正確。因為資金自由流向高息貨幣，金管局須跟隨美息調整港息。" }
+        ],
+        blanks: [
+          { id:"c11b1", before:"To maintain population size without immigration, a society needs a fertility rate of", after:".", ans:["2.1"], hintZh:"提示：數字 2.1" },
+          { id:"c11b2", before:"Tech progress creates winners and losers through a process called", after:".", ans:["creative destruction"], hintZh:"提示：創造性破壞" },
+          { id:"c11b3", before:"Redeveloping existing land in HK requires government approval and payment of a", after:".", ans:["land premium"], hintZh:"提示：補地價" },
+          { id:"c11b4", before:"Putting more paper money into circulation to keep interest rates low is called", after:".", ans:["quantitative easing","qe"], hintZh:"提示：量化寬鬆" },
+          { id:"c11b5", before:"QE pushes up housing and stock prices, a side effect known as", after:".", ans:["asset price inflation"], hintZh:"提示：資產價格通脹" },
+          { id:"c11b6", before:"HKMA keeps the USD/HKD exchange rate within the", after:"to 7.85 band.", ans:["7.75"], hintZh:"提示：數字 7.75" }
+        ],
+        teach: [
+          { qEn:"1. Course Review Block 1: Incentive Schemes (Ch. 7)", qZh:"1. 課程總複習一：誘因制度 (Ch. 7)", stepsEn:["Incentive scheme links variable pay (x%) to an observable performance indicator to solve Hidden Action.","Increases worker risk via Risk Absorption (uncontrollable luck/economy shocks); Stock Options use stock price for CEOs/IT.","Ratchet effect = holding back effort so boss won't raise targets; Multi-task bias = neglecting unrewarded tasks."], stepsZh:["誘因制度將浮動薪酬 (x%) 同表現指標掛鈎以解決隱藏行動。","高 x% 令員工承受外在運氣波動（Risk Absorption）；認股權用股價激勵 CEO/IT。","棘輪效應＝開頭留力免被加目標；多任務偏差＝忽略無獎賞嘅重要任務。"], kw:["Risk Absorption","Stock Option","Ratchet Effect","Multi-task Bias"] },
+          { qEn:"2. Course Review Block 2: Government Intervention (Ch. 8)", qZh:"2. 課程總複習二：政府干預 (Ch. 8)", stepsEn:["Externalities: IS uses taxes/subsidies; LFS prefers stakeholder bargaining. Food safety: IS regulates; LFS uses reviews, warranties & reputation.","Infrastructure: IS says govt provides; LFS says contract out design/build/operate to private firms.","Inequality: IS redistributes for fairness & stability; LFS warns taxes violate property rights and are distortionary."], stepsZh:["外部性：IS 徵稅補貼；LFS 主張協商。食品安全：IS 規管；LFS 靠評論、保養同商譽。","基建：IS 主張政府做；LFS 主張外判俾私營機構。","貧富懸殊：IS 為公平穩定再分配；LFS 指稅收侵犯產權且具扭曲性。"], kw:["IS vs LFS","Externalities","Contract Out","Distortionary"] },
+          { qEn:"3. Course Review Block 3: Efficient Market & Valuation (Ch. 9)", qZh:"3. 課程總複習三：效率市場與估值 (Ch. 9)", stepsEn:["Asset = anything giving future income; value = discounted sum of future income (r rises -> value falls).","Only NEW info moves prices; old/public info is already reflected (EMH). Undervalued (Price < True Worth) rises; Overvalued falls.","Price charts (trading rules) use old info and cannot predict future price changes (Random Walk)."], stepsZh:["資產＝帶嚟未來收入嘅嘢；價值＝未來收入折現總和（r 升 -> 價值跌）。","只有「新資訊」郁動價格，舊／公開資訊已反映（EMH）。低估升、高估跌。","股價圖表屬舊資訊，無法預測未來走勢（隨機漫步）。"], kw:["Discounted Value","New Info vs Old Info","Under/Over-valued","Price Charts"] },
+          { qEn:"4. Course Review Block 4: Investment Portfolios (Ch. 10)", qZh:"4. 課程總複習四：投資組合 (Ch. 10)", stepsEn:["Asset ownership carries ex-ante return uncertainty (Risk = standard deviation σ).","Diversification (combining negatively correlated assets across industries/countries) lowers portfolio risk.","High-risk-high-return ('No Free Lunch'); IT lowers info costs; analysts make markets efficient and tailor portfolios to risk appetite."], stepsZh:["持有資產面對事前預期回報不確定性（風險＝標準差 σ）。","分散投資（跨行業跨國組合負相關資產）可降低組合風險。","高風險高回報（「無免費午餐」）；IT 降低資訊成本；分析員促進市場效率並度身訂造組合。"], kw:["Diversification","No Free Lunch","IT & Analysts","Risk Appetite"] }
+        ]
+      }
+    };
+
+    /* -------------------------------------------------------------------
+       4. APPLICATION STATE & LOCALSTORAGE
+    -------------------------------------------------------------------- */
+    const STORAGE_KEY = "econ1220_studio_v2";
+    let state = {
+      tab: "ch7",
+      subtab: "flow",
+      lang: "bilingual",
+      mode: "foundation",
+      masteredFlow: {},
+      quizAnswered: {},
+      quizCorrect: {},
+      masteredSpell: {},
+      missedSpell: {},
+      teachDone: {},
+      practiceFilter: "all"
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          Object.assign(state, parsed);
+        }
+      } catch (e) { /* Ignore */ }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          masteredFlow: state.masteredFlow,
+          quizAnswered: state.quizAnswered,
+          quizCorrect: state.quizCorrect,
+          masteredSpell: state.masteredSpell,
+          missedSpell: state.missedSpell,
+          teachDone: state.teachDone
+        }));
+      } catch (e) { /* Ignore */ }
+    }
+
+    /* -------------------------------------------------------------------
+       5. NAVIGATION, LANGUAGE & MODE CONTROLLERS
+    -------------------------------------------------------------------- */
+    function setLanguage(lang) {
+      state.lang = lang;
+      document.body.classList.remove("lang-bilingual", "lang-en", "lang-zh");
+      document.body.classList.add("lang-" + lang);
+      ["bilingual", "en", "zh"].forEach(l => {
+        const btn = document.getElementById("btn-lang-" + l);
+        btn.className = l === lang
+          ? "px-2.5 py-1.5 rounded-lg bg-white text-[#4B2E83] shadow"
+          : "px-2.5 py-1.5 rounded-lg text-purple-200 hover:text-white";
+      });
+    }
+
+    function setScaffoldMode(mode) {
+      state.mode = mode;
+      document.body.classList.remove("mode-foundation", "mode-exam");
+      document.body.classList.add("mode-" + mode);
+      document.getElementById("btn-mode-foundation").className = mode === "foundation"
+        ? "px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 shadow"
+        : "px-2.5 py-1.5 rounded-lg text-purple-200 hover:text-white";
+      document.getElementById("btn-mode-exam").className = mode === "exam"
+        ? "px-2.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 shadow"
+        : "px-2.5 py-1.5 rounded-lg text-purple-200 hover:text-white";
+      // Refresh active view so spelling tiles / filters adapt immediately
+      if (state.tab === "spelling") renderSpellingEngine("all", "spelling-view");
+      else if (state.tab !== "arena" && state.subtab === "spell") renderSpellingEngine(state.tab, "subtab-body");
+    }
+
+    function selectTab(tabId) {
+      state.tab = tabId;
+      ["ch7", "ch8", "ch9", "ch10", "ch11", "spelling", "arena"].forEach(id => {
+        const btn = document.getElementById("tab-" + id);
+        if (id === tabId) {
+          btn.className = "top-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-[#C59B27] text-slate-950 shadow";
+        } else if (id === "spelling") {
+          btn.className = "top-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-emerald-300 border border-emerald-400/40 hover:bg-emerald-500/20";
+        } else if (id === "arena") {
+          btn.className = "top-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-amber-300 border border-amber-400/40 hover:bg-amber-500/20";
+        } else {
+          btn.className = "top-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-purple-100 hover:bg-purple-800";
+        }
+      });
+
+      document.getElementById("chapter-view").classList.add("hidden");
+      document.getElementById("spelling-view").classList.add("hidden");
+      document.getElementById("arena-view").classList.add("hidden");
+
+      if (tabId === "spelling") {
+        document.getElementById("spelling-view").classList.remove("hidden");
+        renderSpellingEngine("all", "spelling-view");
+      } else if (tabId === "arena") {
+        document.getElementById("arena-view").classList.remove("hidden");
+        renderArenaLobby();
+      } else {
+        document.getElementById("chapter-view").classList.remove("hidden");
+        const ch = CHAPTERS[tabId];
+        document.getElementById("ch-badge").textContent = ch.badge;
+        document.getElementById("ch-title").innerHTML = `<span class="en">${ch.titleEn}</span> <span class="zh text-[#4B2E83] block sm:inline sm:ml-2">${ch.titleZh}</span>`;
+        document.getElementById("ch-desc").innerHTML = `<span class="en">${ch.descEn}</span> <span class="zh block">${ch.descZh}</span>`;
+        updateChapterBadge();
+        selectSubTab(state.subtab);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectSubTab(subId) {
+      state.subtab = subId;
+      ["flow", "sim", "practice", "spell", "teach"].forEach(id => {
+        const btn = document.getElementById("sub-" + id);
+        btn.className = id === subId
+          ? "sub-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-[#4B2E83] text-white shadow text-center"
+          : "sub-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-purple-50 text-center";
+      });
+
+      if (subId === "flow") renderFlowSubTab();
+      else if (subId === "sim") renderSimulatorSubTab();
+      else if (subId === "practice") renderPracticeSubTab();
+      else if (subId === "spell") renderSpellingEngine(state.tab, "subtab-body");
+      else if (subId === "teach") renderTeachSubTab();
+    }
+
+    function updateProgressUI() {
+      // Total items: 30 flow + 100 practice (20*5) + 55 spelling + 26 teach = 211
+      const flowDone = Object.keys(state.masteredFlow).length;
+      const quizDone = Object.keys(state.quizCorrect).length;
+      const spellDone = Object.keys(state.masteredSpell).length;
+      const teachDone = Object.keys(state.teachDone).length;
+      const total = 30 + 100 + 55 + 26;
+      const done = flowDone + quizDone + spellDone + teachDone;
+      const pct = Math.round((done / total) * 100);
+
+      document.getElementById("global-pct").textContent = pct + "%";
+      document.getElementById("global-bar").style.width = pct + "%";
+      document.getElementById("global-counts").textContent = `Flow ${flowDone}/30 • Drills ${quizDone}/100 • Spelling ${spellDone}/55 • Teach ${teachDone}/26`;
+      updateChapterBadge();
+    }
+
+    function updateChapterBadge() {
+      if (!CHAPTERS[state.tab]) return;
+      const ch = CHAPTERS[state.tab];
+      let total = ch.flow.length + ch.mcqs.length + ch.tfs.length + ch.blanks.length + 11 + ch.teach.length;
+      let done = 0;
+      ch.flow.forEach(f => { if (state.masteredFlow[f.id]) done++; });
+      ch.mcqs.forEach(q => { if (state.quizCorrect[q.id]) done++; });
+      ch.tfs.forEach(q => { if (state.quizCorrect[q.id]) done++; });
+      ch.blanks.forEach(q => { if (state.quizCorrect[q.id]) done++; });
+      SPELLING_TERMS.filter(s => s.ch === state.tab).forEach(s => { if (state.masteredSpell[s.id]) done++; });
+      ch.teach.forEach((_, i) => { if (state.teachDone[`${state.tab}_t${i}`]) done++; });
+      document.getElementById("ch-progress-badge").textContent = `Chapter Mastery 本章進度: ${Math.round((done / total) * 100)}% (${done}/${total})`;
+    }
+
+    /* -------------------------------------------------------------------
+       6. SUB-TAB 1: 6-STEP LOGICAL FLOW MAP
+    -------------------------------------------------------------------- */
+    function renderFlowSubTab() {
+      const ch = CHAPTERS[state.tab];
+      const body = document.getElementById("subtab-body");
+      body.innerHTML = `
+        <div class="space-y-4">
+          ${ch.flow.map((step, idx) => {
+            const done = !!state.masteredFlow[step.id];
+            return `
+              <div class="bg-white rounded-2xl p-5 shadow-sm border-2 ${done ? "border-emerald-400" : "border-slate-200"}">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                  <div>
+                    <h3 class="text-base sm:text-lg font-black text-[#4B2E83] en">${step.en}</h3>
+                    <h4 class="text-sm sm:text-base font-extrabold text-slate-800 zh">${step.zh}</h4>
+                  </div>
+                  <button onclick="toggleFlowMaster('${step.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition self-start sm:self-auto ${done ? "bg-emerald-600 text-white" : "bg-slate-100 hover:bg-purple-100 text-slate-700"}">
+                    ${done ? "✅ Mastered 已掌握" : "☑️ Mark Mastered 標記掌握"}
+                  </button>
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed en">${step.textEn}</p>
+                <p class="text-sm text-slate-800 leading-relaxed mt-1 font-medium zh">${step.textZh}</p>
+
+                <div class="mt-3 pt-3 border-t border-dashed border-purple-200 bg-purple-50/70 rounded-xl px-3.5 py-2.5 text-xs">
+                  <span class="font-black text-[#4B2E83] uppercase">🔗 ${idx < ch.flow.length - 1 ? "Why this leads to the next step 因果銜接：" : "Exam Conclusion 終極結論："}</span>
+                  <span class="text-slate-700 en ml-1">${step.nextEn}</span>
+                  <span class="text-slate-800 block mt-0.5 zh">${step.nextZh}</span>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function toggleFlowMaster(id) {
+      if (state.masteredFlow[id]) delete state.masteredFlow[id];
+      else state.masteredFlow[id] = true;
+      saveState();
+      updateProgressUI();
+      renderFlowSubTab();
+    }
+
+    /* -------------------------------------------------------------------
+       7. SUB-TAB 2: ALL 5 BESPOKE INTERACTIVE SIMULATORS
+    -------------------------------------------------------------------- */
+    function renderSimulatorSubTab() {
+      const body = document.getElementById("subtab-body");
+      if (state.tab === "ch7") {
+        body.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+            <div>
+              <span class="px-2.5 py-0.5 text-xs font-extrabold bg-amber-100 text-amber-800 rounded-full">⚡ Ch. 7 Interactive Lab</span>
+              <h3 class="text-xl font-black text-slate-900 mt-1"><span class="en">High-Power Incentive (x%) &amp; Risk-Effort Simulator</span> <span class="zh text-[#4B2E83] ml-1">高強度誘因與風險權衡模擬器</span></h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div>
+                <label class="text-xs font-extrabold text-slate-700 flex justify-between"><span>Commission Rate (x%):</span><span id="c7-x-val" class="text-[#4B2E83]">50%</span></label>
+                <input id="c7-x" type="range" min="0" max="100" value="50" oninput="calcCh7Sim()" class="w-full mt-2" />
+              </div>
+              <div>
+                <label class="text-xs font-extrabold text-slate-700 flex justify-between"><span>External Luck Volatility:</span><span id="c7-luck-val" class="text-amber-700">50%</span></label>
+                <input id="c7-luck" type="range" min="10" max="100" value="50" oninput="calcCh7Sim()" class="w-full mt-2" />
+              </div>
+              <div>
+                <label class="text-xs font-extrabold text-slate-700 flex justify-between"><span>Worker Risk Aversion:</span><span id="c7-risk-val" class="text-rose-700">60%</span></label>
+                <input id="c7-risk" type="range" min="10" max="100" value="60" oninput="calcCh7Sim()" class="w-full mt-2" />
+              </div>
+            </div>
+            <div id="c7-sim-out" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        `;
+        calcCh7Sim();
+      } else if (state.tab === "ch8") {
+        body.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+            <div>
+              <span class="px-2.5 py-0.5 text-xs font-extrabold bg-amber-100 text-amber-800 rounded-full">⚡ Ch. 8 Interactive Lab</span>
+              <h3 class="text-xl font-black text-slate-900 mt-1"><span class="en">IS vs. LFS Policy Clash &amp; Externality/Coase Simulator</span> <span class="zh text-[#4B2E83] ml-1">干預 vs 放任政策對決與外部性模擬器</span></h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${[
+                ["monopoly","Natural Monopoly 自然壟斷"],
+                ["externality","Externalities 外部性"],
+                ["public","Public Goods 公共物品"],
+                ["info","Lack of Info 資訊不足"],
+                ["inequality","Income Inequality 收入不均"]
+              ].map(([k,lbl], idx) => `
+                <button onclick="renderCh8Topic('${k}')" id="c8-btn-${k}" class="c8-topic-btn px-3 py-2 rounded-xl text-xs font-bold ${idx===0 ? "bg-[#4B2E83] text-white" : "bg-slate-100 text-slate-700"}">${lbl}</button>
+              `).join("")}
+            </div>
+            <div id="c8-clash-box"></div>
+            <div class="bg-purple-50 rounded-xl p-4 border border-purple-200 space-y-3">
+              <div class="text-xs font-black uppercase text-[#4B2E83]">Pigouvian Tax vs. Coase Bargaining Cost Simulator 稅收 vs 集體談判成本</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="text-xs font-bold text-slate-700 flex justify-between"><span>Externality Damage / Pack:</span><span id="c8-dmg-v" class="text-[#4B2E83]">$30</span></label>
+                  <input id="c8-dmg" type="range" min="10" max="80" value="30" oninput="updateCh8Econ()" class="w-full mt-1" />
+                </div>
+                <div>
+                  <label class="text-xs font-bold text-slate-700 flex justify-between"><span>IT / Bargaining Transaction Cost:</span><span id="c8-barg-v" class="text-emerald-700">$15</span></label>
+                  <input id="c8-barg" type="range" min="5" max="80" value="15" oninput="updateCh8Econ()" class="w-full mt-1" />
+                </div>
+              </div>
+              <div id="c8-econ-out" class="text-xs sm:text-sm font-semibold text-slate-800 bg-white p-3 rounded-lg border border-purple-100"></div>
+            </div>
+          </div>
+        `;
+        renderCh8Topic("monopoly");
+        updateCh8Econ();
+      } else if (state.tab === "ch9") {
+        body.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+            <div>
+              <span class="px-2.5 py-0.5 text-xs font-extrabold bg-amber-100 text-amber-800 rounded-full">⚡ Ch. 9 Interactive Lab</span>
+              <h3 class="text-xl font-black text-slate-900 mt-1"><span class="en">Present Value &amp; Under/Over-Valued Asset Calculator</span> <span class="zh text-[#4B2E83] ml-1">資產折現估值與高估／低估計算機</span></h3>
+              <p class="text-xs text-slate-600 mt-0.5">Pre-loaded with Prof. Kwong's Slide 5 example ($100, $100, $3000 at r = 5% &rarr; $2,777.51).</p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div><label class="text-xs font-bold text-slate-600">Year 1 Cash (x1)</label><input id="c9-x1" type="number" value="100" oninput="calcCh9Sim()" class="w-full mt-1 px-3 py-2 rounded-lg border font-bold text-sm" /></div>
+              <div><label class="text-xs font-bold text-slate-600">Year 2 Cash (x2)</label><input id="c9-x2" type="number" value="100" oninput="calcCh9Sim()" class="w-full mt-1 px-3 py-2 rounded-lg border font-bold text-sm" /></div>
+              <div><label class="text-xs font-bold text-slate-600">Year 3 Cash (x3)</label><input id="c9-x3" type="number" value="3000" oninput="calcCh9Sim()" class="w-full mt-1 px-3 py-2 rounded-lg border font-bold text-sm" /></div>
+              <div><label class="text-xs font-bold text-slate-600">Interest Rate r (%)</label><input id="c9-r" type="number" step="0.5" value="5" oninput="calcCh9Sim()" class="w-full mt-1 px-3 py-2 rounded-lg border font-bold text-sm text-[#4B2E83]" /></div>
+              <div class="col-span-2 sm:col-span-1"><label class="text-xs font-bold text-slate-600">Current Market Price</label><input id="c9-p" type="number" value="2600" oninput="calcCh9Sim()" class="w-full mt-1 px-3 py-2 rounded-lg border font-bold text-sm text-amber-700" /></div>
+            </div>
+            <div id="c9-sim-out"></div>
+          </div>
+        `;
+        calcCh9Sim();
+      } else if (state.tab === "ch10") {
+        body.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+            <div>
+              <span class="px-2.5 py-0.5 text-xs font-extrabold bg-amber-100 text-amber-800 rounded-full">⚡ Ch. 10 Interactive Lab</span>
+              <h3 class="text-xl font-black text-slate-900 mt-1"><span class="en">2-Asset Portfolio Diversification &amp; Markowitz Simulator</span> <span class="zh text-[#4B2E83] ml-1">兩資產分散投資與馬可維茲曲線模擬器</span></h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div>
+                <label class="text-xs font-extrabold text-slate-700 flex justify-between"><span>Weight in Asset A (Utility, Mean 8%, Risk 10%):</span><span id="c10-w-val" class="text-[#4B2E83]">50%</span></label>
+                <input id="c10-w" type="range" min="0" max="100" value="50" oninput="calcCh10Sim()" class="w-full mt-2" />
+                <div class="text-[11px] text-slate-500 mt-1">Remaining <span id="c10-wb">50%</span> in Asset B (Tech Stock, Mean 20%, Risk 30%)</div>
+              </div>
+              <div>
+                <label class="text-xs font-extrabold text-slate-700 flex justify-between"><span>Correlation between A &amp; B (ρ):</span><span id="c10-rho-val" class="text-emerald-700">-0.4</span></label>
+                <input id="c10-rho" type="range" min="-1" max="1" step="0.1" value="-0.4" oninput="calcCh10Sim()" class="w-full mt-2" />
+                <div class="text-[11px] text-slate-500 mt-1">-1.0 = Perfect Negative Correlation (Strongest Diversification!)</div>
+              </div>
+            </div>
+            <div id="c10-sim-out" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center"></div>
+            <div class="bg-purple-50 rounded-xl p-4 border border-purple-200">
+              <div class="text-xs font-black text-[#4B2E83] uppercase mb-2">Prof. Kwong's Risk-Return Ladder (Lowest &rarr; Highest):</div>
+              <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                <span class="px-2.5 py-1 rounded-lg bg-white border">1. Govt Bonds 政府債券</span> &rarr;
+                <span class="px-2.5 py-1 rounded-lg bg-white border">2. Corporate Bonds 公司債券</span> &rarr;
+                <span class="px-2.5 py-1 rounded-lg bg-white border">3. Utility Shares 公用股</span> &rarr;
+                <span class="px-2.5 py-1 rounded-lg bg-white border">4. Bank Shares 銀行股</span> &rarr;
+                <span class="px-2.5 py-1 rounded-lg bg-amber-100 border border-amber-300 text-amber-900">5. Tech Shares 科技股</span>
+              </div>
+            </div>
+          </div>
+        `;
+        calcCh10Sim();
+      } else if (state.tab === "ch11") {
+        body.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+            <div>
+              <span class="px-2.5 py-0.5 text-xs font-extrabold bg-amber-100 text-amber-800 rounded-full">⚡ Ch. 11 Interactive Lab</span>
+              <h3 class="text-xl font-black text-slate-900 mt-1"><span class="en">HK Linked Exchange Rate (7.75–7.85) &amp; US QE Simulator</span> <span class="zh text-[#4B2E83] ml-1">香港聯繫匯率 (7.75–7.85) 與美國量化寬鬆模擬器</span></h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="runCh11Sim('qe')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow">💵 Scenario 1: US Launches QE (US r Drops)</button>
+              <button onclick="runCh11Sim('hike')" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold shadow">📈 Scenario 2: US Ends QE &amp; Hikes Rates (US r Jumps)</button>
+              <button onclick="runCh11Sim('neutral')" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold">⚖️ Reset Equilibrium (7.80)</button>
+            </div>
+            <div id="c11-sim-out"></div>
+          </div>
+        `;
+        runCh11Sim("qe");
+      }
+    }
+
+    function calcCh7Sim() {
+      const x = parseInt(document.getElementById("c7-x").value, 10);
+      const luck = parseInt(document.getElementById("c7-luck").value, 10);
+      const riskAv = parseInt(document.getElementById("c7-risk").value, 10);
+      document.getElementById("c7-x-val").textContent = x + "%";
+      document.getElementById("c7-luck-val").textContent = luck + "%";
+      document.getElementById("c7-risk-val").textContent = riskAv + "%";
+
+      const base = Math.round(15000 * (1 - x / 100));
+      const avgBonus = Math.round(25000 * (x / 100) * (0.5 + x / 200));
+      const expectedPay = base + avgBonus;
+      const swing = Math.round(avgBonus * (luck / 100) * 1.4);
+      const lowPay = Math.max(base, expectedPay - swing);
+      const highPay = expectedPay + swing;
+      const riskPenalty = Math.round((swing * riskAv) / 140);
+      const certaintyEq = expectedPay - riskPenalty;
+
+      document.getElementById("c7-sim-out").innerHTML = `
+        <div class="bg-purple-50 p-4 rounded-xl border border-purple-200 space-y-2">
+          <div class="text-xs font-black uppercase text-[#4B2E83]">Compensation &amp; Volatility Breakdown 薪酬與波動分析</div>
+          <div class="text-sm font-bold">Expected Monthly Pay 預期月薪: <span class="text-lg font-black text-[#4B2E83]">HK$${expectedPay.toLocaleString()}</span></div>
+          <div class="text-xs text-slate-700">Monthly Range (Good vs Bad Luck): <strong>HK$${lowPay.toLocaleString()} – HK$${highPay.toLocaleString()}</strong></div>
+          <div class="text-xs text-rose-700 font-bold">Risk Absorption Cost 風險承擔心理折讓: -HK$${riskPenalty.toLocaleString()} (Certainty Equivalent: HK$${certaintyEq.toLocaleString()})</div>
+        </div>
+        <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 space-y-2 text-xs sm:text-sm">
+          <div class="font-black text-amber-900 uppercase">Pareto Optimality &amp; Multi-Task Diagnosis 診斷</div>
+          <p class="text-slate-800">${x > 75 && riskAv > 50
+            ? "🚨 <strong>Excessive Risk Absorption!</strong> Because x% is very high and the worker dislikes volatility, <strong>reducing x%</strong> gives greater income stability and improves <strong>Pareto Optimality</strong>!"
+            : x < 25
+            ? "⚠️ <strong>Severe Hidden Action Problem!</strong> Low x% gives weak incentive compatibility—worker has little motivation to exert effort."
+            : "✅ <strong>Well-Balanced Zone!</strong> Strong incentive compatibility without forcing unbearable external risk onto the worker."}</p>
+          <p class="text-amber-900 font-semibold">${x > 65 ? "⚠️ Multi-Task Warning: High x% on sales only will cause the worker to neglect customer service & teamwork!" : "ℹ️ Moderate x% keeps multi-task bias manageable."}</p>
+        </div>
+      `;
+    }
+
+    const CH8_TOPICS = {
+      monopoly: { isEn:"Prohibit anti-competitive mergers, regulate prices by law, and monitor monopolists.", isZh:"禁止反競爭併購、立法管制價格及監管壟斷企業。", lfsEn:"Tech change destroys monopolies; govt should lower entry barriers rather than regulate prices or create monopolies via nepotism.", lfsZh:"科技日新月異會打破壟斷；政府應降低准入門檻，而非管制價格或透過裙帶關係製造壟斷。" },
+      externality: { isEn:"Impose taxes on negative externalities (smoking) and subsidies on positive ones to restore PO.", lfsEn:"Govt lacks info and faces admin costs; stakeholders (smokers & non-smokers) can bargain collectively to reach PO.", lfsZh:"政府缺乏資訊且行政成本高；持份者（煙民與非煙民）可直接集體談判達至 PO。" },
+      public: { isEn:"Govt must produce essential public goods (police, street lights, roads) since private firms won't supply them.", lfsEn:"Govt is inefficient and tech-backward; contract out designing, building, and operating facilities to private firms.", lfsZh:"政府效率低且科技落後；應將設計、建造同營運外判俾私營機構。" },
+      info: { isEn:"Regulate food safety and financial disclosures because uninformed consumers are easily cheated.", lfsEn:"Consumers use reviews/3rd-party experts; firms offer warranties, 3rd-party endorsements, and protect brand reputation.", lfsZh:"消費者可睇評論及第三方專家；商家為保商譽會提供保養、第三方認證及嚴格品控。" },
+      inequality: { isEn:"Use progressive taxes & transfers for fairness and social stability; inheritance tax has low distortion.", lfsEn:"Taxes violate property rights (including passing wealth to family) and destroy incentives to work, study, and invest.", lfsZh:"稅收侵犯產權（包括傳承財富俾家人）並破壞工作、讀書同投資誘因。" }
+    };
+
+    function renderCh8Topic(k) {
+      document.querySelectorAll(".c8-topic-btn").forEach(b => {
+        b.className = "c8-topic-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700";
+      });
+      document.getElementById("c8-btn-" + k).className = "c8-topic-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#4B2E83] text-white shadow";
+      const d = CH8_TOPICS[k];
+      document.getElementById("c8-clash-box").innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200">
+            <div class="text-xs font-black uppercase text-indigo-800 mb-1">🏛️ Interventionist School (IS) 干預學派</div>
+            <p class="text-sm text-slate-800 en">${d.isEn}</p>
+            <p class="text-sm text-indigo-950 font-medium mt-1 zh">${d.isZh}</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+            <div class="text-xs font-black uppercase text-amber-800 mb-1">🦅 Laissez-Faire School (LFS) 自由放任學派</div>
+            <p class="text-sm text-slate-800 en">${d.lfsEn}</p>
+            <p class="text-sm text-amber-950 font-medium mt-1 zh">${d.lfsZh}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateCh8Econ() {
+      const dmg = parseInt(document.getElementById("c8-dmg").value, 10);
+      const barg = parseInt(document.getElementById("c8-barg").value, 10);
+      document.getElementById("c8-dmg-v").textContent = "$" + dmg;
+      document.getElementById("c8-barg-v").textContent = "$" + barg;
+      document.getElementById("c8-econ-out").innerHTML = barg < dmg
+        ? `✅ <strong>LFS Collective Bargaining Wins!</strong> Because IT lowers bargaining cost ($${barg} < $${dmg} damage), smokers and non-smokers can negotiate directly to restore PO without bureaucratic tax enforcement!`
+        : `🏛️ <strong>IS Pigouvian Tax ($${dmg}/pack) Needed!</strong> High transaction costs ($${barg} &ge; $${dmg}) block private bargaining, so government taxation internalizes the externality.`;
+    }
+
+    function calcCh9Sim() {
+      const x1 = parseFloat(document.getElementById("c9-x1").value) || 0;
+      const x2 = parseFloat(document.getElementById("c9-x2").value) || 0;
+      const x3 = parseFloat(document.getElementById("c9-x3").value) || 0;
+      const rPct = parseFloat(document.getElementById("c9-r").value) || 0;
+      const mktP = parseFloat(document.getElementById("c9-p").value) || 0;
+      const r = rPct / 100;
+      const pv = x1 / (1 + r) + x2 / Math.pow(1 + r, 2) + x3 / Math.pow(1 + r, 3);
+      const diff = pv - mktP;
+
+      let verdict = "";
+      if (Math.abs(diff) < 1) {
+        verdict = `<span class="text-emerald-700 font-black">⚖️ Fairly Priced (EMH Equilibrium)</span> — Market Price equals Formula True Worth!`;
+      } else if (mktP < pv) {
+        verdict = `<span class="text-emerald-700 font-black">📈 UNDERVALUED Asset! (被低估)</span> — Market Price ($${mktP.toFixed(2)}) &lt; True Worth ($${pv.toFixed(2)}). Traders will BUY, pushing price UP!`;
+      } else {
+        verdict = `<span class="text-rose-700 font-black">📉 OVERVALUED Asset! (被高估)</span> — Market Price ($${mktP.toFixed(2)}) &gt; True Worth ($${pv.toFixed(2)}). Traders will SELL, pushing price DOWN!`;
+      }
+
+      document.getElementById("c9-sim-out").innerHTML = `
+        <div class="bg-purple-50 p-4 rounded-xl border border-purple-200 space-y-2">
+          <div class="text-xs font-bold text-slate-600">Formula True Worth (Present Value):</div>
+          <div class="text-2xl font-black text-[#4B2E83]">$${pv.toFixed(2)}</div>
+          <div class="text-xs sm:text-sm">${verdict}</div>
+          <div class="text-xs text-slate-500 pt-1">Try increasing interest rate r% above &rarr; watch True Worth fall immediately!</div>
+        </div>
+      `;
+    }
+
+    function calcCh10Sim() {
+      const wA = parseInt(document.getElementById("c10-w").value, 10) / 100;
+      const wB = 1 - wA;
+      const rho = parseFloat(document.getElementById("c10-rho").value);
+      document.getElementById("c10-w-val").textContent = Math.round(wA * 100) + "%";
+      document.getElementById("c10-wb").textContent = Math.round(wB * 100) + "%";
+      document.getElementById("c10-rho-val").textContent = rho.toFixed(1);
+
+      const meanA = 8, sdA = 10, meanB = 20, sdB = 30;
+      const portMean = wA * meanA + wB * meanB;
+      const portVar = Math.pow(wA * sdA, 2) + Math.pow(wB * sdB, 2) + 2 * wA * wB * sdA * sdB * rho;
+      const portSD = Math.sqrt(Math.max(0, portVar));
+      const weightedSD = wA * sdA + wB * sdB;
+      const riskSaved = weightedSD - portSD;
+
+      // Build SVG curve points
+      let pts = [];
+      for (let i = 0; i <= 20; i++) {
+        const wa = i / 20;
+        const wb = 1 - wa;
+        const m = wa * meanA + wb * meanB;
+        const sd = Math.sqrt(Math.max(0, Math.pow(wa * sdA, 2) + Math.pow(wb * sdB, 2) + 2 * wa * wb * sdA * sdB * rho));
+        const cx = 30 + (sd / 32) * 240;
+        const cy = 140 - ((m - 6) / 16) * 115;
+        pts.push(`${cx.toFixed(1)},${cy.toFixed(1)}`);
+      }
+      const curX = 30 + (portSD / 32) * 240;
+      const curY = 140 - ((portMean - 6) / 16) * 115;
+
+      document.getElementById("c10-sim-out").innerHTML = `
+        <div class="bg-purple-50 p-4 rounded-xl border border-purple-200 space-y-2 text-sm">
+          <div>Portfolio Mean ROR 組合平均回報: <strong class="text-lg text-[#4B2E83]">${portMean.toFixed(2)}%</strong></div>
+          <div>Portfolio Risk (σ) 組合標準差風險: <strong class="text-lg text-emerald-700">${portSD.toFixed(2)}%</strong> <span class="text-xs text-slate-500">(vs Weighted Avg ${weightedSD.toFixed(1)}%)</span></div>
+          <div class="text-xs font-bold text-emerald-800 bg-emerald-100 px-3 py-1.5 rounded-lg">
+            🛡️ Diversification Risk Reduction: -${riskSaved.toFixed(2)}% volatility eliminated!
+          </div>
+        </div>
+        <div class="bg-slate-900 rounded-xl p-3 flex flex-col items-center">
+          <svg viewBox="0 0 300 165" class="w-full max-w-xs">
+            <line x1="30" y1="140" x2="280" y2="140" stroke="#64748b" stroke-width="1.5" />
+            <line x1="30" y1="15" x2="30" y2="140" stroke="#64748b" stroke-width="1.5" />
+            <polyline fill="none" stroke="#C59B27" stroke-width="3" points="${pts.join(" ")}" />
+            <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="6" fill="#10b981" stroke="#ffffff" stroke-width="2" />
+            <text x="155" y="158" fill="#cbd5e1" font-size="10" text-anchor="middle">Risk (Standard Deviation σ)</text>
+            <text x="12" y="80" fill="#cbd5e1" font-size="10" transform="rotate(-90 12,80)" text-anchor="middle">Mean ROR</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    function runCh11Sim(mode) {
+      const box = document.getElementById("c11-sim-out");
+      if (mode === "qe") {
+        box.innerHTML = `
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-300 space-y-2 text-xs sm:text-sm">
+            <div class="font-black text-emerald-900">1. US Launches QE &rarr; US Interest Rate Falls (e.g. 5% &rarr; 1%)</div>
+            <div>2. Capital Flows: Traders sell low-yield USD and buy HKD &rarr; Exchange rate pushes toward strong-side limit <strong>7.75</strong>.</div>
+            <div>3. HKMA Defense: HKMA <strong>sells HKD, buys USD</strong>, and <strong>lowers HK interest rates</strong> to match US rates.</div>
+            <div class="font-bold text-rose-800">4. Side Effect on HK Housing: Ultra-low HK mortgage rates + inelastic land supply &rarr; Asset Price Inflation (HK housing surges &amp; inequality worsens)!</div>
+          </div>
+        `;
+      } else if (mode === "hike") {
+        box.innerHTML = `
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-300 space-y-2 text-xs sm:text-sm">
+            <div class="font-black text-rose-900">1. US Ends QE to Fight Inflation &rarr; US Interest Rate Jumps (1% &rarr; 5.5%)</div>
+            <div>2. Capital Outflows: Traders sell HKD and buy high-yield USD &rarr; Exchange rate weakens toward <strong>7.85</strong>.</div>
+            <div>3. HKMA Defense: HKMA <strong>buys HKD, sells USD</strong>, and <strong>raises HK interest rates</strong>.</div>
+            <div class="font-bold text-slate-800">4. Impact: Higher borrowing costs cool asset prices, showing why exiting QE is painful!</div>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+            <strong>Equilibrium Peg (1 USD = 7.80 HKD):</strong> Market D&amp;S fluctuates within the 7.75–7.85 band while US and HK interest rates move in tandem.
+          </div>
+        `;
+      }
+    }
+
+    /* -------------------------------------------------------------------
+       8. SUB-TAB 3: SCAFFOLDED PRACTICE LAB (8 MCQ + 6 T/F + 6 BLANKS)
+    -------------------------------------------------------------------- */
+    function renderPracticeSubTab() {
+      const ch = CHAPTERS[state.tab];
+      const body = document.getElementById("subtab-body");
+
+      const filterBar = `
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div class="flex flex-wrap gap-1.5">
+            ${[["all","All (20 Qs)"],["mcq","8 MCQs"],["tf","6 True/False"],["blank","6 Fill-in-Blanks"]].map(([k,lbl]) => `
+              <button onclick="setPracticeFilter('${k}')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${state.practiceFilter===k ? "bg-[#4B2E83] text-white" : "bg-slate-100 text-slate-700"}">${lbl}</button>
+            `).join("")}
+          </div>
+          <button onclick="resetChapterPractice()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 text-xs font-bold border">🔄 Reset Chapter Drill</button>
+        </div>
+      `;
+
+      let html = filterBar + `<div class="space-y-4">`;
+
+      // MCQs
+      if (state.practiceFilter === "all" || state.practiceFilter === "mcq") {
+        ch.mcqs.forEach((q, idx) => {
+          const chosen = state.quizAnswered[q.id];
+          const answered = chosen !== undefined;
+          html += `
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-black text-[#4B2E83]">MCQ #${idx + 1}</span>
+                <span class="px-2 py-0.5 text-[11px] font-bold rounded-full ${q.level==="exam" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"}">${q.level==="exam" ? "Exam-Crunch" : "Foundation"}</span>
+              </div>
+              <div class="font-bold text-slate-900 text-sm sm:text-base mb-3"><div class="en">${q.qEn}</div><div class="zh text-[#4B2E83] mt-0.5">${q.qZh}</div></div>
+              <div class="space-y-2">
+                ${q.opts.map((opt, oIdx) => {
+                  let cls = "border-slate-200 hover:border-purple-400";
+                  if (answered) {
+                    if (oIdx === q.ans) cls = "border-emerald-500 bg-emerald-50 font-bold text-emerald-950";
+                    else if (oIdx === chosen) cls = "border-rose-500 bg-rose-50 text-rose-950";
+                    else cls = "border-slate-200 opacity-55";
+                  }
+                  return `<button onclick="gradeMCQ('${q.id}', ${oIdx}, ${q.ans})" class="w-full text-left p-3 rounded-xl border-2 text-xs sm:text-sm transition ${cls}"><strong>${String.fromCharCode(65+oIdx)}.</strong> ${opt}</button>`;
+                }).join("")}
+              </div>
+              ${answered ? `<div class="mt-3 p-3 rounded-xl text-xs sm:text-sm ${chosen===q.ans ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-rose-50 text-rose-900 border border-rose-200"}"><strong>${chosen===q.ans ? "✅ Correct!" : "❌ Check Logic:"}</strong> <span class="en">${q.expEn}</span> <span class="zh block mt-0.5">${q.expZh}</span></div>` : ""}
+            </div>
+          `;
+        });
+      }
+
+      // True / False
+      if (state.practiceFilter === "all" || state.practiceFilter === "tf") {
+        ch.tfs.forEach((q, idx) => {
+          const chosen = state.quizAnswered[q.id];
+          const answered = chosen !== undefined;
+          html += `
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-black text-amber-700">True / False #${idx + 1}</span>
+                <span class="px-2 py-0.5 text-[11px] font-bold rounded-full ${q.level==="exam" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"}">${q.level==="exam" ? "Trap Alert" : "Foundation"}</span>
+              </div>
+              <div class="font-bold text-slate-900 text-sm sm:text-base mb-3"><div class="en">${q.qEn}</div><div class="zh text-slate-700 mt-0.5">${q.qZh}</div></div>
+              <div class="grid grid-cols-2 gap-3">
+                ${[true, false].map(val => {
+                  let cls = "border-slate-200 hover:border-purple-400";
+                  if (answered) {
+                    if (val === q.ans) cls = "border-emerald-500 bg-emerald-50 font-black text-emerald-900";
+                    else if (val === chosen) cls = "border-rose-500 bg-rose-50 text-rose-900";
+                    else cls = "border-slate-200 opacity-55";
+                  }
+                  return `<button onclick="gradeTF('${q.id}', ${val}, ${q.ans})" class="py-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition ${cls}">${val ? "⭕ True 正確" : "❌ False 錯誤"}</button>`;
+                }).join("")}
+              </div>
+              ${answered ? `<div class="mt-3 p-3 rounded-xl text-xs sm:text-sm ${chosen===q.ans ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-amber-50 text-amber-950 border border-amber-300"}"><span class="en">${q.expEn}</span> <span class="zh block mt-0.5">${q.expZh}</span></div>` : ""}
+            </div>
+          `;
+        });
+      }
+
+      // Fill in the Blanks
+      if (state.practiceFilter === "all" || state.practiceFilter === "blank") {
+        ch.blanks.forEach((q, idx) => {
+          const val = state.quizAnswered[q.id] || "";
+          const ok = !!state.quizCorrect[q.id];
+          html += `
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+              <div class="text-xs font-black text-indigo-700 mb-2">Fill-in-the-Blank #${idx + 1}</div>
+              <div class="text-sm sm:text-base text-slate-800 flex flex-wrap items-center gap-2">
+                <span>${q.before}</span>
+                <input id="inp-${q.id}" type="text" value="${val.replace(/"/g, "&quot;")}" onkeydown="if(event.key==='Enter') gradeBlank('${q.id}')" placeholder="Type term..." class="px-3 py-1.5 rounded-lg border-2 ${ok ? "border-emerald-500 bg-emerald-50" : "border-slate-300"} font-bold text-sm text-[#4B2E83] w-48" />
+                <span>${q.after}</span>
+                <button onclick="gradeBlank('${q.id}')" class="px-3 py-1.5 rounded-lg bg-[#4B2E83] text-white text-xs font-bold">Check 核對</button>
+              </div>
+              <div class="foundation-only text-xs text-amber-700 font-semibold mt-1.5">💡 ${q.hintZh}</div>
+              ${val ? `<div class="mt-2 text-xs font-bold ${ok ? "text-emerald-700" : "text-rose-700"}">${ok ? "✅ Exact Match! 答啱！" : "❌ Accepted Answer: " + q.ans[0]}</div>` : ""}
+            </div>
+          `;
+        });
+      }
+
+      html += `</div>`;
+      body.innerHTML = html;
+    }
+
+    function setPracticeFilter(f) { state.practiceFilter = f; renderPracticeSubTab(); }
+    function gradeMCQ(id, chosen, ans) {
+      state.quizAnswered[id] = chosen;
+      if (chosen === ans) state.quizCorrect[id] = true; else delete state.quizCorrect[id];
+      saveState(); updateProgressUI(); renderPracticeSubTab();
+    }
+    function gradeTF(id, chosen, ans) {
+      state.quizAnswered[id] = chosen;
+      if (chosen === ans) state.quizCorrect[id] = true; else delete state.quizCorrect[id];
+      saveState(); updateProgressUI(); renderPracticeSubTab();
+    }
+    function gradeBlank(id) {
+      const ch = CHAPTERS[state.tab];
+      const q = ch.blanks.find(x => x.id === id);
+      const raw = document.getElementById("inp-" + id).value.trim();
+      state.quizAnswered[id] = raw;
+      const norm = raw.toLowerCase().replace(/\s+/g, " ");
+      if (q.ans.some(a => a.toLowerCase() === norm)) state.quizCorrect[id] = true;
+      else delete state.quizCorrect[id];
+      saveState(); updateProgressUI(); renderPracticeSubTab();
+    }
+    function resetChapterPractice() {
+      const ch = CHAPTERS[state.tab];
+      [...ch.mcqs, ...ch.tfs, ...ch.blanks].forEach(q => { delete state.quizAnswered[q.id]; delete state.quizCorrect[q.id]; });
+      saveState(); updateProgressUI(); renderPracticeSubTab();
+    }
+
+    /* -------------------------------------------------------------------
+       9. SUB-TAB 4 & TAB 6: SPELLING LAB ENGINE (55 TERMS)
+    -------------------------------------------------------------------- */
+    let spellSession = { scope: "all", target: "spelling-view", idx: 0, streak: 0, tries: 0, hits: 0, revealed: 0, feedback: null, filter: "all" };
+
+    function renderSpellingEngine(scope, targetId) {
+      spellSession.scope = scope;
+      spellSession.target = targetId;
+      let list = scope === "all" ? SPELLING_TERMS : SPELLING_TERMS.filter(t => t.ch === scope);
+      if (scope === "all" && spellSession.filter === "missed") {
+        list = list.filter(t => state.missedSpell[t.id]);
+      } else if (scope === "all" && spellSession.filter !== "all") {
+        list = list.filter(t => t.ch === spellSession.filter);
+      }
+
+      const container = document.getElementById(targetId);
+      const masteredTotal = Object.keys(state.masteredSpell).length;
+      const missedTotal = Object.keys(state.missedSpell).length;
+      const acc = spellSession.tries > 0 ? Math.round((spellSession.hits / spellSession.tries) * 100) : 100;
+
+      const globalPills = scope === "all" ? `
+        <div class="flex flex-wrap gap-1.5 mb-4">
+          ${[["all","All (55)"],["ch7","Ch.7 (11)"],["ch8","Ch.8 (11)"],["ch9","Ch.9 (11)"],["ch10","Ch.10 (11)"],["ch11","Ch.11 (11)"],["missed",`Missed Only 錯題 (${missedTotal})`]].map(([k,lbl]) => `
+            <button onclick="setGlobalSpellFilter('${k}')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${spellSession.filter===k ? "bg-[#4B2E83] text-white shadow" : "bg-slate-100 text-slate-700 hover:bg-purple-50"}">${lbl}</button>
+          `).join("")}
+        </div>
+      ` : "";
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center border">${globalPills}<div class="text-3xl mb-2">🎉</div><div class="font-black text-slate-900">No Missed Words! 暫無錯題！</div></div>`;
+        return;
+      }
+
+      if (spellSession.idx >= list.length) spellSession.idx = 0;
+      const item = list[spellSession.idx];
+      const isMastered = !!state.masteredSpell[item.id];
+
+      // Scrambled letter tiles + next-letter hint for Foundation Mode
+      const lettersOnly = item.term.replace(/[^a-zA-Z]/g, "").toUpperCase().split("");
+      const scrambled = [...lettersOnly].sort((a, b) => a.localeCompare(b));
+      let tileCounter = 0;
+      const tilesHtml = `
+        <div class="foundation-only space-y-2 my-3">
+          <div class="flex flex-wrap justify-center gap-1">
+            ${item.term.split("").map(ch => {
+              if (ch === " ") return `<span class="w-4"></span>`;
+              if (ch === "-") return `<span class="font-black text-slate-400 self-center">-</span>`;
+              const show = tileCounter < spellSession.revealed;
+              tileCounter++;
+              return `<span class="w-7 h-8 rounded-lg border-2 ${show ? "border-[#C59B27] bg-amber-50 text-[#4B2E83]" : "border-slate-300 bg-slate-50 text-transparent"} flex items-center justify-center font-black text-sm uppercase">${show ? ch : "_"}</span>`;
+            }).join("")}
+          </div>
+          <div class="flex flex-wrap justify-center gap-1 text-[11px] font-bold text-slate-500">
+            <span>Scrambled Letters:</span>
+            ${scrambled.map(l => `<span class="px-1.5 py-0.5 bg-purple-100 text-[#4B2E83] rounded">${l}</span>`).join("")}
+          </div>
+        </div>
+      `;
+
+      let fbHtml = "";
+      if (spellSession.feedback) {
+        const fb = spellSession.feedback;
+        if (fb.ok) {
+          fbHtml = `
+            <div class="mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm flex items-center justify-between">
+              <span class="font-black">✅ Exact Match! 串啱晒！ (${item.term})</span>
+              <button onclick="stepSpell(1)" class="px-4 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Next &rarr;</button>
+            </div>
+          `;
+        } else {
+          const target = item.term.toLowerCase();
+          const typed = fb.typed.toLowerCase();
+          let diff = "";
+          for (let i = 0; i < target.length; i++) {
+            const match = typed[i] === target[i];
+            diff += `<span class="px-1 py-0.5 rounded font-mono font-black ${match ? "bg-emerald-200 text-emerald-900" : "bg-rose-200 text-rose-900"}">${target[i] === " " ? "&nbsp;" : target[i]}</span>`;
+          }
+          fbHtml = `
+            <div class="mt-4 p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-950 text-sm space-y-2">
+              <div class="font-black">❌ Smart Diff Check 逐字對比：</div>
+              <div class="text-xs">You typed: <span class="font-mono font-bold text-rose-700">${fb.typed || "(empty)"}</span></div>
+              <div class="flex flex-wrap gap-0.5">${diff}</div>
+              <button onclick="stepSpell(1)" class="px-3 py-1 rounded-lg bg-slate-200 text-slate-800 text-xs font-bold">Skip / Next &rarr;</button>
+            </div>
+          `;
+        }
+      }
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 max-w-4xl mx-auto">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="px-2.5 py-0.5 text-xs font-extrabold bg-emerald-100 text-emerald-800 rounded-full">🔤 Academic Spelling Trainer</span>
+              <h3 class="text-lg sm:text-xl font-black text-slate-900 mt-1"><span class="en">ECON1220 Spelling Lab</span> <span class="zh text-[#4B2E83] ml-1">經濟詞彙串字特訓</span></h3>
+            </div>
+            <button onclick="openGlossary()" class="px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-[#4B2E83] border border-purple-200 text-xs font-bold">
+              📖 Quick Glossary Peek (55 Terms)
+            </button>
+          </div>
+
+          ${globalPills}
+
+          <div class="grid grid-cols-3 gap-2 text-center mb-4 text-xs">
+            <div class="bg-slate-50 p-2.5 rounded-xl border">Streak 連中: <strong class="text-amber-600 text-base">🔥 ${spellSession.streak}</strong></div>
+            <div class="bg-slate-50 p-2.5 rounded-xl border">Accuracy 準確率: <strong class="text-emerald-600 text-base">${acc}%</strong></div>
+            <div class="bg-slate-50 p-2.5 rounded-xl border">Mastered 已掌握: <strong class="text-[#4B2E83] text-base">${masteredTotal}/55</strong></div>
+          </div>
+
+          <div class="bg-gradient-to-br from-purple-50 to-slate-50 rounded-2xl p-5 border-2 ${isMastered ? "border-emerald-400" : "border-purple-200"}">
+            <div class="flex justify-between items-center text-xs font-bold text-slate-500 mb-2">
+              <span>Term ${spellSession.idx + 1} / ${list.length} • <strong class="uppercase text-[#4B2E83]">${item.ch}</strong></span>
+              <button onclick="pronounceWord('${item.term.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg bg-[#4B2E83] hover:bg-purple-800 text-white text-xs font-bold shadow">
+                🔊 Pronounce 讀音
+              </button>
+            </div>
+            <div class="text-center my-2">
+              <div class="text-2xl font-black text-[#4B2E83]">${item.zh}</div>
+              <p class="text-sm text-slate-700 mt-1 en">${item.defEn}</p>
+              <p class="text-xs text-slate-600 mt-0.5 zh">${item.defZh}</p>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-slate-200 text-xs sm:text-sm text-slate-700 italic text-center my-2">"${item.hint}"</div>
+
+            ${tilesHtml}
+
+            <div class="flex flex-col sm:flex-row gap-2 mt-4">
+              <input id="spell-box" type="text" autocomplete="off" spellcheck="false"
+                onkeydown="if(event.key==='Enter'){ spellSession.feedback && spellSession.feedback.ok ? stepSpell(1) : submitSpelling('${item.id}'); }"
+                placeholder="Type exact English term..."
+                class="flex-1 px-4 py-3 rounded-xl border-2 border-purple-300 focus:border-[#4B2E83] focus:outline-none font-bold text-base bg-white" />
+              <button onclick="submitSpelling('${item.id}')" class="px-5 py-3 rounded-xl bg-[#4B2E83] hover:bg-purple-800 text-white font-black text-sm shadow">Check 核對</button>
+            </div>
+
+            <div class="flex flex-wrap justify-between items-center gap-2 mt-3">
+              <button onclick="hintSpellLetter()" class="foundation-only px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold">💡 Next-Letter Hint 提示字母</button>
+              <span class="exam-only-badge text-xs font-bold text-amber-700">🔥 Exam-Crunch: Blind Spelling Mode</span>
+              <div class="flex gap-2">
+                <button onclick="stepSpell(-1)" class="px-3 py-1.5 rounded-lg bg-slate-200 text-xs font-bold">&larr; Prev</button>
+                <button onclick="stepSpell(1)" class="px-3 py-1.5 rounded-lg bg-slate-200 text-xs font-bold">Next &rarr;</button>
+              </div>
+            </div>
+            ${fbHtml}
+          </div>
+        </div>
+      `;
+      const inp = document.getElementById("spell-box");
+      if (inp) inp.focus();
+    }
+
+    function setGlobalSpellFilter(f) { spellSession.filter = f; spellSession.idx = 0; spellSession.feedback = null; spellSession.revealed = 0; renderSpellingEngine("all", "spelling-view"); }
+    function hintSpellLetter() { spellSession.revealed++; renderSpellingEngine(spellSession.scope, spellSession.target); }
+    function stepSpell(dir) {
+      let list = spellSession.scope === "all" ? SPELLING_TERMS : SPELLING_TERMS.filter(t => t.ch === spellSession.scope);
+      if (spellSession.scope === "all" && spellSession.filter === "missed") list = list.filter(t => state.missedSpell[t.id]);
+      else if (spellSession.scope === "all" && spellSession.filter !== "all") list = list.filter(t => t.ch === spellSession.filter);
+      spellSession.idx = (spellSession.idx + dir + list.length) % list.length;
+      spellSession.revealed = 0;
+      spellSession.feedback = null;
+      renderSpellingEngine(spellSession.scope, spellSession.target);
+    }
+    function submitSpelling(itemId) {
+      const item = SPELLING_TERMS.find(t => t.id === itemId);
+      const typed = document.getElementById("spell-box").value.trim();
+      const norm = typed.toLowerCase().replace(/\s+/g, " ");
+      spellSession.tries++;
+      if (norm === item.term.toLowerCase()) {
+        spellSession.hits++;
+        spellSession.streak++;
+        state.masteredSpell[item.id] = true;
+        delete state.missedSpell[item.id];
+        spellSession.feedback = { ok: true, typed };
+      } else {
+        spellSession.streak = 0;
+        state.missedSpell[item.id] = true;
+        spellSession.feedback = { ok: false, typed };
+      }
+      saveState(); updateProgressUI(); renderSpellingEngine(spellSession.scope, spellSession.target);
+    }
+    function pronounceWord(w) {
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(w);
+          u.lang = "en-US";
+          u.rate = 0.9;
+          window.speechSynthesis.speak(u);
+        }
+      } catch (e) { /* Ignore */ }
+    }
+    function openGlossary() {
+      document.getElementById("glossary-body").innerHTML = SPELLING_TERMS.map(t => `
+        <div class="p-3 rounded-xl bg-slate-50 border flex items-center justify-between gap-3">
+          <div>
+            <div class="font-black text-[#4B2E83] text-sm">${t.term} <span class="text-slate-700 font-bold">(${t.zh})</span> <span class="text-[10px] uppercase bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded">${t.ch}</span></div>
+            <div class="text-xs text-slate-600">${t.defEn}</div>
+          </div>
+          <button onclick="pronounceWord('${t.term.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-lg bg-purple-100 text-[#4B2E83] text-xs font-bold shrink-0">🔊</button>
+        </div>
+      `).join("");
+      document.getElementById("glossary-modal").classList.remove("hidden");
+    }
+    function closeGlossary() { document.getElementById("glossary-modal").classList.add("hidden"); }
+
+    /* -------------------------------------------------------------------
+       10. SUB-TAB 5: FEYNMAN TEACH-IT-BACK & DISCUSSION CORNER
+    -------------------------------------------------------------------- */
+    function renderTeachSubTab() {
+      const ch = CHAPTERS[state.tab];
+      const body = document.getElementById("subtab-body");
+      body.innerHTML = `
+        <div class="space-y-4">
+          ${ch.teach.map((item, idx) => {
+            const key = `${state.tab}_t${idx}`;
+            const done = !!state.teachDone[key];
+            return `
+              <div class="bg-white rounded-2xl p-5 shadow-sm border-2 ${done ? "border-emerald-400" : "border-slate-200"} space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-base sm:text-lg font-black text-slate-900 en">${item.qEn}</h3>
+                    <h4 class="text-sm font-bold text-[#4B2E83] zh">${item.qZh}</h4>
+                  </div>
+                  <button onclick="toggleTeach('${key}')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold self-start sm:self-auto ${done ? "bg-emerald-600 text-white" : "bg-slate-100 hover:bg-emerald-50 text-slate-700"}">
+                    ${done ? "✅ I Can Teach This! 我識教人！" : "☑️ Mark Ready to Teach 標記識教"}
+                  </button>
+                </div>
+                <textarea rows="2" placeholder="Draft your own explanation to teach a friend..." class="w-full p-3 rounded-xl border border-slate-300 text-xs sm:text-sm focus:border-[#4B2E83] focus:outline-none"></textarea>
+                <button onclick="document.getElementById('feyn-${key}').classList.toggle('hidden')" class="px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-[#4B2E83] text-xs font-bold border border-purple-200">
+                  👁️ Reveal Step-by-Step Model Framework 睇滿分教學框架
+                </button>
+                <div id="feyn-${key}" class="hidden p-4 rounded-xl bg-slate-900 text-slate-100 space-y-2 text-xs sm:text-sm">
+                  <div class="font-black text-[#C59B27] uppercase">🎓 Lecturer Model Answer Framework</div>
+                  <div class="en space-y-1">${item.stepsEn.map(s => `<p>• ${s}</p>`).join("")}</div>
+                  <div class="zh text-purple-200 space-y-1 pt-1">${item.stepsZh.map(s => `<p>• ${s}</p>`).join("")}</div>
+                  <div class="pt-2 border-t border-slate-700 flex flex-wrap gap-1.5">
+                    ${item.kw.map(k => `<span class="px-2 py-0.5 rounded-full bg-purple-800 text-amber-200 text-xs font-bold">${k}</span>`).join("")}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+    function toggleTeach(key) {
+      if (state.teachDone[key]) delete state.teachDone[key]; else state.teachDone[key] = true;
+      saveState(); updateProgressUI(); renderTeachSubTab();
+    }
+
+    /* -------------------------------------------------------------------
+       11. TAB 7: FINAL EXAM ARENA (15, 25, OR 40 QUESTIONS TIMED)
+    -------------------------------------------------------------------- */
+    let arena = { qs: [], ans: {}, timer: null, secs: 0 };
+
+    function renderArenaLobby() {
+      clearInterval(arena.timer);
+      document.getElementById("arena-view").innerHTML = `
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 max-w-3xl mx-auto text-center space-y-5">
+          <span class="px-3 py-1 text-xs font-black uppercase bg-amber-100 text-amber-900 rounded-full">🏆 Comprehensive Exam Simulation</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900"><span class="en">Final Exam Arena (Chapters 7–11)</span> <span class="zh text-[#4B2E83] block mt-1">終極全課程模擬試場</span></h2>
+          <p class="text-sm text-slate-600">Randomized mix of MCQs, True/False, Fill-in-the-Blanks, and Spelling across all 5 chapters with chapter-by-chapter and question-type score breakdown.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <button onclick="startArena(15, 15)" class="p-5 rounded-2xl border-2 border-purple-200 hover:border-[#4B2E83] hover:bg-purple-50 transition">
+              <div class="text-2xl font-black text-[#4B2E83]">15 Qs</div>
+              <div class="text-xs font-bold text-slate-600 mt-1">15 Mins • Quick Sprint 快速熱身</div>
+            </button>
+            <button onclick="startArena(25, 25)" class="p-5 rounded-2xl border-2 border-[#C59B27] bg-amber-50/50 hover:bg-amber-100/60 transition shadow-sm">
+              <div class="text-2xl font-black text-amber-800">25 Qs</div>
+              <div class="text-xs font-bold text-slate-700 mt-1">25 Mins • Standard Mock 標準模擬</div>
+            </button>
+            <button onclick="startArena(40, 40)" class="p-5 rounded-2xl border-2 border-purple-200 hover:border-[#4B2E83] hover:bg-purple-50 transition">
+              <div class="text-2xl font-black text-[#4B2E83]">40 Qs</div>
+              <div class="text-xs font-bold text-slate-600 mt-1">40 Mins • Full Marathon 終極全真</div>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function startArena(count, mins) {
+      const pool = [];
+      ["ch7", "ch8", "ch9", "ch10", "ch11"].forEach(ch => {
+        CHAPTERS[ch].mcqs.forEach(q => pool.push({ ...q, kind: "mcq", ch }));
+        CHAPTERS[ch].tfs.forEach(q => pool.push({ ...q, kind: "tf", ch }));
+        CHAPTERS[ch].blanks.forEach(q => pool.push({ ...q, kind: "blank", ch }));
+      });
+      SPELLING_TERMS.forEach(s => pool.push({ ...s, kind: "spell", ch: s.ch, ans: [s.term] }));
+
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      arena.qs = pool.slice(0, count);
+      arena.ans = {};
+      arena.secs = mins * 60;
+
+      clearInterval(arena.timer);
+      arena.timer = setInterval(() => {
+        arena.secs--;
+        const el = document.getElementById("arena-clock");
+        if (el) {
+          const m = String(Math.floor(arena.secs / 60)).padStart(2, "0");
+          const s = String(arena.secs % 60).padStart(2, "0");
+          el.textContent = `${m}:${s}`;
+        }
+        if (arena.secs <= 0) submitArena();
+      }, 1000);
+
+      const view = document.getElementById("arena-view");
+      view.innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-4">
+          <div class="bg-[#4B2E83] text-white rounded-2xl p-4 flex items-center justify-between sticky top-20 z-30 shadow-lg border border-[#C59B27]">
+            <div class="font-black text-sm sm:text-base">🏆 Final Exam (${count} Questions)</div>
+            <div class="flex items-center gap-3">
+              <span id="arena-clock" class="px-3 py-1 rounded-lg bg-[#331d5c] font-mono font-black text-[#C59B27]">${mins}:00</span>
+              <button onclick="submitArena()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm">Submit Exam 交卷</button>
+            </div>
+          </div>
+          ${arena.qs.map((q, idx) => {
+            let inner = "";
+            if (q.kind === "mcq") {
+              inner = `<div class="font-bold text-sm mb-2">${q.qEn} <span class="zh text-[#4B2E83] block text-xs">${q.qZh}</span></div>` +
+                q.opts.map((o, oi) => `<label class="flex items-center gap-2 p-2 rounded-lg border mb-1.5 cursor-pointer hover:bg-purple-50 text-xs sm:text-sm"><input type="radio" name="aq${idx}" onchange="arena.ans[${idx}]=${oi}" /> <span>${o}</span></label>`).join("");
+            } else if (q.kind === "tf") {
+              inner = `<div class="font-bold text-sm mb-2">${q.qEn} <span class="zh text-slate-600 block text-xs">${q.qZh}</span></div>
+                <div class="flex gap-3">
+                  <label class="flex-1 p-2.5 rounded-lg border text-center font-bold text-xs cursor-pointer hover:bg-purple-50"><input type="radio" name="aq${idx}" onchange="arena.ans[${idx}]=true" /> ⭕ True</label>
+                  <label class="flex-1 p-2.5 rounded-lg border text-center font-bold text-xs cursor-pointer hover:bg-purple-50"><input type="radio" name="aq${idx}" onchange="arena.ans[${idx}]=false" /> ❌ False</label>
+                </div>`;
+            } else if (q.kind === "blank") {
+              inner = `<div class="text-sm flex flex-wrap items-center gap-1.5"><span>${q.before}</span><input type="text" oninput="arena.ans[${idx}]=this.value" placeholder="Answer..." class="px-3 py-1 rounded-lg border-2 border-purple-300 font-bold text-xs sm:text-sm w-44" /><span>${q.after}</span></div>`;
+            } else {
+              inner = `<div class="text-sm space-y-1.5"><div class="font-bold text-[#4B2E83]">Spell the English term for: ${q.zh}</div><div class="text-xs text-slate-600">${q.defEn}</div><input type="text" oninput="arena.ans[${idx}]=this.value" placeholder="Spell term..." class="px-3 py-1.5 rounded-lg border-2 border-emerald-400 font-bold text-sm w-56" /></div>`;
+            }
+            return `<div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200"><div class="text-xs font-black text-slate-400 uppercase mb-1.5">Q${idx+1} • ${q.ch} • ${q.kind}</div>${inner}</div>`;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function submitArena() {
+      clearInterval(arena.timer);
+      let correct = 0;
+      const byCh = { ch7:{c:0,t:0}, ch8:{c:0,t:0}, ch9:{c:0,t:0}, ch10:{c:0,t:0}, ch11:{c:0,t:0} };
+      const byType = { mcq:{c:0,t:0}, tf:{c:0,t:0}, blank:{c:0,t:0}, spell:{c:0,t:0} };
+      const missed = [];
+
+      arena.qs.forEach((q, idx) => {
+        byCh[q.ch].t++;
+        byType[q.kind].t++;
+        const u = arena.ans[idx];
+        let ok = false;
+        if (q.kind === "mcq" || q.kind === "tf") ok = u === q.ans;
+        else {
+          const norm = (u || "").trim().toLowerCase().replace(/\s+/g, " ");
+          ok = q.ans.some(a => a.toLowerCase() === norm);
+        }
+        if (ok) { correct++; byCh[q.ch].c++; byType[q.kind].c++; }
+        else missed.push({ q, idx, u });
+      });
+
+      const pct = Math.round((correct / arena.qs.length) * 100);
+      document.getElementById("arena-view").innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-5">
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 text-center space-y-3">
+            <div class="text-xs font-black uppercase text-[#4B2E83]">Exam Result Report 模擬試成績單</div>
+            <div class="text-4xl font-black text-[#4B2E83]">${correct} / ${arena.qs.length} (${pct}%)</div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-2 text-xs">
+              ${Object.entries(byCh).map(([k,v]) => `<div class="p-2.5 rounded-xl bg-purple-50 border border-purple-200 font-bold uppercase">${k}: <span class="text-[#4B2E83] font-black">${v.c}/${v.t}</span></div>`).join("")}
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              ${Object.entries(byType).map(([k,v]) => `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 font-bold uppercase">${k}: <span class="text-amber-900 font-black">${v.c}/${v.t}</span></div>`).join("")}
+            </div>
+            <button onclick="renderArenaLobby()" class="px-5 py-2.5 rounded-xl bg-[#4B2E83] text-white text-xs sm:text-sm font-extrabold mt-2">🔄 Take Another Mock Exam 再考一次</button>
+          </div>
+          ${missed.length > 0 ? `<div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+            <h3 class="font-black text-rose-700 text-base">❌ Review Missed Questions 錯題檢討 (${missed.length})</h3>
+            ${missed.map(m => `<div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-200 text-xs sm:text-sm">
+              <div class="font-bold text-slate-900">Q${m.idx+1} (${m.q.ch}): ${m.q.kind==="blank" ? `${m.q.before} [ ${m.q.ans[0]} ] ${m.q.after}` : m.q.kind==="spell" ? `Spelling (${m.q.zh}): [ ${m.q.term} ]` : m.q.qEn}</div>
+              <div class="text-emerald-800 font-bold mt-1">Correct Answer: ${m.q.kind==="mcq" ? m.q.opts[m.q.ans] : m.q.kind==="tf" ? String(m.q.ans).toUpperCase() : m.q.ans[0]}</div>
+            </div>`).join("")}
+          </div>` : ""}
+        </div>
+      `;
+    }
+
+    /* -------------------------------------------------------------------
+       12. RESET MODAL & INITIAL BOOT
+    -------------------------------------------------------------------- */
+    function openResetModal() { document.getElementById("reset-modal").classList.remove("hidden"); }
+    function closeResetModal() { document.getElementById("reset-modal").classList.add("hidden"); }
+    function confirmReset() {
+      state.masteredFlow = {};
+      state.quizAnswered = {};
+      state.quizCorrect = {};
+      state.masteredSpell = {};
+      state.missedSpell = {};
+      state.teachDone = {};
+      saveState();
+      updateProgressUI();
+      closeResetModal();
+      selectTab(state.tab);
+      showToast("🔄 All progress reset!");
+    }
+
+    window.onload = function () {
+      loadState();
+      setLanguage(state.lang);
+      setScaffoldMode(state.mode);
+      updateProgressUI();
+      selectTab("ch7");
+    };
+  </script>
+</body>
+</html>
