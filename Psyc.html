@@ -1,0 +1,2432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSYC1000B Lecture 6: Thinking & Intelligence — 50-Question Exam Mastery Studio</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS: ACADEMIC SLATE / INDIGO / EMERALD / AMBER PALETTE
+       Zero external dependencies — 100% offline-ready
+       ========================================================================= */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --indigo: #4338ca;
+      --indigo-dark: #312e81;
+      --indigo-light: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --emerald: #047857;
+      --emerald-light: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-light: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #be123c;
+      --rose-light: #fff1f2;
+      --rose-border: #fecdd3;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================================
+       PERSISTENT HEADER & TOP NAVIGATION
+       ========================================================================= */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .course-badge {
+      background: var(--indigo);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .app-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--indigo);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    .mastery-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--emerald-light);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .btn-reset-global {
+      background: #fff;
+      color: var(--rose);
+      border: 1px solid var(--rose-border);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-reset-global:hover { background: var(--rose-light); }
+
+    .top-nav-wrap {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .top-nav {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .nav-tab {
+      flex: 0 0 auto;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .nav-tab:hover { background: var(--surface-soft); color: var(--text); }
+    .nav-tab.active {
+      background: var(--indigo-light);
+      color: var(--indigo);
+      border-color: var(--indigo-border);
+    }
+    .nav-tab.arena-tab.active {
+      background: var(--amber-light);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    /* =========================================================================
+       MAIN CONTAINER, CARDS, FILTERS & QUICK-JUMP NAVIGATOR
+       ========================================================================= */
+    .main-container {
+      max-width: 1060px;
+      margin: 20px auto 64px;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .control-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.81rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-soft); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--indigo-dark); }
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald);
+    }
+    .btn-emerald:hover:not(:disabled) { background: #065f46; }
+    .btn-amber {
+      background: var(--amber-light);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+    .btn-amber:hover:not(:disabled) { background: #fef3c7; }
+    .btn.active-filter {
+      background: var(--indigo-light);
+      color: var(--indigo);
+      border-color: var(--indigo-border);
+      font-weight: 700;
+    }
+
+    .jump-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .jump-pill {
+      min-width: 32px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .jump-pill:hover { transform: translateY(-1px); border-color: var(--indigo); }
+    .jump-pill.st-correct {
+      background: var(--emerald-light);
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+    }
+    .jump-pill.st-wrong {
+      background: var(--rose-light);
+      color: var(--rose);
+      border-color: var(--rose-border);
+    }
+
+    /* =========================================================================
+       BILINGUAL TYPOGRAPHY & BADGES
+       ========================================================================= */
+    .ref-pill {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--indigo);
+      background: var(--indigo-light);
+      border: 1px solid var(--indigo-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .term-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--emerald);
+      background: var(--emerald-light);
+      border: 1px solid var(--emerald-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin: 2px 4px 2px 0;
+    }
+    .bi-en { display: block; color: var(--text); }
+    .bi-zh { display: block; color: var(--text-muted); font-size: 0.92em; margin-top: 3px; }
+    .bi-zh-only { display: block; color: var(--text); }
+    .eng-term {
+      font-weight: 700;
+      color: var(--indigo);
+      background: var(--indigo-light);
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    /* =========================================================================
+       QUESTION CARDS (MCQ, T/F, SPOT)
+       ========================================================================= */
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .q-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .q-stem {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .options-list { display: grid; gap: 8px; }
+    .opt-btn {
+      text-align: left;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--indigo-border);
+      background: var(--indigo-light);
+    }
+    .opt-btn.correct {
+      background: var(--emerald-light);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      background: var(--rose-light);
+      border-color: var(--rose-border);
+      color: var(--rose);
+    }
+    .opt-letter { font-weight: 800; min-width: 22px; color: var(--indigo); }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+    .feedback-box.ok { background: var(--emerald-light); border-color: var(--emerald-border); }
+    .feedback-box.bad { background: var(--rose-light); border-color: var(--rose-border); }
+
+    .trap-alert {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-light);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+      font-size: 0.9rem;
+    }
+    .trap-alert.trap-wrong {
+      background: var(--rose-light);
+      border-color: var(--rose-border);
+      border-left-color: var(--rose);
+    }
+    .trap-title {
+      font-weight: 800;
+      color: var(--amber);
+      margin-bottom: 4px;
+    }
+    .trap-alert.trap-wrong .trap-title { color: var(--rose); }
+
+    .tf-btn-row { display: flex; gap: 10px; margin-top: 8px; }
+    .tf-btn {
+      flex: 1;
+      padding: 11px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tf-btn:hover:not(:disabled) { background: var(--surface-soft); }
+    .tf-btn.correct { background: var(--emerald-light); border-color: var(--emerald); color: var(--emerald); }
+    .tf-btn.wrong { background: var(--rose-light); border-color: var(--rose); color: var(--rose); }
+
+    /* =========================================================================
+       SPELLING & PRONUNCIATION LAB
+       ========================================================================= */
+    .text-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      font-family: var(--font-sans);
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px var(--indigo-light); }
+    .input-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    .tile-answer-box {
+      min-height: 54px;
+      padding: 10px;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin: 12px 0;
+    }
+    .tile-pool { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+    .letter-tile {
+      min-width: 36px;
+      height: 38px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--indigo-border);
+      background: var(--surface);
+      color: var(--indigo);
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--indigo-border);
+    }
+    .letter-tile:hover { background: var(--indigo-light); }
+    .letter-tile.placed {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+      box-shadow: none;
+    }
+    .space-divider {
+      width: 14px;
+      height: 28px;
+      border-bottom: 2px dotted var(--border-strong);
+      display: inline-block;
+    }
+    .diff-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .diff-char { padding: 3px 7px; border-radius: 5px; }
+    .diff-ok { background: var(--emerald-light); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .diff-bad { background: var(--rose-light); color: var(--rose); border: 1px solid var(--rose-border); }
+    .diff-miss { background: var(--amber-light); color: var(--amber); border: 1px dashed var(--amber); }
+
+    /* =========================================================================
+       MOCK ESSAY STUDIO
+       ========================================================================= */
+    .essay-textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .essay-textarea:focus { outline: none; border-color: var(--indigo); box-shadow: 0 0 0 3px var(--indigo-light); }
+    .model-outline {
+      margin-top: 14px;
+      padding: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .outline-sec { margin-bottom: 12px; }
+    .outline-sec h4 {
+      margin: 0 0 4px 0;
+      font-size: 0.86rem;
+      color: var(--indigo);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .rubric-list { margin-top: 12px; display: grid; gap: 7px; }
+    .rubric-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .rubric-item.checked { background: var(--emerald-light); border-color: var(--emerald-border); }
+    .rubric-item input { margin-top: 4px; transform: scale(1.15); accent-color: var(--emerald); }
+
+    /* =========================================================================
+       MIXED ARENA & DIAGNOSTIC CHARTS
+       ========================================================================= */
+    .arena-setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 16px;
+      border: 1px solid var(--border);
+    }
+    .progress-bar-fill { height: 100%; background: var(--indigo); transition: width 0.25s ease; }
+    .chart-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+      font-size: 0.86rem;
+    }
+    .chart-label { width: 195px; font-weight: 700; flex-shrink: 0; }
+    .chart-track {
+      flex: 1;
+      height: 16px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .chart-bar { height: 100%; border-radius: 999px; }
+    .chart-val { width: 82px; text-align: right; font-weight: 700; color: var(--text-muted); }
+
+    /* =========================================================================
+       MODALS
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.54);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 700px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .glossary-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .glossary-item:last-child { border-bottom: none; }
+
+    @media (max-width: 640px) {
+      .header-inner { padding: 10px 12px; }
+      .card { padding: 14px; }
+      .chart-label { width: 130px; font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PERSISTENT HEADER -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="course-badge">PSYC1000B · Lecture 6</span>
+        <h1 class="app-title">Thinking &amp; Intelligence (50Q Mastery Edition)</h1>
+      </div>
+      <div class="header-controls">
+        <div class="lang-toggle" role="group" aria-label="Language Mode">
+          <button class="lang-btn" id="lang-bi" onclick="setLang('bi')">EN + 廣東話</button>
+          <button class="lang-btn" id="lang-en" onclick="setLang('en')">English Only</button>
+          <button class="lang-btn" id="lang-zh" onclick="setLang('zh')">廣東話 Only</button>
+        </div>
+        <div class="mastery-pill" id="global-mastery-pill">Answered: 0/50 · Accuracy: 0% · Spelling Mastered: 0/15</div>
+        <button class="btn-reset-global" onclick="openConfirmModal()">Reset Progress</button>
+      </div>
+    </div>
+    <div class="top-nav-wrap">
+      <nav class="top-nav" id="top-nav"></nav>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="main-container" id="app-main"></main>
+
+  <!-- CUSTOM RESET CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="confirm-modal">
+    <div class="modal-box" style="max-width:450px;">
+      <div class="modal-head">
+        <h3 style="margin:0;color:var(--rose);">Reset All Lecture 6 Progress?</h3>
+        <button class="btn" onclick="closeConfirmModal()">✕</button>
+      </div>
+      <p style="margin-top:0;">This will clear all 50 core question answers, spelling mastery, essay scratchpads, and 10-mark rubric checkmarks.</p>
+      <p style="color:var(--text-muted);font-size:0.9rem;">呢個操作會清除所有 50 題作答紀錄、串字進度、Essay 草稿同評分表，無法復原。</p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+        <button class="btn" onclick="closeConfirmModal()">Cancel 取消</button>
+        <button class="btn" style="background:var(--rose);color:#fff;border-color:var(--rose);" onclick="confirmResetProgress()">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK GLOSSARY PEEK MODAL -->
+  <div class="modal-backdrop" id="glossary-modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="margin:0;color:var(--indigo);">Lecture 6 High-Frequency Glossary (15 Terms)</h3>
+        <button class="btn" onclick="closeGlossaryModal()">✕ Close</button>
+      </div>
+      <div id="glossary-modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       TOPIC PILLARS
+       ========================================================================= */
+    const PILLARS = [
+      'All Pillars',
+      'Concepts',
+      'Problem Solving & Heuristics',
+      'Language & Aphasia',
+      'Intelligence & IQ'
+    ];
+
+    /* =========================================================================
+       TAB 1: 25 DISTINCT INTERACTIVE MCQS (FULLY POPULATED)
+       ========================================================================= */
+    const MCQS = [
+      {
+        id: 'm1', num: 1, pillar: 'Concepts', ref: 'Lec 6 · Concepts & Prototypes',
+        qEn: 'People verify "A robin is a bird" significantly faster than "A penguin is a bird." Which theory of categorization best explains this typicality effect?',
+        qZh: '大家判斷「知更鳥係雀仔」嘅速度明顯快過「企鵝係雀仔」。邊個分類理論最解釋到呢個典型性效應？',
+        opts: [
+          { en: 'Prototype theory', zh: '原型理論 (<span class="eng-term">Prototype theory</span>)' },
+          { en: 'Exemplar theory', zh: '範例理論 (<span class="eng-term">Exemplar theory</span>)' },
+          { en: 'Algorithmic sorting', zh: '演算法分類 (<span class="eng-term">Algorithmic sorting</span>)' },
+          { en: 'Linguistic determinism', zh: '語言決定論 (<span class="eng-term">Linguistic determinism</span>)' }
+        ],
+        ans: 0,
+        expEn: 'Correct: Prototype theory proposes that we store a single "best" or average representation (prototype) for a category; robins match the bird prototype closely, so categorization is faster. Distractors fail: Exemplar theory compares against all stored specific memories rather than one averaged prototype; algorithms are rigid step-by-step rules.',
+        expZh: '點解啱：<span class="eng-term">Prototype theory</span> 認為我哋腦入面有一個類別嘅「最典型代表」，知更鳥好似典型雀仔所以即刻認到。唔好混淆：<span class="eng-term">Exemplar theory</span> 係同過去記低嘅每一個具體例子比較，唔係單一平均值。'
+      },
+      {
+        id: 'm2', num: 2, pillar: 'Concepts', ref: 'Lec 6 · Concept Hierarchies',
+        qEn: 'In Rosch’s three-level concept hierarchy ("furniture" → "chair" → "rocking chair"), which level is "chair", and why is it learned first by children?',
+        qZh: '喺 Rosch 嘅三層概念階層（「傢俬」→「櫈」→「搖搖櫈」）入面，「櫈」屬於邊一層？點解小朋友通常最先學識？',
+        opts: [
+          { en: 'Superordinate level — because it is the most abstract', zh: '上位層 (<span class="eng-term">Superordinate</span>) — 因為最抽象' },
+          { en: 'Basic level — because it maximizes informativeness while keeping cognitive effort low', zh: '基本層 (<span class="eng-term">Basic level</span>) — 因為資訊量同認知負荷最平衡' },
+          { en: 'Subordinate level — because it contains the most specific details', zh: '下位層 (<span class="eng-term">Subordinate</span>) — 因為細節最多' },
+          { en: 'Exemplar level — because it only refers to one specific chair', zh: '範例層 — 因為只係指一張特定嘅櫈' }
+        ],
+        ans: 1,
+        expEn: 'Correct: "Chair" is the basic level (between superordinate "furniture" and subordinate "rocking chair"). It is the most natural, informative everyday label and is acquired earliest. Distractors fail: Superordinate is too broad; subordinate requires extra detail.',
+        expZh: '點解啱：「櫈」係 <span class="eng-term">Basic level</span>（上位係傢俬、下位係搖搖櫈），日常最常用、資訊量最啱好，所以小朋友最先學識。'
+      },
+      {
+        id: 'm3', num: 3, pillar: 'Concepts', ref: 'Lec 6 · Exemplar Theory',
+        qEn: 'When you see an unusual hairless dog on the street, you recognize it as a dog by comparing it to specific dogs you have previously met (your friend’s pug, a neighbor’s greyhound, etc.). This mechanism describes:',
+        qZh: '當你喺街見到一隻罕見嘅無毛狗，你透過同以前見過嘅具體狗仔（朋友隻八哥、鄰居隻格力犬）逐一比較嚟認出佢係狗。呢個機制係：',
+        opts: [
+          { en: 'Prototype theory', zh: '原型理論 (<span class="eng-term">Prototype theory</span>)' },
+          { en: 'Exemplar theory', zh: '範例理論 (<span class="eng-term">Exemplar theory</span>)' },
+          { en: 'Functional fixedness', zh: '功能固著 (<span class="eng-term">Functional fixedness</span>)' },
+          { en: 'Mental set', zh: '心智定勢 (<span class="eng-term">Mental set</span>)' }
+        ],
+        ans: 1,
+        expEn: 'Correct: Exemplar theory posits that categorization happens by comparing a new item to stored memories of specific real-life instances (exemplars), which helps explain how we handle atypical category members. Distractors fail: Prototype theory uses a single abstracted average.',
+        expZh: '點解啱：<span class="eng-term">Exemplar theory</span> 係靠比較記憶入面「一個個具體例子」去分類，特別解釋到點解我哋認得出非典型成員。'
+      },
+      {
+        id: 'm4', num: 4, pillar: 'Problem Solving & Heuristics', ref: 'Lec 6 · Algorithms vs. Heuristics',
+        qEn: 'Trying every possible 4-digit PIN from 0000 to 9999 to unlock a safe is an example of an ____, whereas guessing your friend’s birthday first is a ____.',
+        qZh: '由 0000 試到 9999 去開夾萬係 ____，而先估朋友生日日期係 ____。',
+        opts: [
+          { en: 'heuristic; algorithm', zh: '<span class="eng-term">heuristic</span>；<span class="eng-term">algorithm</span>' },
+          { en: 'algorithm; heuristic', zh: '<span class="eng-term">algorithm</span>（演算法）；<span class="eng-term">heuristic</span>（啟發法）' },
+          { en: 'insight; mental set', zh: '頓悟；心智定勢' },
+          { en: 'means-ends analysis; prototype', zh: '手段-目的分析；原型' }
+        ],
+        ans: 1,
+        expEn: 'Correct: An algorithm is a methodical, step-by-step procedure that guarantees a correct answer (at the cost of time/effort). A heuristic is a fast mental shortcut that saves effort but does not guarantee success.',
+        expZh: '點解啱：<span class="eng-term">Algorithm</span> 跟足步驟實搵到答案但慢；<span class="eng-term">Heuristic</span> 係心理捷徑，快但唔包一定啱。'
+      },
+      {
+        id: 'm5', num: 5, pillar: 'Problem Solving & Heuristics', ref: 'Lec 6 · Problem-Solving Strategies',
+        qEn: 'To write a 3,000-word psychology term paper, Maya breaks it into subgoals: choose topic → find 8 articles → draft outline → write sections → proofread. Which problem-solving heuristic is she using?',
+        qZh: '為咗寫一篇 3,000 字心理學論文，Maya 將目標拆細成：揀題目 → 搵 8 篇文獻 → 寫大綱 → 寫正文 → 校對。佢用緊邊種解難策略？',
+        opts: [
+          { en: 'Means-ends analysis', zh: '手段-目的分析 (<span class="eng-term">Means-ends analysis</span>)' },
+          { en: 'Availability heuristic', zh: '可得性啟發法 (<span class="eng-term">Availability heuristic</span>)' },
+          { en: 'Functional fixedness', zh: '功能固著 (<span class="eng-term">Functional fixedness</span>)' },
+          { en: 'Overregularization', zh: '過度規則化 (<span class="eng-term">Overregularization</span>)' }
+        ],
+        ans: 0,
+        expEn: 'Correct: Means-ends analysis repeatedly compares the current state to the goal state and creates manageable subgoals to reduce the gap. Distractors fail: Availability is a judgment bias, not a subgoal planning strategy.',
+        expZh: '點解啱：<span class="eng-term">Means-ends analysis</span> 即係比較而家同目標嘅距離，不斷拆細成小目標 (<span class="eng-term">subgoals</span>) 逐步縮短差距。'
+      },
+      {
+        id: 'm6', num: 6, pillar: 'Problem Solving & Heuristics', ref: 'Lec 6 · Insight Learning',
+        qEn: 'In Wolfgang Köhler’s classic experiment, a chimpanzee named Sultan paused after failing to reach hanging bananas, then suddenly stacked two crates and climbed up to grab them. This sudden "Aha!" restructuring is called:',
+        qZh: '喺 Köhler 嘅經典實驗入面，黑猩猩 Sultan 拎唔到高處嘅香蕉，靜坐諗咗一陣之後突然疊起兩個木箱爬上去拎。呢種突然「叮一聲」重組問題嘅現象叫：',
+        opts: [
+          { en: 'Gradual trial-and-error conditioning', zh: '漸進試誤制約' },
+          { en: 'Insight', zh: '頓悟 (<span class="eng-term">Insight</span>)' },
+          { en: 'Confirmation bias', zh: '確認偏誤 (<span class="eng-term">Confirmation bias</span>)' },
+          { en: 'Anchoring', zh: '錨定效應 (<span class="eng-term">Anchoring</span>)' }
+        ],
+        ans: 1,
+        expEn: 'Correct: Insight is the sudden realization of a problem’s solution by mentally restructuring the elements, without gradual trial-and-error. Distractors fail: Trial-and-error is slow and incremental.',
+        expZh: '點解啱：<span class="eng-term">Insight</span>（頓悟）係無需慢慢試錯，突然喺腦入面重組元素搵到解法。'
+      },
+      {
+        id: 'm7', num: 7, pillar: 'Problem Solving & Heuristics', ref: 'Lec 6 · Obstacles to Problem Solving',
+        qEn: 'In Duncker’s candle problem, most participants fail to mount a candle on a corkboard because they only see the cardboard box as a container for thumbtacks rather than a potential candle shelf. This illustrates:',
+        qZh: '喺 Duncker 嘅蠟燭問題入面，大部分人諗唔到將蠟燭固定喺牆上，因為佢哋淨係當個紙盒係裝圖釘嘅容器，諗唔到用佢做蠟燭架。呢個係：',
+        opts: [
+          { en: 'Functional fixedness', zh: '功能固著 (<span class="eng-term">Functional fixedness</span>)' },
+          { en: 'Framing effect', zh: '框架效應 (<span class="eng-term">Framing effect</span>)' },
+          { en: 'Conjunction fallacy', zh: '合取謬誤 (<span class="eng-term">Conjunction fallacy</span>)' },
+          { en: 'Divergent thinking', zh: '發散思維 (<span class="eng-term">Divergent thinking</span>)' }
+        ],
+        ans: 0,
+        expEn: 'Correct: Functional fixedness is the tendency to perceive an object solely in terms of its typical or customary function. Distractors fail: Framing is about wording choices; conjunction fallacy is about combined probabilities.',
+        expZh: '點解啱：<span class="eng-term">Functional fixedness</span> 即係俾物件平時嘅用途框死咗，諗唔到佢嘅創新用法。'
+      },
+      {
+        id: 'm8', num: 8, pillar: 'Problem Solving & Heuristics', ref: 'Lec 6 · Mental Set',
+        qEn: 'In Luchins’s water-jug experiment, participants who solved five problems using the complex formula (B − A − 2C) kept applying that same formula on Problem 6 even though a much simpler solution (A − C) worked. This rigid habit is called:',
+        qZh: '喺 Luchins 嘅水壺實驗入面，參加者用複雜公式 (B − A − 2C) 解完頭五題之後，去到第六題明明用簡單方法 (A − C) 就得，但佢哋照用舊公式。呢種慣性叫：',
+        opts: [
+          { en: 'Mental set (Einstellung effect)', zh: '心智定勢 (<span class="eng-term">Mental set</span>)' },
+          { en: 'Availability heuristic', zh: '可得性啟發法 (<span class="eng-term">Availability heuristic</span>)' },
+          { en: 'Stereotype threat', zh: '刻板印象威脅 (<span class="eng-term">Stereotype threat</span>)' },
+          { en: 'Telegraphic thinking', zh: '電報式思維' }
+        ],
+        ans: 0,
+        expEn: 'Correct: Mental set is the tendency to approach a new problem using a strategy that worked in the past, even when a simpler or better method exists. Distractors fail: Functional fixedness is about an object’s function; mental set is about sticking to an old problem-solving strategy.',
+        expZh: '點解啱：<span class="eng-term">Mental set</span> 係死守過去成功嘅解難步驟而睇唔到更簡單嘅新方法。'
+      },
+      {
+        id: 'm9', num: 9, pillar: 'Problem Solving & Heuristics', ref: 'Lec 6 · Availability Heuristic',
+        qEn: 'After seeing several viral videos of turbulence and a plane crash on social media, Leo cancels his flight and drives 10 hours instead—even though driving is statistically far deadlier. Which heuristic explains his fear?',
+        qZh: '喺社交媒體睇完幾條震撼嘅氣流同空難片之後，Leo 取消機票改為揸 10 個鐘車，即使統計上揸車危險好多。邊種啟發法解釋到佢嘅恐懼？',
+        opts: [
+          { en: 'Representativeness heuristic', zh: '代表性啟發法 (<span class="eng-term">Representativeness heuristic</span>)' },
+          { en: 'Availability heuristic', zh: '可得性啟發法 (<span class="eng-term">Availability heuristic</span>)' },
+          { en: 'Anchoring bias', zh: '錨定偏誤 (<span class="eng-term">Anchoring bias</span>)' },
+          { en: 'Belief perseverance', zh: '信念固執 (<span class="eng-term">Belief perseverance</span>)' }
+        ],
+        ans: 1,
+        expEn: 'Correct: The availability heuristic estimates probability based on how easily vivid examples come to mind. Dramatic media makes rare events feel common. Distractors fail: Representativeness is about matching a stereotype.',
+        expZh: '點解啱：<span class="eng-term">Availability heuristic</span> 係用「腦入面有幾容易諗起畫面」去估機率，震撼新聞令罕見事件好易諗起。'
+      },
+      {
+        id: 'm10', num: 10, pillar: 'Problem Solving & Heuristics', ref: 'Lec 6 · Representativeness & Conjunction Fallacy',
+        qEn: 'In Tversky & Kahneman’s "Linda problem," Linda is described as outspoken, bright, and deeply concerned with social justice. Most people judge it MORE likely that she is "a bank teller AND active in the feminist movement" than simply "a bank teller." This error is the:',
+        qZh: '喺 Linda 問題入面，描述佢好關心社會公義，結果大部分人覺得佢係「銀行職員兼女權活躍分子」嘅機率高過單純「銀行職員」。呢個邏輯錯誤叫：',
+        opts: [
+          { en: 'Conjunction fallacy (driven by the representativeness heuristic)', zh: '合取謬誤 (<span class="eng-term">Conjunction fallacy</span>，由 <span class="eng-term">Representativeness heuristic</span> 引致)' },
+          { en: 'Availability cascade', zh: '可得性瀑布' },
+          { en: 'Framing effect', zh: '框架效應 (<span class="eng-term">Framing effect</span>)' },
+          { en: 'Functional fixedness', zh: '功能固著 (<span class="eng-term">Functional fixedness</span>)' }
+        ],
+        ans: 0,
+        expEn: 'Correct: By probability laws, P(A and B) can NEVER exceed P(A). People commit the conjunction fallacy because "feminist bank teller" seems more representative of Linda’s description.',
+        expZh: '點解啱：數學上兩件事同時發生嘅機率永遠唔可能大過單一事件；大家中伏係因為「女權銀行職員」太似 Linda 嘅描述 (<span class="eng-term">Representativeness</span>)。'
+      },
+      {
+        id: 'm11', num: 11, pillar: 'Problem Solving & Heuristics', ref: 'Lec 6 · Base-Rate Neglect',
+        qEn: 'In a room with 95 engineers and 5 poets, you meet someone who loves classical music and wears a scarf. Immediately assuming he is a poet while ignoring the 95-to-5 ratio demonstrates:',
+        qZh: '一間房入面有 95 個工程師同 5 個詩人，你見到一個鍾意古典音樂又戴頸巾嘅人就即刻斷定佢係詩人，完全無視 95 比 5 嘅比例。呢個係：',
+        opts: [
+          { en: 'Base-rate neglect', zh: '基礎比率忽略 (<span class="eng-term">Base-rate neglect</span>)' },
+          { en: 'Sunk cost fallacy', zh: '沉沒成本謬誤 (<span class="eng-term">Sunk cost fallacy</span>)' },
+          { en: 'Convergent thinking', zh: '收斂思維 (<span class="eng-term">Convergent thinking</span>)' },
+          { en: 'Overregularization', zh: '過度規則化' }
+        ],
+        ans: 0,
+        expEn: 'Correct: Base-rate neglect occurs when we rely on stereotypes (representativeness) and ignore prior statistical frequencies (base rates).',
+        expZh: '點解啱：<span class="eng-term">Base-rate neglect</span> 即係只顧住似唔似刻板印象，忽略咗原本嘅統計人數比例。'
+      },
+      {
+        id: 'm12', num: 12, pillar: 'Problem Solving & Heuristics', ref: 'Lec 6 · Anchoring & Adjustment',
+        qEn: 'A watch shop displays a luxury watch with an original tag of "$18,000" crossed out and marked down to "$9,500." Even if the watch is only worth $4,000, shoppers feel $9,500 is a bargain because of:',
+        qZh: '錶行將一隻錶標價「原價 $18,000，特價 $9,500」，就算隻錶本身只值 $4,000，顧客都覺得 $9,500 好抵。呢個係受咩影響？',
+        opts: [
+          { en: 'Anchoring and adjustment bias', zh: '錨定與調整偏誤 (<span class="eng-term">Anchoring and adjustment</span>)' },
+          { en: 'Confirmation bias', zh: '確認偏誤 (<span class="eng-term">Confirmation bias</span>)' },
+          { en: 'Insight learning', zh: '頓悟學習' },
+          { en: 'Mental set', zh: '心智定勢' }
+        ],
+        ans: 0,
+        expEn: 'Correct: Anchoring occurs when an initial number ($18,000) serves as a mental reference point ("anchor"), biasing subsequent value judgments even when the anchor is arbitrary.',
+        expZh: '點解啱：<span class="eng-term">Anchoring</span> 係第一個見到嘅數字（$18,000）變成心理參考點，拉高咗你對合理價錢嘅判斷。'
+      },
+      {
+        id: 'm13', num: 13, pillar: 'Problem Solving & Heuristics', ref: 'Lec 6 · Framing Effect & Loss Aversion',
+        qEn: 'Patients are far more likely to consent to a surgery described as having a "90% survival rate" than an identical surgery described as having a "10% mortality rate." This demonstrates the:',
+        qZh: '病人同意做手術嘅比率，喺聽到「90% 存活率」時遠高於聽到「10% 死亡率」，即使兩句數學上完全一樣。呢個現象叫：',
+        opts: [
+          { en: 'Framing effect', zh: '框架效應 (<span class="eng-term">Framing effect</span>)' },
+          { en: 'Representativeness heuristic', zh: '代表性啟發法' },
+          { en: 'Functional fixedness', zh: '功能固著' },
+          { en: 'Flynn effect', zh: '弗林效應' }
+        ],
+        ans: 0,
+        expEn: 'Correct: The framing effect shows that how logically equivalent information is worded (gains vs. losses) strongly alters decisions, largely due to loss aversion.',
+        expZh: '點解啱：<span class="eng-term">Framing effect</span> 即係同一件事用「得益」定「損失」字眼去包裝會大大改變選擇，背後關乎損失規避 (<span class="eng-term">loss aversion</span>)。'
+      },
+      {
+        id: 'm14', num: 14, pillar: 'Problem Solving & Heuristics', ref: 'Lec 6 · Confirmation Bias vs. Belief Perseverance',
+        qEn: 'Which pair accurately distinguishes Confirmation Bias from Belief Perseverance?',
+        qZh: '邊一項最準確分辨確認偏誤 (<span class="eng-term">Confirmation bias</span>) 同信念固執 (<span class="eng-term">Belief perseverance</span>)？',
+        opts: [
+          { en: 'Confirmation bias is seeking evidence that supports our existing view; belief perseverance is clinging to a belief even after its original evidence is completely discredited.', zh: '<span class="eng-term">Confirmation bias</span> 係專搵支持自己立場嘅證據；<span class="eng-term">Belief perseverance</span> 係就算原本嘅證據已經被推翻，依然死守個信念。' },
+          { en: 'Confirmation bias only happens in science; belief perseverance only happens in politics.', zh: '確認偏誤只發生喺科學；信念固執只發生喺政治。' },
+          { en: 'Belief perseverance means changing your mind too quickly.', zh: '信念固執即係太快改變主意。' },
+          { en: 'They are unrelated to cognitive bias.', zh: '兩者都同認知偏誤無關。' }
+        ],
+        ans: 0,
+        expEn: 'Correct: Confirmation bias filters how we search for and interpret new evidence; belief perseverance keeps the initial belief alive even after the basis for it is proven false.',
+        expZh: '點解啱：<span class="eng-term">Confirmation bias</span> 係「選擇性搵證據支持自己」；<span class="eng-term">Belief perseverance</span> 係「明知原本證據係假都唔肯改口」。'
+      },
+      {
+        id: 'm15', num: 15, pillar: 'Problem Solving & Heuristics', ref: 'Lec 6 · Creativity & Thinking Styles',
+        qEn: 'Narrowing down clues to select the single correct answer on a multiple-choice exam requires ____ thinking, whereas brainstorming 20 unusual uses for a paperclip requires ____ thinking.',
+        qZh: '喺選擇題入面收窄線索搵出唯一正確答案需要 ____ 思維；而諗出萬字夾嘅 20 種創新用途需要 ____ 思維。',
+        opts: [
+          { en: 'divergent; convergent', zh: '發散 (<span class="eng-term">divergent</span>)；收斂 (<span class="eng-term">convergent</span>)' },
+          { en: 'convergent; divergent', zh: '收斂 (<span class="eng-term">convergent</span>)；發散 (<span class="eng-term">divergent</span>)' },
+          { en: 'fluid; crystallized', zh: '流體；晶體' },
+          { en: 'heuristic; algorithmic', zh: '啟發式；演算法式' }
+        ],
+        ans: 1,
+        expEn: 'Correct: Convergent thinking narrows options to one best/correct answer; divergent thinking expands outward to generate many novel, creative possibilities.',
+        expZh: '點解啱：<span class="eng-term">Convergent</span> 係收斂去「單一答案」；<span class="eng-term">Divergent</span> 係發散諗「好多創新可能性」。'
+      },
+      {
+        id: 'm16', num: 16, pillar: 'Language & Aphasia', ref: 'Lec 6 · Language Structure',
+        qEn: 'In English, the sound /k/ in "cat" is a ____, whereas the prefix "un-" in "unhappy" is a ____.',
+        qZh: '喺英文入面，"cat" 嘅 /k/ 音係一個 ____，而 "unhappy" 入面嘅字頭 "un-" 係一個 ____。',
+        opts: [
+          { en: 'morpheme; phoneme', zh: '語素 (<span class="eng-term">morpheme</span>)；音素 (<span class="eng-term">phoneme</span>)' },
+          { en: 'phoneme; morpheme', zh: '音素 (<span class="eng-term">phoneme</span>)；語素 (<span class="eng-term">morpheme</span>)' },
+          { en: 'syntax; semantic', zh: '句法；語義' },
+          { en: 'pragmatic; syntax', zh: '語用；句法' }
+        ],
+        ans: 1,
+        expEn: 'Correct: Phonemes are the smallest units of SOUND (/k/); morphemes are the smallest units of MEANING ("un-" means "not"). Distractors fail: Option A swaps the two definitions.',
+        expZh: '點解啱：<span class="eng-term">Phoneme</span> 係最細「語音」單位；<span class="eng-term">Morpheme</span> 係最細「意義」單位（"un-" 代表「唔」）。'
+      },
+      {
+        id: 'm17', num: 17, pillar: 'Language & Aphasia', ref: 'Lec 6 · Syntax vs. Semantics',
+        qEn: 'Chomsky’s famous sentence "Colorless green ideas sleep furiously" follows English grammatical word order perfectly, yet makes no literal sense. It has intact ____ but lacks ____.',
+        qZh: 'Chomsky 嘅名句 "Colorless green ideas sleep furiously" 文法結構完全正確，但字面完全無意義。佢有完整嘅 ____，但欠缺 ____。',
+        opts: [
+          { en: 'semantics; syntax', zh: '語義 (<span class="eng-term">semantics</span>)；句法 (<span class="eng-term">syntax</span>)' },
+          { en: 'syntax; semantics', zh: '句法 (<span class="eng-term">syntax</span>)；語義 (<span class="eng-term">semantics</span>)' },
+          { en: 'phonemes; morphemes', zh: '音素；語素' },
+          { en: 'pragmatics; phonemes', zh: '語用；音素' }
+        ],
+        ans: 1,
+        expEn: 'Correct: Syntax governs grammatical structure/word order; semantics governs meaning. Pragmatics governs social context (e.g., sarcasm or politeness).',
+        expZh: '點解啱：<span class="eng-term">Syntax</span> 管文法排序；<span class="eng-term">Semantics</span> 管字面意義；<span class="eng-term">Pragmatics</span> 管社交語境。'
+      },
+      {
+        id: 'm18', num: 18, pillar: 'Language & Aphasia', ref: 'Lec 6 · Language Acquisition',
+        qEn: 'A 3-year-old says, "Yesterday I goed to the zoo and saw two mouses." What does this overregularization error demonstrate?',
+        qZh: '一個 3 歲小朋友講：「Yesterday I goed to the zoo and saw two mouses.」呢種過度規則化 (<span class="eng-term">overregularization</span>) 錯誤證明咗咩？',
+        opts: [
+          { en: 'The child is merely imitating incorrect adult speech.', zh: '小朋友純粹模仿大人講錯嘢。' },
+          { en: 'The child has actively internalized grammatical rules (adding -ed / -s) and overapplied them to irregular exceptions.', zh: '小朋友已經內化咗文法規則（加 -ed / -s），並過度套用喺不規則動詞/名詞上。' },
+          { en: 'The child has Wernicke’s aphasia.', zh: '小朋友患有韋尼克失語症。' },
+          { en: 'The child has low crystallized intelligence.', zh: '小朋友晶體智力偏低。' }
+        ],
+        ans: 1,
+        expEn: 'Correct: Adults don’t say "goed" or "mouses," so children aren’t simply copying—they are actively applying learned grammatical rules, supporting rule-based language acquisition.',
+        expZh: '點解啱：大人唔會講 "goed"，所以小朋友唔係死背模仿，而係真係學識咗文法規則並套用出嚟！'
+      },
+      {
+        id: 'm19', num: 19, pillar: 'Language & Aphasia', ref: 'Lec 6 · Chomsky vs. Skinner',
+        qEn: 'In contrast to B.F. Skinner’s behaviorist view (learning language through imitation and reinforcement), Noam Chomsky argued that humans are born with an innate:',
+        qZh: '相對於 Skinner 嘅行為主義（靠模仿同強化學語言），Noam Chomsky 認為人類天生具備：',
+        opts: [
+          { en: 'Language Acquisition Device (LAD) and Universal Grammar', zh: '語言習得裝置 (<span class="eng-term">LAD</span>) 同普遍文法 (<span class="eng-term">Universal Grammar</span>)' },
+          { en: 'Blank slate that requires explicit grammar drills', zh: '白板大腦，必須靠明確文法操練' },
+          { en: 'Ratio IQ formula', zh: '比率智商公式' },
+          { en: 'Availability heuristic', zh: '可得性啟發法' }
+        ],
+        ans: 0,
+        expEn: 'Correct: Chomsky’s nativist theory argues children acquire complex grammar too rapidly and creatively for reinforcement alone, pointing to an innate LAD and Universal Grammar.',
+        expZh: '點解啱：Chomsky 嘅天賦論提出人類天生有 <span class="eng-term">LAD</span> 同 <span class="eng-term">Universal Grammar</span>，解釋到點解小朋友可以咁快掌握複雜文法。'
+      },
+      {
+        id: 'm20', num: 20, pillar: 'Language & Aphasia', ref: 'Lec 6 · Broca’s vs. Wernicke’s Aphasia',
+        qEn: 'Which statement accurately contrasts Broca’s aphasia with Wernicke’s aphasia?',
+        qZh: '邊一句最準確比較布羅卡失語症 (<span class="eng-term">Broca’s aphasia</span>) 同韋尼克失語症 (<span class="eng-term">Wernicke’s aphasia</span>)？',
+        opts: [
+          { en: 'Broca’s (left frontal): slow, effortful, telegraphic speech with mostly intact comprehension; Wernicke’s (left temporal): fluent but meaningless speech with poor comprehension.', zh: '<span class="eng-term">Broca’s</span>（左額葉）：講嘢吃力、斷續，但理解大致正常；<span class="eng-term">Wernicke’s</span>（左顳葉）：講得流暢但無意義，而且理解困難。' },
+          { en: 'Broca’s causes meaningless fluent speech; Wernicke’s causes halting speech.', zh: 'Broca’s 講得流暢但無意義；Wernicke’s 講嘢斷斷續續。' },
+          { en: 'Both are caused by damage to the occipital lobe.', zh: '兩者都係枕葉受損引致。' },
+          { en: 'Neither affects spoken language.', zh: '兩者都唔影響口語。' }
+        ],
+        ans: 0,
+        expEn: 'Correct: Memory tip — Broca = "Broken" speech (left frontal, production); Wernicke = "Word salad" (left temporal, comprehension).',
+        expZh: '點解啱：口訣 <span class="eng-term">Broca = Broken</span>（左額葉、表達吃力但聽得明）；<span class="eng-term">Wernicke = Word salad</span>（左顳葉、講得流暢但九唔搭八兼聽唔明）。'
+      },
+      {
+        id: 'm21', num: 21, pillar: 'Language & Aphasia', ref: 'Lec 6 · Linguistic Relativity (Sapir-Whorf)',
+        qEn: 'Russian has separate basic words for light blue (goluboy) and dark blue (siniy), and Russian speakers distinguish those shades slightly faster than English speakers. This finding best supports:',
+        qZh: '俄文對淺藍同深藍有兩個獨立基本詞彙，結果俄語人士分辨呢兩種藍色嘅速度比英語人士快少少。呢個發現最支持：',
+        opts: [
+          { en: 'The weak version of linguistic relativity (language influences perception and attention)', zh: '弱版語言相對論 (<span class="eng-term">Weak linguistic relativity</span>：語言會影響知覺同注意力)' },
+          { en: 'Strong linguistic determinism (English speakers are literally blind to light blue)', zh: '強版語言決定論（講英文嘅人完全睇唔到淺藍色）' },
+          { en: 'Skinner’s operant conditioning', zh: 'Skinner 操作制約' },
+          { en: 'Spearman’s g factor', zh: 'Spearman g 因素' }
+        ],
+        ans: 0,
+        expEn: 'Correct: Modern research rejects strong determinism (you CAN still see/think about colors without a label) but supports weak linguistic relativity: language nudges attention and speeds up categorization.',
+        expZh: '點解啱：現代心理學支持「弱版」<span class="eng-term">Linguistic relativity</span>（語言會影響注意同分類速度），而唔係「強版」決定論（無個字就完全諗唔到）。'
+      },
+      {
+        id: 'm22', num: 22, pillar: 'Intelligence & IQ', ref: 'Lec 6 · Ratio IQ vs. Deviation IQ',
+        qEn: 'Using Stern’s original Ratio IQ formula (IQ = MA / CA × 100), a 10-year-old child with a Mental Age of 12 has an IQ of ____. Why did Wechsler replace Ratio IQ with Deviation IQ for adults?',
+        qZh: '用比率智商公式（IQ = MA / CA × 100），一個 10 歲小朋友心智年齡 (MA) 係 12 歲，佢嘅 IQ 係 ____。點解 Wechsler 要改用離差智商 (<span class="eng-term">Deviation IQ</span>)？',
+        opts: [
+          { en: '120 — because mental age plateaus in adulthood while chronological age keeps rising, artificially lowering adult Ratio IQ', zh: '120 — 因為成年後心智年齡唔再直線上升但實際年齡不斷增加，用比率公式會令大人 IQ 虛假暴跌' },
+          { en: '83 — because mental age is divided by 100', zh: '83 — 因為心智年齡要除 100' },
+          { en: '120 — because Ratio IQ was too high for elderly adults', zh: '120 — 因為比率智商令長者分數過高' },
+          { en: '112 — because Wechsler wanted to eliminate standard deviations', zh: '112 — 因為 Wechsler 想取消標準差' }
+        ],
+        ans: 0,
+        expEn: 'Correct: (12 / 10) × 100 = 120. Ratio IQ breaks down for adults (a 50-year-old doesn’t score 2.5× higher than a 20-year-old), so Wechsler’s Deviation IQ compares each person to their own age group (Mean = 100, SD = 15).',
+        expZh: '點解啱：(12 ÷ 10) × 100 = 120。大人心智年齡見頂但年紀越嚟越大，比率公式會失效，所以現代用 <span class="eng-term">Deviation IQ</span> 同返同年齡層比較。'
+      },
+      {
+        id: 'm23', num: 23, pillar: 'Intelligence & IQ', ref: 'Lec 6 · IQ Bell Curve',
+        qEn: 'On a standard Wechsler IQ normal distribution (Mean = 100, SD = 15), approximately what percentage of the population scores between 85 and 115, and between 70 and 130?',
+        qZh: '喺標準 Wechsler 智商鐘形曲線（平均 = 100，SD = 15）上，大約幾多百分比人口嘅分數落喺 85–115 之間，同埋 70–130 之間？',
+        opts: [
+          { en: '~68% between 85–115 (±1 SD); ~95% between 70–130 (±2 SD)', zh: '85–115 (±1 SD) 約佔 68%；70–130 (±2 SD) 約佔 95%' },
+          { en: '~95% between 85–115; ~68% between 70–130', zh: '85–115 約佔 95%；70–130 約佔 68%' },
+          { en: '~50% between 85–115; ~99.7% between 70–130', zh: '85–115 約佔 50%；70–130 約佔 99.7%' },
+          { en: '~34% between 85–115; ~68% between 70–130', zh: '85–115 約佔 34%；70–130 約佔 68%' }
+        ],
+        ans: 0,
+        expEn: 'Correct: Empirical rule for normal distribution: ±1 SD (85–115) ≈ 68%; ±2 SD (70–130) ≈ 95%; ±3 SD (55–145) ≈ 99.7%.',
+        expZh: '點解啱：必背常態分佈數字：±1 SD (85–115) ≈ 68%；±2 SD (70–130) ≈ 95%；±3 SD ≈ 99.7%。'
+      },
+      {
+        id: 'm24', num: 24, pillar: 'Intelligence & IQ', ref: 'Lec 6 · Psychometrics (Reliability vs. Validity)',
+        qEn: 'A broken bathroom scale consistently reads exactly 5 kg heavier every single time you step on it. In psychometric terms, this scale has:',
+        qZh: '一部壞咗嘅體重磅每次磅都穩定地報多 5 公斤。用心理測量學術語講，呢部磅係：',
+        opts: [
+          { en: 'High reliability, low validity', zh: '高信度 (<span class="eng-term">High reliability</span>)、低效度 (<span class="eng-term">Low validity</span>)' },
+          { en: 'Low reliability, high validity', zh: '低信度、高效度' },
+          { en: 'High reliability, high validity', zh: '高信度、高效度' },
+          { en: 'Low reliability, low validity', zh: '低信度、低效度' }
+        ],
+        ans: 0,
+        expEn: 'Correct: Reliability = consistency/repeatability (it gives the exact same reading every time). Validity = accuracy (it fails to measure your true weight, so validity is low).',
+        expZh: '點解啱：<span class="eng-term">Reliability</span> 講「穩唔穩定」（次次一樣所以高）；<span class="eng-term">Validity</span> 講「準唔準確」（唔係真實體重所以低）。'
+      },
+      {
+        id: 'm25', num: 25, pillar: 'Intelligence & IQ', ref: 'Lec 6 · Fluid vs. Crystallized Intelligence',
+        qEn: 'How do Cattell’s Fluid Intelligence (Gf) and Crystallized Intelligence (Gc) typically change across the adult lifespan?',
+        qZh: 'Cattell 嘅流體智力 (<span class="eng-term">Fluid intelligence, Gf</span>) 同晶體智力 (<span class="eng-term">Crystallized intelligence, Gc</span>) 喺成年後通常點樣變化？',
+        opts: [
+          { en: 'Gf (novel abstract reasoning) peaks in early adulthood and gradually declines, while Gc (accumulated vocabulary and knowledge) remains stable or increases with age.', zh: '<span class="eng-term">Gf</span>（即場抽象推理）喺成年早期見頂後慢慢跌，而 <span class="eng-term">Gc</span>（累積詞彙同知識）會保持穩定甚至上升。' },
+          { en: 'Gc peaks at age 20 and declines sharply, while Gf increases until age 80.', zh: 'Gc 喺 20 歲見頂急跌，而 Gf 一路升到 80 歲。' },
+          { en: 'Both Gf and Gc are completely unrelated to Spearman’s g.', zh: 'Gf 同 Gc 同 Spearman’s g 完全無關。' },
+          { en: 'Both decline rapidly starting at age 18.', zh: '兩者都由 18 歲開始急跌。' }
+        ],
+        ans: 0,
+        expEn: 'Correct: Fluid intelligence (processing speed, novel puzzles) peaks in the 20s and gradually declines; Crystallized intelligence (facts, vocabulary, expertise) stays stable or grows across adulthood.',
+        expZh: '點解啱：<span class="eng-term">Gf</span> 係即場解新題同反應速度，年紀大會慢慢跌；<span class="eng-term">Gc</span> 係累積知識同詞彙，越老越穩甚至更豐富。'
+      }
+    ];
+
+    /* =========================================================================
+       TAB 2: 15 DISTINCT TRUE/FALSE WITH EXAM TRAP ALERTS
+       ========================================================================= */
+    const TFS = [
+      {
+        id: 't1', num: 1, pillar: 'Concepts', ref: 'Lec 6 · Prototype vs. Exemplar',
+        stmtEn: 'Prototype theory states that we categorize new objects by comparing them to every specific real-life instance we have ever encountered.',
+        stmtZh: '原型理論 (<span class="eng-term">Prototype theory</span>) 指出，我哋係將新物件同過去見過嘅每一個具體例子逐一比較嚟分類。',
+        ans: false,
+        trapEn: 'EXAM TRAP: That swaps Prototype for Exemplar theory! Prototype = single averaged "best" example; Exemplar = all stored specific real-life instances.',
+        trapZh: '考試常見陷阱：調轉咗 <span class="eng-term">Prototype</span> 同 <span class="eng-term">Exemplar</span>！原型係「單一平均典型」，範例先係「過去見過嘅具體例子」。'
+      },
+      {
+        id: 't2', num: 2, pillar: 'Problem Solving & Heuristics', ref: 'Lec 6 · Algorithms vs. Heuristics',
+        stmtEn: 'Heuristics always lead to inaccurate or irrational decisions, whereas algorithms always fail on complex problems.',
+        stmtZh: '啟發法 (<span class="eng-term">Heuristics</span>) 永遠會導致唔準確或不理性決定，而演算法 (<span class="eng-term">Algorithms</span>) 喺複雜問題上永遠會失敗。',
+        ans: false,
+        trapEn: 'EXAM TRAP: Watch out for extreme words like "always"! Heuristics are usually fast, efficient, and adaptive in daily life—they just *risk* occasional biases.',
+        trapZh: '考試常見陷阱：見到「永遠 (<span class="eng-term">always</span>)」要警覺！<span class="eng-term">Heuristics</span> 日常其實好快好有用，只係「有機會」出偏誤。'
+      },
+      {
+        id: 't3', num: 3, pillar: 'Problem Solving & Heuristics', ref: 'Lec 6 · Functional Fixedness',
+        stmtEn: 'In Duncker’s candle problem, failing to view the tack box as a candle holder illustrates functional fixedness.',
+        stmtZh: '喺 Duncker 嘅蠟燭問題入面，諗唔到用圖釘盒做蠟燭架，說明咗功能固著 (<span class="eng-term">Functional fixedness</span>)。',
+        ans: true,
+        trapEn: 'CORRECT (Distinction Alert): Don’t confuse functional fixedness (fixating on an *object’s* usual use) with mental set (fixating on a *strategy/formula* that worked before).',
+        trapZh: '啱！唔好混淆：<span class="eng-term">Functional fixedness</span> 係俾「物件」平時用途框死；<span class="eng-term">Mental set</span> 係俾「舊解難步驟」框死。'
+      },
+      {
+        id: 't4', num: 4, pillar: 'Problem Solving & Heuristics', ref: 'Lec 6 · Availability vs. Representativeness',
+        stmtEn: 'Overestimating shark attacks after watching dramatic news clips is an example of the representativeness heuristic.',
+        stmtZh: '睇完震撼嘅鯊魚新聞片之後高估被鯊魚襲擊嘅機率，係代表性啟發法 (<span class="eng-term">Representativeness heuristic</span>) 嘅例子。',
+        ans: false,
+        trapEn: 'EXAM TRAP: Vividness / ease of mental recall = AVAILABILITY heuristic! Representativeness is judging probability by similarity to a stereotype.',
+        trapZh: '考試常見陷阱：因為畫面震撼、好易諗起而高估機率係 <span class="eng-term">Availability heuristic</span>！<span class="eng-term">Representativeness</span> 係靠「似唔似刻板印象」去估。'
+      },
+      {
+        id: 't5', num: 5, pillar: 'Problem Solving & Heuristics', ref: 'Lec 6 · Conjunction Fallacy',
+        stmtEn: 'The conjunction fallacy occurs when people judge the probability of two events occurring together as higher than either event alone.',
+        stmtZh: '合取謬誤 (<span class="eng-term">Conjunction fallacy</span>) 係指人們認為兩件事同時發生嘅機率，高於其中任何一件事單獨發生嘅機率。',
+        ans: true,
+        trapEn: 'CORRECT: Just like the Linda problem—mathematically P(A and B) can NEVER be greater than P(A).',
+        trapZh: '啱！就好似 Linda 問題，數學上 P(A 同 B) 永遠唔可能大過 P(A)。'
+      },
+      {
+        id: 't6', num: 6, pillar: 'Language & Aphasia', ref: 'Lec 6 · Phonemes vs. Morphemes',
+        stmtEn: 'Morphemes are the smallest units of sound in a language, while phonemes are the smallest units of meaning.',
+        stmtZh: '語素 (<span class="eng-term">Morphemes</span>) 係語言入面最細嘅語音單位，而音素 (<span class="eng-term">Phonemes</span>) 係最細嘅意義單位。',
+        ans: false,
+        trapEn: 'EXAM TRAP: Classic definition swap! Memory trick: PHONeme = PHONe = SOUND; MORPHeme = MEANING.',
+        trapZh: '考試常見陷阱：經典調轉題！記住 <span class="eng-term">PHONeme = 聲音</span>；<span class="eng-term">MORPHeme = 意義</span>。'
+      },
+      {
+        id: 't7', num: 7, pillar: 'Language & Aphasia', ref: 'Lec 6 · Overregularization',
+        stmtEn: 'A child who says "I holded the bunny" is showing overregularization, which actually supports Chomsky’s view that children internalize grammar rules rather than merely imitating adults.',
+        stmtZh: '小朋友講 "I holded the bunny" 係過度規則化 (<span class="eng-term">Overregularization</span>)，反而支持咗 Chomsky 認為小朋友會內化文法規則而唔係純粹模仿大人嘅觀點。',
+        ans: true,
+        trapEn: 'CORRECT: Even though "holded" looks like a mistake, adults never say it—proving the child actively applied the past-tense "-ed" rule!',
+        trapZh: '啱！雖然睇落係講錯，但大人唔會講 "holded"，正正證明小朋友自己掌握咗過去式加 -ed 嘅規則！'
+      },
+      {
+        id: 't8', num: 8, pillar: 'Language & Aphasia', ref: 'Lec 6 · Broca’s vs. Wernicke’s Aphasia',
+        stmtEn: 'Patients with Broca’s aphasia speak effortlessly in long fluent sentences that make little sense and struggle to understand spoken language.',
+        stmtZh: '患有 <span class="eng-term">Broca’s aphasia</span> 嘅病人可以好流暢咁講長句，但內容無意義，而且聽唔明人哋講嘢。',
+        ans: false,
+        trapEn: 'EXAM TRAP: That describes WERNICKE’S aphasia! Broca’s aphasia = "Broken" halting speech with comprehension mostly intact.',
+        trapZh: '考試常見陷阱：呢個係 <span class="eng-term">Wernicke’s aphasia</span>！<span class="eng-term">Broca’s</span> 係講嘢斷斷續續好辛苦，但聽得明。'
+      },
+      {
+        id: 't9', num: 9, pillar: 'Language & Aphasia', ref: 'Lec 6 · Sapir-Whorf Hypothesis',
+        stmtEn: 'Most modern psychologists endorse the strong linguistic determinism claim that you literally cannot think a thought without a word for it.',
+        stmtZh: '大部分現代心理學家都支持強版語言決定論 (<span class="eng-term">Strong linguistic determinism</span>)，即係無嗰個字就完全唔能夠思考嗰個概念。',
+        ans: false,
+        trapEn: 'EXAM TRAP: Modern psychology REJECTS strong determinism (babies and animals think without words!) and instead supports the WEAK version (linguistic relativity: language influences/shapes thought).',
+        trapZh: '考試常見陷阱：現代心理學反對強版決定論（BB 未識講嘢都識諗嘢！），而係支持弱版語言相對論（語言「影響」思維）。'
+      },
+      {
+        id: 't10', num: 10, pillar: 'Intelligence & IQ', ref: 'Lec 6 · Ratio IQ vs. Deviation IQ',
+        stmtEn: 'Using the original Ratio IQ formula (MA / CA × 100), an 8-year-old with a mental age of 10 earns the same IQ score (125) as a 40-year-old with a mental age of 50, making Ratio IQ ideal for adults.',
+        stmtZh: '用比率智商公式，8 歲（MA=10）同 40 歲（MA=50）都係 125 分，所以比率智商非常適合用嚟評估成年人。',
+        ans: false,
+        trapEn: 'EXAM TRAP: Ratio IQ fails for adults because "mental age of 50" is meaningless—raw cognitive growth plateaus while chronological age keeps rising. Wechsler’s Deviation IQ solved this.',
+        trapZh: '考試常見陷阱：比率智商喺成年人身上係失效嘅（無所謂「50 歲心智年齡」），所以 Wechsler 發明咗離差智商 (<span class="eng-term">Deviation IQ</span>)。'
+      },
+      {
+        id: 't11', num: 11, pillar: 'Intelligence & IQ', ref: 'Lec 6 · IQ Bell Curve',
+        stmtEn: 'On a standard Wechsler IQ bell curve (Mean = 100, SD = 15), approximately 68% of the population scores between 70 and 130.',
+        stmtZh: '喺標準 Wechsler 智商鐘形曲線（平均 = 100，SD = 15）上，大約 68% 人口嘅分數落喺 70 至 130 之間。',
+        ans: false,
+        trapEn: 'EXAM TRAP: 68% is within ±1 SD (85–115)! The range 70–130 is ±2 SD, which covers ~95% of the population.',
+        trapZh: '考試常見陷阱：68% 係 ±1 SD（85–115）！70–130 係 ±2 SD，佔約 95% 人口！'
+      },
+      {
+        id: 't12', num: 12, pillar: 'Intelligence & IQ', ref: 'Lec 6 · Reliability vs. Validity',
+        stmtEn: 'A test can be highly reliable without being valid, but a test cannot be valid if it is completely unreliable.',
+        stmtZh: '一個測驗可以有高信度 (<span class="eng-term">Reliability</span>) 但無效度 (<span class="eng-term">Validity</span>)，但如果完全無信度就一定唔可能有高效度。',
+        ans: true,
+        trapEn: 'CORRECT: Reliability is necessary, but NOT sufficient, for validity. Random, inconsistent scores cannot accurately measure anything.',
+        trapZh: '啱！信度係效度嘅必要條件（但唔係充分條件）：次次亂跳嘅分數無可能量度得準。'
+      },
+      {
+        id: 't13', num: 13, pillar: 'Intelligence & IQ', ref: 'Lec 6 · Fluid vs. Crystallized',
+        stmtEn: 'Crystallized intelligence (Gc) typically peaks in one’s early 20s and steadily declines throughout middle and late adulthood.',
+        stmtZh: '晶體智力 (<span class="eng-term">Crystallized intelligence, Gc</span>) 通常喺 20 歲出頭見頂，然後喺中年同晚年持續下跌。',
+        ans: false,
+        trapEn: 'EXAM TRAP: That describes FLUID intelligence (Gf)! Crystallized intelligence (accumulated knowledge/vocabulary) remains stable or even increases with age.',
+        trapZh: '考試常見陷阱：調轉咗！20 歲見頂後慢慢跌嘅係 <span class="eng-term">Fluid intelligence (Gf)</span>；<span class="eng-term">Crystallized (Gc)</span> 會保持穩定甚至上升。'
+      },
+      {
+        id: 't14', num: 14, pillar: 'Intelligence & IQ', ref: 'Lec 6 · Sternberg’s Triarchic Theory',
+        stmtEn: 'According to Sternberg’s Triarchic Theory of Intelligence, the three components are Analytical, Creative, and Emotional intelligence.',
+        stmtZh: '根據 Sternberg 嘅三元智力理論 (<span class="eng-term">Triarchic Theory</span>)，三大組成部分係分析、創意同情緒智力 (<span class="eng-term">Emotional intelligence</span>)。',
+        ans: false,
+        trapEn: 'EXAM TRAP: The third component is PRACTICAL intelligence ("street smarts"), NOT Emotional intelligence! (Analytical, Creative, Practical.)',
+        trapZh: '考試常見陷阱：第三種係實用智力 (<span class="eng-term">Practical intelligence</span>)，唔係情緒智力！記住：<span class="eng-term">Analytical, Creative, Practical</span>。'
+      },
+      {
+        id: 't15', num: 15, pillar: 'Intelligence & IQ', ref: 'Lec 6 · Flynn Effect',
+        stmtEn: 'The Flynn effect refers to the observed rise in average raw IQ test scores across generations, which is too rapid to be explained purely by genetic evolution.',
+        stmtZh: '弗林效應 (<span class="eng-term">Flynn effect</span>) 係指平均原始 IQ 分數跨世代上升嘅現象，而升幅太快，唔可能純粹由基因演化解釋。',
+        ans: true,
+        trapEn: 'CORRECT: The rapid rise (~3 points/decade) highlights environmental influences such as better nutrition, schooling, healthcare, and visual complexity.',
+        trapZh: '啱！升幅太快證明環境因素（營養、教育、醫療改善）對智力表現影響極大。'
+      }
+    ];
+
+    /* =========================================================================
+       TAB 3: 10 DISTINCT SPOT-THE-CONCEPT SCENARIO DRILLS
+       ========================================================================= */
+    const SPOTS = [
+      {
+        id: 's1', num: 1, pillar: 'Problem Solving & Heuristics', ref: 'Lec 6 · Anchoring & Adjustment',
+        promptEn: 'You see a winter jacket marked "$500 (was $1,200)" and immediately feel like it is an amazing bargain—even though $500 is still overpriced for that fabric. Which concept is at work?',
+        promptZh: '你見到件褸標價「$500（原價 $1,200）」，即刻覺得好抵買，即使件褸本身根本唔值 $500。呢個係邊個概念？',
+        opts: [
+          { en: 'Anchoring and Adjustment Heuristic', zh: '錨定與調整啟發法 (<span class="eng-term">Anchoring and Adjustment</span>)' },
+          { en: 'Sunk Cost Fallacy', zh: '沉沒成本謬誤 (<span class="eng-term">Sunk Cost Fallacy</span>)' },
+          { en: 'Availability Heuristic', zh: '可得性啟發法 (<span class="eng-term">Availability Heuristic</span>)' },
+          { en: 'Functional Fixedness', zh: '功能固著 (<span class="eng-term">Functional Fixedness</span>)' }
+        ],
+        ans: 0,
+        expEn: 'Correct: The crossed-out "$1,200" acts as an initial anchor that pulls your perceived fair value upward, making $500 feel like a steal.',
+        expZh: '點解啱：劃走咗嘅「$1,200」做咗心理錨點 (<span class="eng-term">anchor</span>)，令你覺得 $500 好抵。'
+      },
+      {
+        id: 's2', num: 2, pillar: 'Problem Solving & Heuristics', ref: 'Lec 6 · Sunk Cost Fallacy',
+        promptEn: 'You are 30 minutes into a terrible 2-hour movie and are completely bored, yet you refuse to walk out solely because you already paid $120 for the ticket. Which bias is this?',
+        promptZh: '你睇緊套兩粒鐘嘅爛片，睇咗半個鐘已經悶到爆，但因為已經俾咗 $120 買飛而死坐唔肯走。呢個係邊種偏誤？',
+        opts: [
+          { en: 'Framing Effect', zh: '框架效應 (<span class="eng-term">Framing Effect</span>)' },
+          { en: 'Sunk Cost Fallacy', zh: '沉沒成本謬誤 (<span class="eng-term">Sunk Cost Fallacy</span>)' },
+          { en: 'Conjunction Fallacy', zh: '合取謬誤 (<span class="eng-term">Conjunction Fallacy</span>)' },
+          { en: 'Mental Set', zh: '心智定勢 (<span class="eng-term">Mental Set</span>)' }
+        ],
+        ans: 1,
+        expEn: 'Correct: Sunk cost fallacy is continuing an unrewarding course of action because of past unrecoverable investments (money/time) rather than future benefit.',
+        expZh: '點解啱：<span class="eng-term">Sunk Cost Fallacy</span> 係因為唔甘心已經拎唔返嘅錢或時間，而繼續蝕埋未來嘅時間。'
+      },
+      {
+        id: 's3', num: 3, pillar: 'Problem Solving & Heuristics', ref: 'Lec 6 · Functional Fixedness',
+        promptEn: 'A student needs something to prop open a stuck dorm window, stares right at a sturdy screwdriver on the desk, and never realizes its flat handle can hold the window open because they only think of it for screws.',
+        promptZh: '學生想搵嘢頂住隻卡住咗嘅窗，望住張檯把實淨螺絲批，但因為淨係當佢係擰螺絲用而完全諗唔到用個柄頂住隻窗。',
+        opts: [
+          { en: 'Functional Fixedness', zh: '功能固著 (<span class="eng-term">Functional Fixedness</span>)' },
+          { en: 'Availability Heuristic', zh: '可得性啟發法' },
+          { en: 'Confirmation Bias', zh: '確認偏誤' },
+          { en: 'Algorithmic Rigidity', zh: '演算法僵化' }
+        ],
+        ans: 0,
+        expEn: 'Correct: Functional fixedness restricts our perception of an object to its conventional use, blocking creative problem solving.',
+        expZh: '點解啱：淨係見到螺絲批平時嘅用途而諗唔到新用途，正正係 <span class="eng-term">Functional Fixedness</span>。'
+      },
+      {
+        id: 's4', num: 4, pillar: 'Problem Solving & Heuristics', ref: 'Lec 6 · Representativeness & Base-Rate Neglect',
+        promptEn: 'You meet a quiet, glasses-wearing man who loves reading classical poetry and immediately assume he is a university librarian rather than a salesperson—ignoring that salespeople vastly outnumber librarians.',
+        promptZh: '你見到一個斯文、戴眼鏡又鍾意睇古典詩嘅男人，即刻估佢係大學圖書館員而唔係售貨員，無視售貨員人數多好多。',
+        opts: [
+          { en: 'Representativeness Heuristic / Base-Rate Neglect', zh: '代表性啟發法 / 基礎比率忽略 (<span class="eng-term">Representativeness / Base-Rate Neglect</span>)' },
+          { en: 'Anchoring Bias', zh: '錨定偏誤' },
+          { en: 'Insight Learning', zh: '頓悟學習' },
+          { en: 'Belief Perseverance', zh: '信念固執' }
+        ],
+        ans: 0,
+        expEn: 'Correct: Judging by stereotype similarity (Representativeness) while ignoring population proportions (Base-Rate Neglect).',
+        expZh: '點解啱：靠刻板印象相似程度判斷，忽略咗原本嘅人數比例 (<span class="eng-term">Base-Rate Neglect</span>)。'
+      },
+      {
+        id: 's5', num: 5, pillar: 'Language & Aphasia', ref: 'Lec 6 · Broca’s Aphasia',
+        promptEn: 'After a minor stroke in the left frontal lobe, a patient understands every question the doctor asks, but slowly and effortfully replies: "Walk... dog... park... rain."',
+        promptZh: '左額葉輕微中風後，病人完全聽得明醫生問咩，但好辛苦、斷斷續續咁答：「行……狗……公園……落雨。」',
+        opts: [
+          { en: 'Wernicke’s Aphasia', zh: '韋尼克失語症 (<span class="eng-term">Wernicke’s Aphasia</span>)' },
+          { en: 'Broca’s Aphasia', zh: '布羅卡失語症 (<span class="eng-term">Broca’s Aphasia</span>)' },
+          { en: 'Overregularization', zh: '過度規則化' },
+          { en: 'Linguistic Relativity', zh: '語言相對論' }
+        ],
+        ans: 1,
+        expEn: 'Correct: Left frontal lobe damage causes Broca’s aphasia: non-fluent, effortful, telegraphic speech with mostly intact comprehension.',
+        expZh: '點解啱：左額葉受損引致 <span class="eng-term">Broca’s Aphasia</span>：聽得明但講嘢吃力、斷續。'
+      },
+      {
+        id: 's6', num: 6, pillar: 'Language & Aphasia', ref: 'Lec 6 · Wernicke’s Aphasia',
+        promptEn: 'After left temporal lobe damage, a patient speaks fluently with normal rhythm ("The table jumped the sunny spoon") yet cannot follow simple spoken instructions.',
+        promptZh: '左顳葉受損後，病人講嘢好流暢、語調正常（「張檯跳咗隻陽光匙羹」），但完全聽唔明簡單指令。',
+        opts: [
+          { en: 'Broca’s Aphasia', zh: '布羅卡失語症 (<span class="eng-term">Broca’s Aphasia</span>)' },
+          { en: 'Wernicke’s Aphasia', zh: '韋尼克失語症 (<span class="eng-term">Wernicke’s Aphasia</span>)' },
+          { en: 'Telegraphic Speech', zh: '電報式語言' },
+          { en: 'Stereotype Threat', zh: '刻板印象威脅' }
+        ],
+        ans: 1,
+        expEn: 'Correct: Left temporal lobe damage produces Wernicke’s aphasia: fluent "word salad" speech paired with severe comprehension deficits.',
+        expZh: '點解啱：左顳葉受損引致 <span class="eng-term">Wernicke’s Aphasia</span>：講得流暢但無意義兼聽唔明。'
+      },
+      {
+        id: 's7', num: 7, pillar: 'Intelligence & IQ', ref: 'Lec 6 · Fluid vs. Crystallized Intelligence',
+        promptEn: 'A 70-year-old history professor takes slightly longer to solve unfamiliar abstract matrix puzzles than a 22-year-old student, yet effortlessly outperforms the 22-year-old on vocabulary and historical trivia.',
+        promptZh: '一位 70 歲歷史教授做全新抽象圖形推理題比 22 歲學生慢少少，但喺詞彙同歷史常識題輕鬆贏晒個 22 歲學生。',
+        opts: [
+          { en: 'Fluid (Gf) vs. Crystallized (Gc) Intelligence', zh: '流體 (<span class="eng-term">Gf</span>) 與 晶體 (<span class="eng-term">Gc</span>) 智力' },
+          { en: 'Flynn Effect', zh: '弗林效應 (<span class="eng-term">Flynn Effect</span>)' },
+          { en: 'Ratio IQ', zh: '比率智商' },
+          { en: 'Divergent vs. Convergent Thinking', zh: '發散與收斂思維' }
+        ],
+        ans: 0,
+        expEn: 'Correct: Novel abstract puzzles tap Fluid intelligence (Gf, declines gently with age), while vocabulary/knowledge tap Crystallized intelligence (Gc, stays strong or grows).',
+        expZh: '點解啱：抽象新題考 <span class="eng-term">Fluid (Gf)</span>；詞彙常識考 <span class="eng-term">Crystallized (Gc)</span>，完美體現兩者隨年齡嘅唔同走勢。'
+      },
+      {
+        id: 's8', num: 8, pillar: 'Intelligence & IQ', ref: 'Lec 6 · Sternberg’s Triarchic Theory',
+        promptEn: 'A street-smart entrepreneur with mediocre school grades excels at reading office politics, adapting to new markets, and negotiating complex real-world deals.',
+        promptZh: '一位讀書成績平平但極有街頭智慧嘅創業者，非常擅長睇通人際政治、適應新市場同傾成複雜商業交易。',
+        opts: [
+          { en: 'Analytical Intelligence', zh: '分析智力 (<span class="eng-term">Analytical Intelligence</span>)' },
+          { en: 'Practical Intelligence (Sternberg’s Triarchic Theory)', zh: '實用智力 (<span class="eng-term">Practical Intelligence</span>，Sternberg 三元理論)' },
+          { en: 'Spearman’s g Factor', zh: 'Spearman g 因素' },
+          { en: 'Crystallized Intelligence', zh: '晶體智力' }
+        ],
+        ans: 1,
+        expEn: 'Correct: Sternberg’s Practical intelligence ("street smarts") is the ability to adapt to, shape, and select everyday environments.',
+        expZh: '點解啱：Sternberg 三元理論入面嘅 <span class="eng-term">Practical Intelligence</span> 正正係指現實適應力同「街頭智慧」。'
+      },
+      {
+        id: 's9', num: 9, pillar: 'Intelligence & IQ', ref: 'Lec 6 · Stereotype Threat',
+        promptEn: 'Female engineering students score lower on a difficult math test when reminded of gender stereotypes beforehand, but perform equally to male peers when the exact same test is framed as gender-neutral.',
+        promptZh: '女工程學生喺考高難度數學試前被提醒性別刻板印象時考得較差，但如果同一份卷講明無性別差異，佢哋嘅表現就同男同學一樣咁好。',
+        opts: [
+          { en: 'Stereotype Threat', zh: '刻板印象威脅 (<span class="eng-term">Stereotype Threat</span>)' },
+          { en: 'Flynn Effect', zh: '弗林效應' },
+          { en: 'Confirmation Bias', zh: '確認偏誤' },
+          { en: 'Low Reliability', zh: '低信度' }
+        ],
+        ans: 0,
+        expEn: 'Correct: Stereotype threat is the anxiety/cognitive load of fearing you will confirm a negative stereotype about your group, which directly impairs test performance.',
+        expZh: '點解啱：<span class="eng-term">Stereotype Threat</span> 係因為驚印證對自己群體嘅負面標籤而產生焦慮，拖低咗臨場表現。'
+      },
+      {
+        id: 's10', num: 10, pillar: 'Language & Aphasia', ref: 'Lec 6 · Language Development Stages',
+        promptEn: 'A 20-month-old toddler points at an empty cup and says "More milk" — leaving out articles and auxiliary verbs while keeping the correct word order.',
+        promptZh: '一個 20 個月大嘅幼兒指住隻空杯講 "More milk"，省略咗冠詞同助動詞，但保留咗正確語序。',
+        opts: [
+          { en: 'Babbling', zh: '牙牙學語 (<span class="eng-term">Babbling</span>)' },
+          { en: 'Telegraphic Speech', zh: '電報式語言 (<span class="eng-term">Telegraphic Speech</span>)' },
+          { en: 'Overregularization', zh: '過度規則化 (<span class="eng-term">Overregularization</span>)' },
+          { en: 'Wernicke’s Aphasia', zh: '韋尼克失語症' }
+        ],
+        ans: 1,
+        expEn: 'Correct: Around 18–24 months, toddlers enter the two-word stage using telegraphic speech—concise noun/verb phrases that follow syntax like a telegram.',
+        expZh: '點解啱：大約 18–24 個月小朋友會講兩字短句，省略虛詞但保留語序，叫 <span class="eng-term">Telegraphic Speech</span>。'
+      }
+    ];
+
+    /* =========================================================================
+       TAB 4: 15 SPELLING & PRONUNCIATION TERMS
+       ========================================================================= */
+    const SPELLING_TERMS = [
+      { word: 'prototype', diff: 'Core', defEn: 'The single best or most average representation of a category.', defZh: '原型：類別入面最典型、最平均嘅代表。' },
+      { word: 'exemplar', diff: 'Core', defEn: 'A specific remembered real-life instance of a category used for comparison.', defZh: '範例：記憶中某個類別嘅具體真實例子。' },
+      { word: 'algorithm', diff: 'Core', defEn: 'A step-by-step procedure that guarantees a correct solution if followed.', defZh: '演算法：跟足步驟就保證搵到正確答案嘅程序。' },
+      { word: 'heuristic', diff: 'Core', defEn: 'A fast mental shortcut or rule of thumb for problem solving and judgment.', defZh: '啟發法：快速解難同判斷嘅心理捷徑。' },
+      { word: 'functional fixedness', diff: 'Tricky', defEn: 'Perceiving an object only in terms of its typical or customary function.', defZh: '功能固著：只見到物件平時用途而諗唔到新用法。' },
+      { word: 'availability', diff: 'Core', defEn: 'Heuristic judging likelihood by how easily vivid examples come to mind.', defZh: '可得性（啟發法）：靠腦入面有幾易諗起例子去估機率。' },
+      { word: 'representativeness', diff: 'Hard', defEn: 'Heuristic judging probability by how closely something matches a stereotype.', defZh: '代表性（啟發法）：靠似唔似刻板印象去估機率。' },
+      { word: 'conjunction fallacy', diff: 'Hard', defEn: 'Judging two events together as more probable than either event alone (Linda problem).', defZh: '合取謬誤：誤以為兩件事同時發生嘅機率大過單一事件。' },
+      { word: 'phoneme', diff: 'Core', defEn: 'The smallest unit of SOUND in a language (e.g., /k/).', defZh: '音素：語言入面最細嘅語音單位。' },
+      { word: 'morpheme', diff: 'Core', defEn: 'The smallest unit of MEANING in a language (e.g., "un-", "-ed").', defZh: '語素：語言入面最細嘅意義單位。' },
+      { word: 'overregularization', diff: 'Hard', defEn: 'Applying grammatical rules to irregular exceptions (e.g., "goed", "mouses").', defZh: '過度規則化：將文法規則套用喺不規則詞彙上。' },
+      { word: 'aphasia', diff: 'Tricky', defEn: 'Impairment of language production or comprehension caused by brain damage.', defZh: '失語症：因腦部受損導致嘅語言表達或理解障礙。' },
+      { word: 'crystallized', diff: 'Tricky', defEn: 'Accumulated vocabulary, facts, and expertise that remain stable or grow with age.', defZh: '晶體（智力）：隨年齡累積並保持穩定或增長嘅知識。' },
+      { word: 'standardization', diff: 'Tricky', defEn: 'Administering a test uniformly and establishing norms against a representative sample.', defZh: '標準化：統一施測程序並建立常模作比較。' },
+      { word: 'stereotype threat', diff: 'Tricky', defEn: 'Performance anxiety triggered by fear of confirming a negative group stereotype.', defZh: '刻板印象威脅：擔心印證負面標籤而拖低臨場表現。' }
+    ];
+
+    /* =========================================================================
+       TAB 5: 2 FULL MOCK ESSAYS WITH 10-MARK INTERACTIVE RUBRICS
+       ========================================================================= */
+    const ESSAYS = [
+      {
+        id: 'essay1',
+        titleEn: 'Mock Essay 1: Applied Decision-Making & Problem-Solving in Hospital Triage',
+        titleZh: '模擬論文 1：醫院急症分流決策中嘅認知偏誤與解難障礙',
+        promptEn: 'A hospital administrator must choose a new emergency triage protocol and notices staff clinging to outdated habits, overreacting to a rare viral news story, and preferring a proposal framed as "saving 80% of patients" over "20% mortality." Using cognitive psychology concepts from Lecture 6, analyze at least four cognitive obstacles/biases at play and recommend evidence-based strategies to improve decision quality.',
+        promptZh: '一位醫院行政人員要揀選新嘅急症分流方案，發現員工死守舊習慣、對一單罕見病毒式新聞過度反應，而且偏好寫住「拯救 80% 病人」多過「20% 死亡率」嘅方案。運用第 6 課認知心理學概念，分析至少四種認知障礙/偏誤，並提出改善決策質素嘅策略。',
+        thesisEn: 'High-stakes clinical decisions are vulnerable to mental sets, availability bias, framing effects, and confirmation bias; combining structured algorithms with debiasing techniques (reframing, base-rate checklists, and divergent brainstorming) significantly improves decision accuracy.',
+        thesisZh: '高風險臨床決策好易受 <span class="eng-term">Mental set</span>、<span class="eng-term">Availability heuristic</span>、<span class="eng-term">Framing effect</span> 同 <span class="eng-term">Confirmation bias</span> 影響；結合標準化演算法同去偏誤策略可以大大提升準確度。',
+        bodyEn: [
+          'Body 1 — Problem-Solving Obstacles (Mental Set & Functional Fixedness): Staff clinging to outdated triage habits illustrate Mental Set (Einstellung effect)—repeating old formulas even when better methods exist. Similarly, viewing existing equipment or roles rigidly reflects Functional Fixedness.',
+          'Body 2 — Judgment Heuristics (Availability & Base-Rate Neglect): Overreacting to a rare viral news story is driven by the Availability Heuristic (vivid, easily recalled events feel frequent), causing Base-Rate Neglect when staff ignore actual hospital statistics.',
+          'Body 3 — Framing, Loss Aversion & Confirmation Bias: Preferring "80% survival" over "20% mortality" demonstrates the Framing Effect and Loss Aversion. Staff may also show Confirmation Bias (cherry-picking cases that support the old protocol) and Belief Perseverance even after data discredits it.'
+        ],
+        bodyZh: [
+          '正文 1 — 解難障礙：員工死守舊分流習慣係 <span class="eng-term">Mental set</span>（心智定勢）；對現有資源用途缺乏彈性就係 <span class="eng-term">Functional fixedness</span>。',
+          '正文 2 — 啟發法偏誤：對罕見新聞過度反應係 <span class="eng-term">Availability heuristic</span>（畫面震撼易諗起），導致忽略真實醫院數據（<span class="eng-term">Base-rate neglect</span>）。',
+          '正文 3 — 框架與確認偏誤：偏好「80% 存活」多過「20% 死亡」係 <span class="eng-term">Framing effect</span> 同損失規避；同時員工可能出現 <span class="eng-term">Confirmation bias</span>（只睇支持舊方案嘅例子）。'
+        ],
+        evalEn: 'Evidence-Based Recommendations & Evaluation: While heuristics save time in emergencies, administrators should pair them with (1) clear triage Algorithms/checklists, (2) dual-framing (presenting both survival and mortality rates), (3) explicit base-rate data reviews, and (4) Divergent thinking sessions / devil’s advocate reviews to counter confirmation bias.',
+        evalZh: '建議與評價：急症室雖然需要啟發法嘅速度，但應該配合：(1) 清晰分流 <span class="eng-term">Algorithm</span> 清單；(2) 雙重框架（同時列出存活率同死亡率）；(3) 查閱真實基礎比率數據；(4) 發散思維討論去打破確認偏誤。',
+        keyTerms: ['Mental Set', 'Functional Fixedness', 'Availability Heuristic', 'Base-Rate Neglect', 'Framing Effect', 'Confirmation Bias', 'Algorithm', 'Divergent Thinking'],
+        refs: ['Lec 6 · Problem Solving & Obstacles', 'Lec 6 · Heuristics & Biases'],
+        rubric: [
+          'Clear thesis linking cognitive biases to clinical decision-making and debiasing solutions.',
+          'Accurately defines and applies Mental Set to staff clinging to outdated habits.',
+          'Accurately defines and applies Availability Heuristic to the rare viral news overreaction.',
+          'Connects Availability overreaction to Base-Rate Neglect (ignoring actual statistics).',
+          'Accurately explains Framing Effect & Loss Aversion ("80% survival" vs. "20% mortality").',
+          'Identifies a 4th distinct bias/obstacle (e.g., Confirmation Bias, Belief Perseverance, or Functional Fixedness).',
+          'Contrasts the speed-vs-accuracy trade-off between Heuristics and Algorithms.',
+          'Recommends dual-framing or structured base-rate data review.',
+          'Recommends a concrete strategy to counter habits/confirmation bias (e.g., Divergent thinking / checklist).',
+          'Uses accurate Lecture 6 terminology with clear, well-organized academic structure.'
+        ]
+      },
+      {
+        id: 'essay2',
+        titleEn: 'Mock Essay 2: Theories of Intelligence & Evaluating Standardized IQ Testing',
+        titleZh: '模擬論文 2：智力理論比較 與 標準化智商測驗評估',
+        promptEn: 'Compare Spearman’s g factor, Cattell-Horn’s Fluid vs. Crystallized Intelligence, and Gardner’s or Sternberg’s broader theories of intelligence. Evaluate the strengths and limitations of standardized IQ testing (including Deviation IQ, reliability/validity, cultural bias, stereotype threat, and the Flynn effect).',
+        promptZh: '比較 <span class="eng-term">Spearman’s g</span>、Cattell-Horn 嘅流體/晶體智力，以及 Gardner 或 Sternberg 嘅多元智力理論。然後評估標準化 IQ 測驗嘅優點同局限（必須涵蓋離差智商、信效度、文化偏見、刻板印象威脅同弗林效應）。',
+        thesisEn: 'Intelligence theories range from a unified general factor (g) to multi-dimensional models capturing real-world and creative skills; while modern Deviation IQ tests achieve strong reliability and predictive validity for academics, environmental and cultural factors show they do not measure fixed innate worth.',
+        thesisZh: '智力理論由單一一般因素 (<span class="eng-term">g</span>) 發展到多元模型；現代 <span class="eng-term">Deviation IQ</span> 測驗喺信度同預測學業方面好強，但文化偏見、刻板印象威脅同弗林效應證明 IQ 唔係固定不變嘅天生價值。',
+        bodyEn: [
+          'Body 1 — Psychometric Theories (Spearman’s g & Cattell’s Gf/Gc): Spearman’s g accounts for positive correlations across diverse mental tests. Cattell refined g into Fluid Intelligence (Gf: novel abstract reasoning, peaks in 20s then gently declines) and Crystallized Intelligence (Gc: accumulated knowledge/vocabulary, stable or growing with age).',
+          'Body 2 — Broader Theories (Sternberg & Gardner): Sternberg’s Triarchic Theory adds Creative and Practical ("street smarts") intelligence alongside Analytical intelligence. Gardner’s Multiple Intelligences proposes 8 independent domains (e.g., musical, interpersonal, bodily-kinesthetic), though critics note weak psychometric validity.',
+          'Body 3 — Evaluating Standardized IQ Testing: Wechsler’s Deviation IQ (Mean = 100, SD = 15; ~68% within 85–115, ~95% within 70–130) fixed adult Ratio IQ flaws and delivers high reliability and strong academic predictive validity. However, limitations include cultural bias in test items, Stereotype Threat impairing performance under anxiety, and the Flynn Effect proving rapid environmental gains.'
+        ],
+        bodyZh: [
+          '正文 1 — 心理測量理論：Spearman 提出 <span class="eng-term">g factor</span> 解釋唔同測驗正相關；Cattell 細分為 <span class="eng-term">Fluid (Gf)</span>（20 歲見頂後慢慢跌）同 <span class="eng-term">Crystallized (Gc)</span>（隨經驗穩定或上升）。',
+          '正文 2 — 多元理論：Sternberg 三元理論包括分析、創意、實用智力；Gardner 提出八大智能，但心理測量效度受質疑。',
+          '正文 3 — 評估標準化 IQ 測驗：Wechsler <span class="eng-term">Deviation IQ</span>（平均 100，SD = 15）解決咗大人比率智商失效問題，信度同學業預測效度高；但局限包括文化偏見、<span class="eng-term">Stereotype threat</span> 拖低表現，同埋 <span class="eng-term">Flynn effect</span> 證明環境影響極大。'
+        ],
+        evalEn: 'Synthesis & Conclusion: Hierarchical models integrating g, Gf/Gc, and practical skills offer the best scientific balance. Standardized IQ tests are useful diagnostic tools when standardized properly, but must always be interpreted alongside cultural context and non-cognitive strengths.',
+        evalZh: '總結：結合 <span class="eng-term">g</span>、Gf/Gc 同實用能力嘅階層模型最全面；IQ 測驗係有用工具，但必須配合文化背景同其他非認知優勢一齊解讀。',
+        keyTerms: ['Spearman’s g', 'Fluid (Gf) vs. Crystallized (Gc)', 'Sternberg Triarchic', 'Gardner Multiple Intelligences', 'Deviation IQ', 'Reliability & Validity', 'Stereotype Threat', 'Flynn Effect'],
+        refs: ['Lec 6 · Theories of Intelligence', 'Lec 6 · IQ Testing & Psychometrics'],
+        rubric: [
+          'Clear comparative thesis covering both intelligence theories and IQ testing evaluation.',
+          'Accurately explains Spearman’s g factor and positive test correlations.',
+          'Accurately contrasts Fluid (Gf) vs. Crystallized (Gc) intelligence and their age trajectories.',
+          'Accurately explains Sternberg’s Triarchic Theory (Analytical, Creative, Practical) and/or Gardner’s theory.',
+          'Critically evaluates broader theories (e.g., psychometric validity / talents vs. intelligence).',
+          'Explains why Deviation IQ (Mean = 100, SD = 15) replaced Ratio IQ for adults.',
+          'Evaluates Reliability and Validity (including strong academic predictive validity).',
+          'Discusses Cultural Bias in standardized test design or interpretation.',
+          'Explains Stereotype Threat and how it lowers test scores.',
+          'Explains the Flynn Effect and what it implies about environment vs. genetics.'
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       PERSISTENT STATE (localStorage: psyc1000b_lec6_50q_v1)
+       ========================================================================= */
+    const STORAGE_KEY = 'psyc1000b_lec6_50q_v1';
+    const DEFAULT_STATE = {
+      lang: 'bi',
+      activeTab: 'mcq', // 'mcq' | 'tf' | 'spot' | 'spelling' | 'essay' | 'arena'
+      mcqAnswers: {},
+      tfAnswers: {},
+      spotAnswers: {},
+      filters: {
+        mcq: { status: 'all', pillar: 'All Pillars', set: 1 },
+        tf: { status: 'all', pillar: 'All Pillars', set: 0 }, // 0 = All, 1/2/3 = sets of 5
+        spot: { status: 'all', pillar: 'All Pillars', set: 0 } // 0 = All, 1/2 = sets of 5
+      },
+      spellingMode: 'tiles',
+      spellingMissedOnly: false,
+      spellingIdx: 0,
+      spellingMissed: {},
+      spellingMastered: {},
+      essayDrafts: {},
+      essayRubrics: {},
+      essayOpenModel: {}
+    };
+
+    let state = loadState();
+    let tileState = { word: '', pool: [], placed: [], diffHtml: '' };
+
+    // Arena transient state
+    let arena = {
+      active: false,
+      finished: false,
+      length: 15,
+      timerMins: 0,
+      secondsLeft: 0,
+      timerHandle: null,
+      questions: [],
+      idx: 0,
+      answers: [] // { qObj, chosen, correct }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      renderHeaderStats();
+    }
+
+    /* =========================================================================
+       HELPERS & BILINGUAL ENGINE
+       ========================================================================= */
+    function bi(en, zh) {
+      if (state.lang === 'en') return `<span class="bi-en">${en}</span>`;
+      if (state.lang === 'zh') return `<span class="bi-zh-only">${zh}</span>`;
+      return `<span class="bi-en">${en}</span><span class="bi-zh">${zh}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function setLang(mode) {
+      state.lang = mode;
+      saveState();
+      updateLangButtons();
+      renderApp();
+    }
+
+    function updateLangButtons() {
+      ['bi', 'en', 'zh'].forEach(m => {
+        const el = document.getElementById('lang-' + m);
+        if (el) el.classList.toggle('active', state.lang === m);
+      });
+    }
+
+    function speakWord(word, rate = 1.0) {
+      if (!('speechSynthesis' in window)) {
+        const el = document.getElementById('speech-fallback');
+        if (el) el.style.display = 'block';
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = rate;
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        const el = document.getElementById('speech-fallback');
+        if (el) el.style.display = 'block';
+      }
+    }
+
+    /* =========================================================================
+       HEADER STATS & MODALS
+       ========================================================================= */
+    function renderHeaderStats() {
+      let answered = 0, correct = 0;
+      MCQS.forEach(q => {
+        if (state.mcqAnswers[q.id] !== undefined) {
+          answered++;
+          if (state.mcqAnswers[q.id] === q.ans) correct++;
+        }
+      });
+      TFS.forEach(q => {
+        if (state.tfAnswers[q.id] !== undefined) {
+          answered++;
+          if (state.tfAnswers[q.id] === q.ans) correct++;
+        }
+      });
+      SPOTS.forEach(q => {
+        if (state.spotAnswers[q.id] !== undefined) {
+          answered++;
+          if (state.spotAnswers[q.id] === q.ans) correct++;
+        }
+      });
+      const acc = answered ? Math.round((correct / answered) * 100) : 0;
+      const mastered = SPELLING_TERMS.filter(t => state.spellingMastered[t.word]).length;
+      const pill = document.getElementById('global-mastery-pill');
+      if (pill) pill.textContent = `Answered: ${answered}/50 · Accuracy: ${acc}% · Spelling Mastered: ${mastered}/15`;
+    }
+
+    function openConfirmModal() { document.getElementById('confirm-modal').classList.add('open'); }
+    function closeConfirmModal() { document.getElementById('confirm-modal').classList.remove('open'); }
+    function confirmResetProgress() {
+      if (arena.timerHandle) clearInterval(arena.timerHandle);
+      arena.active = false;
+      arena.finished = false;
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      tileState = { word: '', pool: [], placed: [], diffHtml: '' };
+      saveState();
+      closeConfirmModal();
+      updateLangButtons();
+      renderNav();
+      renderApp();
+    }
+
+    function openGlossaryModal() {
+      document.getElementById('glossary-modal-body').innerHTML = SPELLING_TERMS.map(item => `
+        <div class="glossary-item">
+          <div>
+            <div style="font-weight:800;color:var(--indigo);font-size:1rem;">${item.word} <span class="ref-pill" style="margin-left:6px;">${item.diff}</span></div>
+            <div style="font-size:0.9rem;margin-top:3px;">${bi(item.defEn, item.defZh)}</div>
+          </div>
+          <button class="btn" onclick="speakWord('${item.word}', 1.0)">🔊 Speak</button>
+        </div>
+      `).join('');
+      document.getElementById('glossary-modal').classList.add('open');
+    }
+    function closeGlossaryModal() { document.getElementById('glossary-modal').classList.remove('open'); }
+
+    /* =========================================================================
+       TOP NAVIGATION (6 TABS)
+       ========================================================================= */
+    function renderNav() {
+      const tabs = [
+        { id: 'mcq', label: '1. MCQs (25)' },
+        { id: 'tf', label: '2. True/False Traps (15)' },
+        { id: 'spot', label: '3. Spot the Concept (10)' },
+        { id: 'spelling', label: '4. Spelling & Audio (15)' },
+        { id: 'essay', label: '5. Mock Essays (2)' },
+        { id: 'arena', label: '6. Mixed Exam Arena', isArena: true }
+      ];
+      document.getElementById('top-nav').innerHTML = tabs.map(t => `
+        <button class="nav-tab ${t.isArena ? 'arena-tab' : ''} ${state.activeTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">
+          ${t.label}
+        </button>
+      `).join('');
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      renderNav();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderApp() {
+      const main = document.getElementById('app-main');
+      if (state.activeTab === 'mcq') main.innerHTML = renderMcqTab();
+      else if (state.activeTab === 'tf') main.innerHTML = renderTfTab();
+      else if (state.activeTab === 'spot') main.innerHTML = renderSpotTab();
+      else if (state.activeTab === 'spelling') main.innerHTML = renderSpellingTab();
+      else if (state.activeTab === 'essay') main.innerHTML = renderEssayTab();
+      else if (state.activeTab === 'arena') main.innerHTML = renderArenaTab();
+    }
+
+    /* =========================================================================
+       SHARED HIGH-VOLUME FILTER + PAGINATION + QUICK-JUMP PANEL
+       ========================================================================= */
+    function renderControlPanel(tabKey, items, ansMap, setConfigs) {
+      const f = state.filters[tabKey];
+      const unansweredCount = items.filter(q => ansMap[q.id] === undefined).length;
+      const missedCount = items.filter(q => ansMap[q.id] !== undefined && ansMap[q.id] !== q.ans).length;
+
+      return `
+        <div class="control-panel">
+          <div class="filter-row">
+            <div class="pill-group">
+              <button class="btn ${f.status === 'all' ? 'active-filter' : ''}" onclick="setFilter('${tabKey}','status','all')">All (${items.length})</button>
+              <button class="btn ${f.status === 'unanswered' ? 'active-filter' : ''}" onclick="setFilter('${tabKey}','status','unanswered')">Unanswered (${unansweredCount})</button>
+              <button class="btn ${f.status === 'missed' ? 'active-filter' : ''}" onclick="setFilter('${tabKey}','status','missed')">Missed Only (${missedCount})</button>
+            </div>
+            <div class="pill-group">
+              ${setConfigs.map(sc => `
+                <button class="btn ${f.set === sc.val ? 'active-filter' : ''}" onclick="setFilter('${tabKey}','set',${sc.val})">${sc.label}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="filter-row">
+            <div class="pill-group">
+              <span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-right:4px;">Pillar:</span>
+              ${PILLARS.map(p => `
+                <button class="btn ${f.pillar === p ? 'active-filter' : ''}" onclick="setFilter('${tabKey}','pillar','${p}')">${p}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="jump-grid" aria-label="Quick-Jump Navigator">
+            ${items.map(q => {
+              const a = ansMap[q.id];
+              let cls = '';
+              if (a !== undefined) cls = (a === q.ans) ? 'st-correct' : 'st-wrong';
+              return `<button class="jump-pill ${cls}" onclick="jumpToQuestion('${tabKey}', ${q.num}, '${q.id}')" title="Jump to Q${q.num}">${q.num}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setFilter(tabKey, field, val) {
+      state.filters[tabKey][field] = val;
+      saveState();
+      renderApp();
+    }
+
+    function jumpToQuestion(tabKey, num, qId) {
+      state.filters[tabKey].status = 'all';
+      state.filters[tabKey].pillar = 'All Pillars';
+      if (tabKey === 'mcq') {
+        state.filters.mcq.set = num <= 10 ? 1 : (num <= 20 ? 2 : 3);
+      } else {
+        state.filters[tabKey].set = 0; // show All so target is visible
+      }
+      saveState();
+      renderApp();
+      setTimeout(() => {
+        const el = document.getElementById('card-' + qId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 40);
+    }
+
+    function applyFilters(tabKey, items, ansMap) {
+      const f = state.filters[tabKey];
+      return items.filter(q => {
+        if (f.pillar !== 'All Pillars' && q.pillar !== f.pillar) return false;
+        if (f.status === 'unanswered' && ansMap[q.id] !== undefined) return false;
+        if (f.status === 'missed' && !(ansMap[q.id] !== undefined && ansMap[q.id] !== q.ans)) return false;
+        if (f.set > 0) {
+          if (tabKey === 'mcq') {
+            const start = (f.set - 1) * 10 + 1;
+            const end = f.set === 3 ? 25 : f.set * 10;
+            if (q.num < start || q.num > end) return false;
+          } else {
+            const start = (f.set - 1) * 5 + 1;
+            const end = f.set * 5;
+            if (q.num < start || q.num > end) return false;
+          }
+        }
+        return true;
+      });
+    }
+
+    /* =========================================================================
+       TAB 1: MCQS (25)
+       ========================================================================= */
+    function renderMcqTab() {
+      const sets = [
+        { val: 1, label: 'Set 1 (1–10)' },
+        { val: 2, label: 'Set 2 (11–20)' },
+        { val: 3, label: 'Set 3 (21–25)' },
+        { val: 0, label: 'All 25' }
+      ];
+      const panel = renderControlPanel('mcq', MCQS, state.mcqAnswers, sets);
+      const list = applyFilters('mcq', MCQS, state.mcqAnswers);
+      if (list.length === 0) {
+        return panel + `<div class="card">No questions match your current filter. Try switching to <strong>All</strong> or <strong>All Pillars</strong>.</div>`;
+      }
+      const letters = ['A', 'B', 'C', 'D'];
+      return panel + list.map(q => {
+        const chosen = state.mcqAnswers[q.id];
+        const answered = chosen !== undefined;
+        const isCorrect = chosen === q.ans;
+        return `
+          <div class="card" id="card-${q.id}">
+            <div class="q-header">
+              <span class="q-num">MCQ #${q.num}</span>
+              <span class="ref-pill">${q.ref}</span>
+            </div>
+            <div class="q-stem">${bi(q.qEn, q.qZh)}</div>
+            <div class="options-list">
+              ${q.opts.map((o, oi) => {
+                let cls = '';
+                if (answered) {
+                  if (oi === q.ans) cls = 'correct';
+                  else if (oi === chosen) cls = 'wrong';
+                }
+                return `
+                  <button class="opt-btn ${cls}" onclick="answerMcq('${q.id}', ${oi})">
+                    <span class="opt-letter">${letters[oi]}.</span>
+                    <span>${bi(o.en, o.zh)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="feedback-box ${isCorrect ? 'ok' : 'bad'}">
+                <div style="font-weight:800;margin-bottom:4px;">${isCorrect ? '✓ Correct! 答啱！' : '✕ Not quite. 睇下詳細解釋：'}</div>
+                ${bi(q.expEn, q.expZh)}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerMcq(qId, optIdx) {
+      state.mcqAnswers[qId] = optIdx;
+      saveState();
+      renderApp();
+    }
+
+    /* =========================================================================
+       TAB 2: TRUE / FALSE TRAPS (15)
+       ========================================================================= */
+    function renderTfTab() {
+      const sets = [
+        { val: 0, label: 'All 15' },
+        { val: 1, label: 'Set 1 (1–5)' },
+        { val: 2, label: 'Set 2 (6–10)' },
+        { val: 3, label: 'Set 3 (11–15)' }
+      ];
+      const panel = renderControlPanel('tf', TFS, state.tfAnswers, sets);
+      const list = applyFilters('tf', TFS, state.tfAnswers);
+      if (list.length === 0) {
+        return panel + `<div class="card">No True/False traps match your current filter.</div>`;
+      }
+      return panel + list.map(q => {
+        const chosen = state.tfAnswers[q.id];
+        const answered = chosen !== undefined;
+        const isCorrect = chosen === q.ans;
+        return `
+          <div class="card" id="card-${q.id}">
+            <div class="q-header">
+              <span class="q-num">Exam Trap #${q.num}</span>
+              <span class="ref-pill">${q.ref}</span>
+            </div>
+            <div class="q-stem">${bi(q.stmtEn, q.stmtZh)}</div>
+            <div class="tf-btn-row">
+              <button class="tf-btn ${answered ? (q.ans === true ? 'correct' : (chosen === true ? 'wrong' : '')) : ''}" onclick="answerTf('${q.id}', true)">TRUE 正確</button>
+              <button class="tf-btn ${answered ? (q.ans === false ? 'correct' : (chosen === false ? 'wrong' : '')) : ''}" onclick="answerTf('${q.id}', false)">FALSE 錯誤</button>
+            </div>
+            ${answered ? `
+              <div class="trap-alert ${isCorrect ? '' : 'trap-wrong'}">
+                <div class="trap-title">⚠ ${isCorrect ? 'Trap Dodged! 成功避伏！' : 'Exam Trap Alert! 中伏位提醒！'} (Verdict: ${q.ans ? 'TRUE' : 'FALSE'})</div>
+                ${bi(q.trapEn, q.trapZh)}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerTf(qId, val) {
+      state.tfAnswers[qId] = val;
+      saveState();
+      renderApp();
+    }
+
+    /* =========================================================================
+       TAB 3: SPOT THE CONCEPT SCENARIOS (10)
+       ========================================================================= */
+    function renderSpotTab() {
+      const sets = [
+        { val: 0, label: 'All 10' },
+        { val: 1, label: 'Set 1 (1–5)' },
+        { val: 2, label: 'Set 2 (6–10)' }
+      ];
+      const panel = renderControlPanel('spot', SPOTS, state.spotAnswers, sets);
+      const list = applyFilters('spot', SPOTS, state.spotAnswers);
+      if (list.length === 0) {
+        return panel + `<div class="card">No scenarios match your current filter.</div>`;
+      }
+      const letters = ['A', 'B', 'C', 'D'];
+      return panel + list.map(q => {
+        const chosen = state.spotAnswers[q.id];
+        const answered = chosen !== undefined;
+        const isCorrect = chosen === q.ans;
+        return `
+          <div class="card" id="card-${q.id}">
+            <div class="q-header">
+              <span class="q-num">Scenario #${q.num}</span>
+              <span class="ref-pill">${q.ref}</span>
+            </div>
+            <div class="q-stem">${bi(q.promptEn, q.promptZh)}</div>
+            <div class="options-list">
+              ${q.opts.map((o, oi) => {
+                let cls = '';
+                if (answered) {
+                  if (oi === q.ans) cls = 'correct';
+                  else if (oi === chosen) cls = 'wrong';
+                }
+                return `
+                  <button class="opt-btn ${cls}" onclick="answerSpot('${q.id}', ${oi})">
+                    <span class="opt-letter">${letters[oi]}.</span>
+                    <span>${bi(o.en, o.zh)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="feedback-box ${isCorrect ? 'ok' : 'bad'}">
+                <div style="font-weight:800;margin-bottom:4px;">${isCorrect ? '✓ Spot on! 認得非常準！' : '✕ Not quite. 睇下對應概念：'}</div>
+                ${bi(q.expEn, q.expZh)}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerSpot(qId, optIdx) {
+      state.spotAnswers[qId] = optIdx;
+      saveState();
+      renderApp();
+    }
+
+    /* =========================================================================
+       TAB 4: SPELLING & PRONUNCIATION LAB (15 TERMS)
+       ========================================================================= */
+    function initTileState(word) {
+      if (tileState.word === word) return;
+      const chars = word.replace(/\s+/g, '').split('').map((ch, i) => ({ id: i, ch }));
+      for (let i = chars.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [chars[i], chars[j]] = [chars[j], chars[i]];
+      }
+      tileState = { word, pool: chars, placed: [], diffHtml: '' };
+    }
+
+    function renderSpellingTab() {
+      let deck = SPELLING_TERMS;
+      const unmasteredCount = SPELLING_TERMS.filter(t => !state.spellingMastered[t.word] || state.spellingMissed[t.word]).length;
+      if (state.spellingMissedOnly) {
+        deck = SPELLING_TERMS.filter(t => !state.spellingMastered[t.word] || state.spellingMissed[t.word]);
+      }
+
+      const topBar = `
+        <div class="control-panel">
+          <div class="filter-row">
+            <div class="pill-group">
+              <button class="btn ${state.spellingMode === 'tiles' ? 'active-filter' : ''}" onclick="setSpellingMode('tiles')">Guided Letter Tiles</button>
+              <button class="btn ${state.spellingMode === 'type' ? 'active-filter' : ''}" onclick="setSpellingMode('type')">Blind Typing</button>
+              <button class="btn ${state.spellingMissedOnly ? 'active-filter' : ''}" onclick="toggleSpellingMissedOnly()">Missed / Unmastered (${unmasteredCount})</button>
+            </div>
+            <button class="btn btn-emerald" onclick="openGlossaryModal()">Quick Glossary Peek (15)</button>
+          </div>
+        </div>
+        <div id="speech-fallback" style="display:none;margin-bottom:12px;" class="trap-alert">
+          Audio pronunciation is not supported in this browser; please use the bilingual definitions and Quick Glossary Peek.
+        </div>
+      `;
+
+      if (deck.length === 0) {
+        return topBar + `<div class="card">All 15 terms are mastered! Toggle off "Missed / Unmastered" to review the full deck.</div>`;
+      }
+
+      if (state.spellingIdx >= deck.length) state.spellingIdx = 0;
+      const item = deck[state.spellingIdx];
+      initTileState(item.word);
+      const isMastered = !!state.spellingMastered[item.word];
+      const wordParts = item.word.split(' ');
+      const spaceAfterIdx = wordParts.length > 1 ? wordParts[0].length : -1;
+
+      let interactiveHtml = '';
+      if (state.spellingMode === 'tiles') {
+        interactiveHtml = `
+          <div style="font-size:0.84rem;color:var(--text-muted);margin-top:8px;">
+            Click scrambled tiles to build the term (${wordParts.length > 1 ? `2 words: ${wordParts[0].length} + ${wordParts[1].length} letters` : `${item.word.length} letters`}):
+          </div>
+          <div class="tile-answer-box">
+            ${tileState.placed.length === 0
+              ? '<span style="color:var(--text-muted);font-size:0.86rem;">Your letters appear here...</span>'
+              : tileState.placed.map((t, pi) => `
+                  ${pi === spaceAfterIdx ? '<span class="space-divider" title="space"></span>' : ''}
+                  <button class="letter-tile placed" onclick="removeTile(${pi})">${t.ch}</button>
+                `).join('')}
+          </div>
+          <div class="tile-pool">
+            ${tileState.pool.map((t, pi) => `<button class="letter-tile" onclick="placeTile(${pi})">${t.ch}</button>`).join('')}
+          </div>
+          <div class="pill-group" style="margin-top:12px;">
+            <button class="btn btn-primary" onclick="checkSpelling('${item.word}')">Check Spelling</button>
+            <button class="btn btn-amber" onclick="hintNextTile()">Next-Letter Hint</button>
+            <button class="btn" onclick="resetTiles('${item.word}')">Clear</button>
+          </div>
+        `;
+      } else {
+        interactiveHtml = `
+          <div class="input-row" style="margin-top:14px;">
+            <input type="text" class="text-input" id="spell-blind-input" placeholder="Type exact spelling (include space if 2 words)..." autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter') checkSpelling('${item.word}')" />
+            <button class="btn btn-primary" onclick="checkSpelling('${item.word}')">Check Spelling</button>
+          </div>
+        `;
+      }
+
+      return topBar + `
+        <div class="card">
+          <div class="q-header">
+            <span class="q-num">Term ${state.spellingIdx + 1} of ${deck.length} · <span class="ref-pill">${item.diff}</span></span>
+            <div class="pill-group">
+              ${isMastered ? '<span class="ref-pill" style="background:var(--emerald-light);color:var(--emerald);border-color:var(--emerald-border);">✓ Mastered</span>' : ''}
+              <button class="btn" onclick="speakWord('${item.word}', 1.0)">🔊 Speak (1.0x)</button>
+              <button class="btn" onclick="speakWord('${item.word}', 0.75)">🐢 Slow (0.75x)</button>
+            </div>
+          </div>
+          <div class="card" style="background:var(--surface-soft);margin-bottom:12px;">
+            ${bi(item.defEn, item.defZh)}
+          </div>
+          ${interactiveHtml}
+          ${tileState.diffHtml ? `<div style="margin-top:14px;">${tileState.diffHtml}</div>` : ''}
+          <div style="display:flex;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px solid var(--border);">
+            <button class="btn" onclick="stepSpelling(-1, ${deck.length})">← Previous</button>
+            <button class="btn btn-primary" onclick="stepSpelling(1, ${deck.length})">Next Term →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function setSpellingMode(m) {
+      state.spellingMode = m;
+      tileState.diffHtml = '';
+      saveState();
+      renderApp();
+    }
+    function toggleSpellingMissedOnly() {
+      state.spellingMissedOnly = !state.spellingMissedOnly;
+      state.spellingIdx = 0;
+      tileState.word = '';
+      saveState();
+      renderApp();
+    }
+    function stepSpelling(delta, len) {
+      state.spellingIdx = (state.spellingIdx + delta + len) % len;
+      tileState.word = '';
+      saveState();
+      renderApp();
+    }
+    function placeTile(poolIdx) {
+      const [t] = tileState.pool.splice(poolIdx, 1);
+      if (t) tileState.placed.push(t);
+      tileState.diffHtml = '';
+      renderApp();
+    }
+    function removeTile(placedIdx) {
+      const [t] = tileState.placed.splice(placedIdx, 1);
+      if (t) tileState.pool.push(t);
+      tileState.diffHtml = '';
+      renderApp();
+    }
+    function resetTiles(word) {
+      tileState.word = '';
+      initTileState(word);
+      renderApp();
+    }
+    function hintNextTile() {
+      const compact = tileState.word.replace(/\s+/g, '');
+      const targetChar = compact[tileState.placed.length];
+      if (!targetChar) return;
+      const idx = tileState.pool.findIndex(t => t.ch === targetChar);
+      if (idx !== -1) placeTile(idx);
+    }
+    function checkSpelling(target) {
+      const targetNorm = target.toLowerCase();
+      let attempt = '';
+      if (state.spellingMode === 'tiles') {
+        const raw = tileState.placed.map(t => t.ch).join('').toLowerCase();
+        const parts = targetNorm.split(' ');
+        attempt = parts.length > 1 && raw.length > parts[0].length
+          ? raw.slice(0, parts[0].length) + ' ' + raw.slice(parts[0].length)
+          : raw;
+      } else {
+        attempt = (document.getElementById('spell-blind-input')?.value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      }
+
+      const ok = attempt === targetNorm;
+      if (ok) {
+        state.spellingMastered[target] = true;
+        delete state.spellingMissed[target];
+      } else {
+        state.spellingMissed[target] = true;
+      }
+
+      const maxLen = Math.max(targetNorm.length, attempt.length);
+      let charsHtml = '';
+      for (let i = 0; i < maxLen; i++) {
+        const tc = targetNorm[i];
+        const ac = attempt[i];
+        if (ac === tc) {
+          charsHtml += `<span class="diff-char diff-ok">${ac === ' ' ? '␣' : escapeHtml(ac)}</span>`;
+        } else if (ac === undefined) {
+          charsHtml += `<span class="diff-char diff-miss" title="Missing">${tc === ' ' ? '␣' : escapeHtml(tc)}</span>`;
+        } else {
+          charsHtml += `<span class="diff-char diff-bad" title="Expected: ${tc || 'none'}">${ac === ' ' ? '␣' : escapeHtml(ac)}</span>`;
+        }
+      }
+      tileState.diffHtml = `
+        <div class="feedback-box ${ok ? 'ok' : 'bad'}">
+          <div style="font-weight:800;">${ok ? '✓ Perfect Spelling! 串啱晒！' : `✕ Almost! Correct spelling: <span class="eng-term">${target}</span>`}</div>
+          <div class="diff-row">${charsHtml}</div>
+        </div>
+      `;
+      saveState();
+      renderApp();
+    }
+
+    /* =========================================================================
+       TAB 5: MOCK ESSAYS (2 ESSAYS WITH 10-MARK RUBRICS)
+       ========================================================================= */
+    function renderEssayTab() {
+      return ESSAYS.map(essay => {
+        const draft = state.essayDrafts[essay.id] || '';
+        const words = draft.trim() ? draft.trim().split(/\s+/).length : 0;
+        const openModel = !!state.essayOpenModel[essay.id];
+        const checks = state.essayRubrics[essay.id] || Array(10).fill(false);
+        const score = checks.filter(Boolean).length;
+        const band = score >= 8 ? 'Distinction (A)' : (score >= 6 ? 'Solid Pass (B)' : 'Keep Building');
+
+        return `
+          <div class="card">
+            <div class="q-header">
+              <div>
+                <h3 style="margin:0 0 4px 0;color:var(--indigo);">${essay.titleEn}</h3>
+                <div style="font-size:0.88rem;color:var(--text-muted);">${essay.titleZh}</div>
+              </div>
+              <span class="mastery-pill">Self-Score: ${score}/10 · ${band}</span>
+            </div>
+            <div class="card" style="background:var(--surface-soft);margin:12px 0;">
+              ${bi(essay.promptEn, essay.promptZh)}
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <label style="font-weight:700;font-size:0.86rem;">Your Outline / Draft Scratchpad (Auto-saved):</label>
+              <span style="font-size:0.8rem;color:var(--text-muted);" id="wc-${essay.id}">${words} words</span>
+            </div>
+            <textarea class="essay-textarea" placeholder="Draft your thesis, body paragraphs, key terms, and evaluation here..." oninput="updateEssayDraft('${essay.id}', this.value)">${escapeHtml(draft)}</textarea>
+
+            <div style="margin-top:12px;">
+              <button class="btn btn-primary" onclick="toggleEssayModel('${essay.id}')">
+                ${openModel ? 'Hide Model Answer Structure & Key Points' : 'Show Model Answer Structure & Key Points'}
+              </button>
+            </div>
+
+            ${openModel ? `
+              <div class="model-outline">
+                <div class="outline-sec">
+                  <h4>Thesis / Core Argument</h4>
+                  ${bi(essay.thesisEn, essay.thesisZh)}
+                </div>
+                <div class="outline-sec">
+                  <h4>Body Paragraphs 1–3</h4>
+                  ${essay.bodyEn.map((b, i) => `<div style="margin-bottom:6px;">${bi(b, essay.bodyZh[i])}</div>`).join('')}
+                </div>
+                <div class="outline-sec">
+                  <h4>Evaluation / Synthesis</h4>
+                  ${bi(essay.evalEn, essay.evalZh)}
+                </div>
+                <div class="outline-sec">
+                  <h4>High-Yield Key Terms</h4>
+                  <div>${essay.keyTerms.map(k => `<span class="term-pill">${k}</span>`).join('')}</div>
+                </div>
+                <div class="outline-sec" style="margin-bottom:0;">
+                  <h4>Topic Anchors</h4>
+                  <div>${essay.refs.map(r => `<span class="ref-pill" style="margin-right:6px;">${r}</span>`).join('')}</div>
+                </div>
+              </div>
+            ` : ''}
+
+            <div style="margin-top:16px;">
+              <div style="font-weight:800;font-size:0.9rem;margin-bottom:6px;">10-Mark Self-Marking Rubric Checklist (1 mark each)</div>
+              <div class="rubric-list">
+                ${essay.rubric.map((r, ri) => `
+                  <label class="rubric-item ${checks[ri] ? 'checked' : ''}">
+                    <input type="checkbox" ${checks[ri] ? 'checked' : ''} onchange="toggleRubric('${essay.id}', ${ri})" />
+                    <span style="font-size:0.88rem;"><strong>#${ri + 1}.</strong> ${r} <strong>(+1)</strong></span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateEssayDraft(id, val) {
+      state.essayDrafts[id] = val;
+      saveState();
+      const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+      const wc = document.getElementById('wc-' + id);
+      if (wc) wc.textContent = `${words} words`;
+    }
+    function toggleEssayModel(id) {
+      state.essayOpenModel[id] = !state.essayOpenModel[id];
+      saveState();
+      renderApp();
+    }
+    function toggleRubric(id, idx) {
+      if (!state.essayRubrics[id]) state.essayRubrics[id] = Array(10).fill(false);
+      state.essayRubrics[id][idx] = !state.essayRubrics[id][idx];
+      saveState();
+      renderApp();
+    }
+
+    /* =========================================================================
+       TAB 6: MIXED PRACTICE ARENA (TIMED SIMULATOR + DIAGNOSTIC BREAKDOWN)
+       ========================================================================= */
+    function buildFullPool() {
+      const pool = [];
+      MCQS.forEach(m => pool.push({ type: 'MCQ', pillar: m.pillar, data: m }));
+      TFS.forEach(t => pool.push({ type: 'True/False Trap', pillar: t.pillar, data: t }));
+      SPOTS.forEach(s => pool.push({ type: 'Spot-the-Concept', pillar: s.pillar, data: s }));
+      return pool;
+    }
+
+    function renderArenaTab() {
+      if (!arena.active && !arena.finished) {
+        return `
+          <div class="card">
+            <h2 style="margin:0 0 6px 0;color:var(--indigo);">Lecture 6 Mixed Practice Arena</h2>
+            <p style="margin:0 0 12px 0;color:var(--text-muted);">Randomized cross-format exam simulator drawing from all 25 MCQs, 15 True/False Traps, and 10 Spot-the-Concept Scenarios.</p>
+            <div class="arena-setup-grid">
+              <div>
+                <label style="font-weight:700;font-size:0.84rem;display:block;margin-bottom:4px;">Exam Length</label>
+                <select class="text-input" style="width:100%;" onchange="arena.length=Number(this.value)">
+                  <option value="15" ${arena.length === 15 ? 'selected' : ''}>15 Questions (Quick Sprint)</option>
+                  <option value="30" ${arena.length === 30 ? 'selected' : ''}>30 Questions (Standard Mock)</option>
+                  <option value="50" ${arena.length === 50 ? 'selected' : ''}>Full 50-Question Exam</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-weight:700;font-size:0.84rem;display:block;margin-bottom:4px;">Countdown Timer</label>
+                <select class="text-input" style="width:100%;" onchange="arena.timerMins=Number(this.value)">
+                  <option value="0" ${arena.timerMins === 0 ? 'selected' : ''}>No Timer (Untimed)</option>
+                  <option value="10" ${arena.timerMins === 10 ? 'selected' : ''}>10 Minutes</option>
+                  <option value="20" ${arena.timerMins === 20 ? 'selected' : ''}>20 Minutes</option>
+                  <option value="35" ${arena.timerMins === 35 ? 'selected' : ''}>35 Minutes</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="startArena()">Start Mixed Exam</button>
+          </div>
+        `;
+      }
+
+      if (arena.active) {
+        const q = arena.questions[arena.idx];
+        const ansObj = arena.answers[arena.idx];
+        const pct = Math.round(((arena.idx + (ansObj ? 1 : 0)) / arena.questions.length) * 100);
+        const mins = Math.floor(arena.secondsLeft / 60);
+        const secs = String(arena.secondsLeft % 60).padStart(2, '0');
+        const letters = ['A', 'B', 'C', 'D'];
+
+        let qBody = '';
+        if (q.type === 'MCQ' || q.type === 'Spot-the-Concept') {
+          const stemEn = q.type === 'MCQ' ? q.data.qEn : q.data.promptEn;
+          const stemZh = q.type === 'MCQ' ? q.data.qZh : q.data.promptZh;
+          qBody = `
+            <div class="q-stem">${bi(stemEn, stemZh)}</div>
+            <div class="options-list">
+              ${q.data.opts.map((o, oi) => {
+                let cls = '';
+                if (ansObj) {
+                  if (oi === q.data.ans) cls = 'correct';
+                  else if (oi === ansObj.chosen) cls = 'wrong';
+                }
+                return `<button class="opt-btn ${cls}" ${ansObj ? 'disabled' : ''} onclick="submitArenaChoice(${oi})"><span class="opt-letter">${letters[oi]}.</span><span>${bi(o.en, o.zh)}</span></button>`;
+              }).join('')}
+            </div>
+            ${ansObj ? `<div class="feedback-box ${ansObj.correct ? 'ok' : 'bad'}">${bi(q.data.expEn, q.data.expZh)}</div>` : ''}
+          `;
+        } else {
+          qBody = `
+            <div class="q-stem">${bi(q.data.stmtEn, q.data.stmtZh)}</div>
+            <div class="tf-btn-row">
+              <button class="tf-btn ${ansObj ? (q.data.ans === true ? 'correct' : (ansObj.chosen === true ? 'wrong' : '')) : ''}" ${ansObj ? 'disabled' : ''} onclick="submitArenaChoice(true)">TRUE 正確</button>
+              <button class="tf-btn ${ansObj ? (q.data.ans === false ? 'correct' : (ansObj.chosen === false ? 'wrong' : '')) : ''}" ${ansObj ? 'disabled' : ''} onclick="submitArenaChoice(false)">FALSE 錯誤</button>
+            </div>
+            ${ansObj ? `<div class="trap-alert ${ansObj.correct ? '' : 'trap-wrong'}"><div class="trap-title">⚠ Answer: ${q.data.ans ? 'TRUE' : 'FALSE'}</div>${bi(q.data.trapEn, q.data.trapZh)}</div>` : ''}
+          `;
+        }
+
+        return `
+          <div class="card">
+            <div class="q-header">
+              <span class="q-num">Question ${arena.idx + 1} of ${arena.questions.length} · ${q.type}</span>
+              <div class="pill-group">
+                ${arena.timerMins > 0 ? `<span class="ref-pill" id="arena-timer-badge">⏱ ${mins}:${secs}</span>` : ''}
+                ${ansObj ? `<span class="ref-pill">${q.data.ref}</span>` : ''}
+                <button class="btn" onclick="finishArenaEarly()">Submit &amp; Finish</button>
+              </div>
+            </div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+            ${qBody}
+            ${ansObj ? `
+              <div style="display:flex;justify-content:flex-end;margin-top:14px;">
+                <button class="btn btn-primary" onclick="nextArenaQuestion()">
+                  ${arena.idx + 1 < arena.questions.length ? 'Next Question →' : 'View Diagnostic Breakdown →'}
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      // Post-Quiz Diagnostic Breakdown
+      const answeredItems = arena.answers.filter(Boolean);
+      const total = arena.questions.length;
+      const correct = answeredItems.filter(a => a.correct).length;
+      const acc = total ? Math.round((correct / total) * 100) : 0;
+      const grade = acc >= 85 ? 'A (Exam Ready!)' : (acc >= 70 ? 'B (Strong)' : (acc >= 55 ? 'C (Review Weak Pillars)' : 'Needs Targeted Drill'));
+
+      const pillarStats = PILLARS.slice(1).map(p => {
+        const subset = answeredItems.filter(a => a.qObj.pillar === p);
+        const ok = subset.filter(a => a.correct).length;
+        return { label: p, total: subset.length, ok, pct: subset.length ? Math.round((ok / subset.length) * 100) : null };
+      });
+
+      const formats = ['MCQ', 'True/False Trap', 'Spot-the-Concept'];
+      const formatStats = formats.map(ft => {
+        const subset = answeredItems.filter(a => a.qObj.type === ft);
+        const ok = subset.filter(a => a.correct).length;
+        return { label: ft, total: subset.length, ok, pct: subset.length ? Math.round((ok / subset.length) * 100) : null };
+      });
+
+      const missed = answeredItems.filter(a => !a.correct);
+
+      return `
+        <div class="card">
+          <div class="q-header">
+            <div>
+              <h2 style="margin:0;color:var(--indigo);">Post-Quiz Diagnostic Breakdown</h2>
+              <div style="font-size:0.9rem;color:var(--text-muted);">Grade Band: <strong>${grade}</strong></div>
+            </div>
+            <span class="mastery-pill">${correct} / ${total} (${acc}%)</span>
+          </div>
+
+          <h4 style="margin:14px 0 8px;">Accuracy by Topic Pillar</h4>
+          ${pillarStats.map(b => `
+            <div class="chart-row">
+              <span class="chart-label">${b.label}</span>
+              <div class="chart-track">
+                <div class="chart-bar" style="width:${b.pct !== null ? b.pct : 0}%;background:${b.pct !== null && b.pct < 65 ? 'var(--amber)' : 'var(--emerald)'};"></div>
+              </div>
+              <span class="chart-val">${b.total ? `${b.ok}/${b.total} (${b.pct}%)` : '—'}</span>
+            </div>
+          `).join('')}
+
+          <h4 style="margin:18px 0 8px;">Accuracy by Question Format</h4>
+          ${formatStats.map(b => `
+            <div class="chart-row">
+              <span class="chart-label">${b.label}</span>
+              <div class="chart-track">
+                <div class="chart-bar" style="width:${b.pct !== null ? b.pct : 0}%;background:var(--indigo);"></div>
+              </div>
+              <span class="chart-val">${b.total ? `${b.ok}/${b.total} (${b.pct}%)` : '—'}</span>
+            </div>
+          `).join('')}
+
+          <div class="pill-group" style="margin-top:16px;">
+            <button class="btn btn-primary" onclick="resetArenaSetup()">New Mixed Exam</button>
+            ${missed.length > 0 ? `<button class="btn btn-amber" onclick="retryArenaMissed()">Retry Missed Questions (${missed.length})</button>` : ''}
+          </div>
+        </div>
+
+        ${missed.length > 0 ? `
+          <div class="card">
+            <h3 style="margin:0 0 12px 0;color:var(--rose);">Missed Questions Review (${missed.length})</h3>
+            ${missed.map((m, i) => {
+              const d = m.qObj.data;
+              const qEn = m.qObj.type === 'MCQ' ? d.qEn : (m.qObj.type === 'Spot-the-Concept' ? d.promptEn : d.stmtEn);
+              const qZh = m.qObj.type === 'MCQ' ? d.qZh : (m.qObj.type === 'Spot-the-Concept' ? d.promptZh : d.stmtZh);
+              const eEn = m.qObj.type === 'True/False Trap' ? d.trapEn : d.expEn;
+              const eZh = m.qObj.type === 'True/False Trap' ? d.trapZh : d.expZh;
+              return `
+                <div style="padding:12px 0;border-top:1px solid var(--border);">
+                  <div class="q-header" style="margin-bottom:4px;">
+                    <span class="q-num">Missed #${i + 1} · ${m.qObj.type}</span>
+                    <span class="ref-pill">${d.ref}</span>
+                  </div>
+                  <div style="font-weight:600;margin-bottom:6px;">${bi(qEn, qZh)}</div>
+                  <div class="feedback-box bad" style="margin-top:4px;">${bi(eEn, eZh)}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function startArena(customQuestions = null) {
+      let qs = customQuestions;
+      if (!qs) {
+        const pool = buildFullPool();
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        qs = pool.slice(0, Math.min(arena.length, pool.length));
+      }
+      arena.questions = qs;
+      arena.idx = 0;
+      arena.answers = [];
+      arena.active = true;
+      arena.finished = false;
+
+      if (arena.timerHandle) clearInterval(arena.timerHandle);
+      if (arena.timerMins > 0 && !customQuestions) {
+        arena.secondsLeft = arena.timerMins * 60;
+        arena.timerHandle = setInterval(() => {
+          arena.secondsLeft--;
+          const badge = document.getElementById('arena-timer-badge');
+          if (badge) {
+            const m = Math.floor(Math.max(0, arena.secondsLeft) / 60);
+            const s = String(Math.max(0, arena.secondsLeft) % 60).padStart(2, '0');
+            badge.textContent = `⏱ ${m}:${s}`;
+          }
+          if (arena.secondsLeft <= 0) finishArenaEarly();
+        }, 1000);
+      }
+      renderApp();
+    }
+
+    function submitArenaChoice(val) {
+      const q = arena.questions[arena.idx];
+      arena.answers[arena.idx] = { qObj: q, chosen: val, correct: val === q.data.ans };
+      renderApp();
+    }
+
+    function nextArenaQuestion() {
+      if (arena.idx + 1 < arena.questions.length) {
+        arena.idx++;
+        renderApp();
+      } else {
+        finishArenaEarly();
+      }
+    }
+
+    function finishArenaEarly() {
+      if (arena.timerHandle) clearInterval(arena.timerHandle);
+      arena.active = false;
+      arena.finished = true;
+      renderApp();
+    }
+
+    function resetArenaSetup() {
+      if (arena.timerHandle) clearInterval(arena.timerHandle);
+      arena.active = false;
+      arena.finished = false;
+      renderApp();
+    }
+
+    function retryArenaMissed() {
+      const missedQs = arena.answers.filter(a => a && !a.correct).map(a => a.qObj);
+      if (missedQs.length > 0) startArena(missedQs);
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    window.onload = function () {
+      updateLangButtons();
+      renderHeaderStats();
+      renderNav();
+      renderApp();
+    };
+  </script>
+</body>
+</html>
