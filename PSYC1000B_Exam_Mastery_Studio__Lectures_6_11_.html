@@ -1,0 +1,3007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSYC1000B Exam Mastery Studio (Lectures 6–11)</title>
+  <style>
+    /* =========================================================
+       DESIGN TOKENS & ACADEMIC IVORY/SLATE PALETTE
+       ========================================================= */
+    :root {
+      --bg: #f8f7f3;
+      --surface: #ffffff;
+      --surface-soft: #f2f1eb;
+      --border: #e2e0d6;
+      --border-strong: #cbc8bc;
+      --text: #1e293b;
+      --text-muted: #526071;
+      --indigo: #3730a3;
+      --indigo-light: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --teal: #0f766e;
+      --teal-light: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #b45309;
+      --amber-light: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #b91c1c;
+      --red-light: #fef2f2;
+      --red-border: #fecaca;
+      --green: #15803d;
+      --green-light: #f0fdf4;
+      --green-border: #bbf7d0;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       STICKY HEADER & GLOBAL CONTROLS
+       ========================================================= */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .course-badge {
+      background: var(--indigo);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .app-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--indigo);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    .mastery-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--teal-light);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .btn-reset-global {
+      background: #fff;
+      color: var(--red);
+      border: 1px solid var(--red-border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-reset-global:hover { background: var(--red-light); }
+
+    /* =========================================================
+       TOP NAVIGATION TABS (7 TABS)
+       ========================================================= */
+    .top-nav-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .top-nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .nav-tab {
+      flex: 0 0 auto;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .nav-tab:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+    .nav-tab.active {
+      background: var(--indigo-light);
+      color: var(--indigo);
+      border-color: var(--indigo-border);
+    }
+    .nav-tab.arena-tab.active {
+      background: var(--amber-light);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    /* =========================================================
+       MAIN CONTAINER & SUB-TABS
+       ========================================================= */
+    .main-container {
+      max-width: 1040px;
+      margin: 20px auto 60px;
+      padding: 0 16px;
+    }
+    .lec-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .lec-banner h2 {
+      margin: 0 0 4px 0;
+      font-size: 1.25rem;
+      color: var(--indigo);
+    }
+    .lec-banner .sub-zh {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .sub-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sub-tab:hover { border-color: var(--border-strong); color: var(--text); }
+    .sub-tab.active {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+    }
+
+    /* =========================================================
+       CARDS, BILINGUAL BLOCKS & CONTROLS
+       ========================================================= */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: var(--surface-soft); }
+    .btn-primary {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+    }
+    .btn-primary:hover { background: #312e81; }
+    .btn-teal {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+    .btn-teal:hover { background: #115e59; }
+    .btn-amber {
+      background: var(--amber-light);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+    .btn-amber:hover { background: #fef3c7; }
+    .btn.active-filter {
+      background: var(--indigo-light);
+      color: var(--indigo);
+      border-color: var(--indigo-border);
+    }
+
+    .ref-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--indigo);
+      background: var(--indigo-light);
+      border: 1px solid var(--indigo-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .term-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid var(--teal-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin: 2px 4px 2px 0;
+    }
+    .bi-en { display: block; color: var(--text); }
+    .bi-zh {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.92em;
+      margin-top: 3px;
+    }
+    .bi-zh-only { display: block; color: var(--text); }
+    .eng-term {
+      font-weight: 700;
+      color: var(--indigo);
+      background: var(--indigo-light);
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    /* =========================================================
+       MCQ & TRUE/FALSE STYLING
+       ========================================================= */
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .q-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .q-stem {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .options-list {
+      display: grid;
+      gap: 8px;
+    }
+    .opt-btn {
+      text-align: left;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--indigo-border);
+      background: var(--indigo-light);
+    }
+    .opt-btn.correct {
+      background: var(--green-light);
+      border-color: var(--green-border);
+      color: var(--green);
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      background: var(--red-light);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+    .opt-letter {
+      font-weight: 800;
+      min-width: 22px;
+      color: var(--indigo);
+    }
+    .feedback-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+    .feedback-box.ok {
+      background: var(--green-light);
+      border-color: var(--green-border);
+    }
+    .feedback-box.bad {
+      background: var(--red-light);
+      border-color: var(--red-border);
+    }
+    .trap-alert {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-light);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+      font-size: 0.9rem;
+    }
+    .trap-title {
+      font-weight: 800;
+      color: var(--amber);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tf-btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .tf-btn {
+      flex: 1;
+      padding: 11px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tf-btn:hover { background: var(--surface-soft); }
+    .tf-btn.correct { background: var(--green-light); border-color: var(--green); color: var(--green); }
+    .tf-btn.wrong { background: var(--red-light); border-color: var(--red); color: var(--red); }
+
+    /* =========================================================
+       SPOT THE CONCEPT / FILL-IN-THE-BLANK
+       ========================================================= */
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .text-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-family: var(--font-sans);
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px var(--indigo-light); }
+    .hint-box {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--amber);
+      background: var(--amber-light);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      display: inline-block;
+    }
+
+    /* =========================================================
+       SPELLING & PRONUNCIATION LAB
+       ========================================================= */
+    .spelling-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .tile-answer-box {
+      min-height: 54px;
+      padding: 10px;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin: 12px 0;
+    }
+    .tile-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0;
+    }
+    .letter-tile {
+      min-width: 38px;
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--indigo-border);
+      background: var(--surface);
+      color: var(--indigo);
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--indigo-border);
+      transition: transform 0.1s, background 0.1s;
+    }
+    .letter-tile:hover { background: var(--indigo-light); transform: translateY(-1px); }
+    .letter-tile.placed {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+      box-shadow: none;
+    }
+    .diff-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .diff-char {
+      padding: 3px 7px;
+      border-radius: 5px;
+    }
+    .diff-ok { background: var(--green-light); color: var(--green); border: 1px solid var(--green-border); }
+    .diff-bad { background: var(--red-light); color: var(--red); border: 1px solid var(--red-border); }
+    .diff-miss { background: var(--amber-light); color: var(--amber); border: 1px dashed var(--amber); }
+
+    /* =========================================================
+       MOCK ESSAY STUDIO
+       ========================================================= */
+    .essay-textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .essay-textarea:focus { outline: none; border-color: var(--indigo); box-shadow: 0 0 0 3px var(--indigo-light); }
+    .model-outline {
+      margin-top: 14px;
+      padding: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .outline-sec { margin-bottom: 12px; }
+    .outline-sec h4 {
+      margin: 0 0 4px 0;
+      font-size: 0.9rem;
+      color: var(--indigo);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .rubric-list {
+      margin-top: 14px;
+      display: grid;
+      gap: 8px;
+    }
+    .rubric-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .rubric-item.checked {
+      background: var(--teal-light);
+      border-color: var(--teal-border);
+    }
+    .rubric-item input { margin-top: 4px; transform: scale(1.15); accent-color: var(--teal); }
+
+    /* =========================================================
+       MIXED ARENA & BAR CHART
+       ========================================================= */
+    .arena-setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 16px;
+      border: 1px solid var(--border);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--indigo);
+      transition: width 0.25s ease;
+    }
+    .chart-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+    }
+    .chart-label { width: 120px; font-weight: 700; flex-shrink: 0; }
+    .chart-track {
+      flex: 1;
+      height: 16px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .chart-bar { height: 100%; background: var(--teal); border-radius: 999px; }
+    .chart-val { width: 70px; text-align: right; font-weight: 700; color: var(--text-muted); }
+
+    /* =========================================================
+       MODALS (CUSTOM CONFIRM & GLOSSARY PEEK)
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .glossary-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .glossary-item:last-child { border-bottom: none; }
+
+    @media (max-width: 640px) {
+      .header-inner { padding: 10px 12px; }
+      .app-title { font-size: 0.98rem; }
+      .card { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       STICKY HEADER
+       ========================================================= -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="course-badge">PSYC1000B · Lectures 6–11</span>
+        <h1 class="app-title">Exam Mastery Studio</h1>
+      </div>
+      <div class="header-controls">
+        <div class="lang-toggle" role="group" aria-label="Language Mode">
+          <button class="lang-btn" id="lang-bi" onclick="setLang('bi')">EN + 廣東話</button>
+          <button class="lang-btn" id="lang-en" onclick="setLang('en')">English Only</button>
+          <button class="lang-btn" id="lang-zh" onclick="setLang('zh')">廣東話 Only</button>
+        </div>
+        <div class="mastery-pill" id="global-mastery-pill">0 Done · 0% Acc</div>
+        <button class="btn-reset-global" onclick="openConfirmModal()">Reset Progress</button>
+      </div>
+    </div>
+    <div class="top-nav-wrap">
+      <nav class="top-nav" id="top-nav"></nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN WORKSPACE
+       ========================================================= -->
+  <main class="main-container" id="app-main"></main>
+
+  <!-- =========================================================
+       CUSTOM RESET CONFIRMATION MODAL (NO window.confirm)
+       ========================================================= -->
+  <div class="modal-backdrop" id="confirm-modal">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-head">
+        <h3 style="margin:0;color:var(--red);">Reset All Saved Progress?</h3>
+        <button class="btn" onclick="closeConfirmModal()">✕</button>
+      </div>
+      <p style="margin-top:0;">This will clear all saved MCQ answers, True/False traps, Spot-the-Concept scores, Spelling history, Essay drafts, and Rubric checkmarks.</p>
+      <p style="color:var(--text-muted);font-size:0.9rem;">呢個操作會清除所有答題紀錄、串字錯題、Essay草稿同評分表，無法復原。</p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+        <button class="btn" onclick="closeConfirmModal()">Cancel 取消</button>
+        <button class="btn" style="background:var(--red);color:#fff;border-color:var(--red);" onclick="confirmResetProgress()">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       QUICK GLOSSARY PEEK MODAL
+       ========================================================= -->
+  <div class="modal-backdrop" id="glossary-modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="margin:0;color:var(--indigo);" id="glossary-modal-title">Lecture Glossary</h3>
+        <button class="btn" onclick="closeGlossaryModal()">✕ Close</button>
+      </div>
+      <div id="glossary-modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       PSYC1000B COMPLETE COURSE DATABASE (LECTURES 6–11 + INTEGRATIVE)
+       ===================================================================== */
+    const LECTURES = [
+      {
+        id: 'lec6',
+        shortTitle: 'Lec 6: Thinking & IQ',
+        titleEn: 'Lecture 6: Thinking, Language & Intelligence',
+        titleZh: '第 6 課：思維、語言與智力',
+        mcqs: [
+          {
+            id: 'l6_m1',
+            ref: 'Lec 6 · Concepts & Categorization',
+            qEn: 'When asked to picture a "bird", most people immediately think of a robin or sparrow rather than a penguin. Which theory best explains this mental average?',
+            qZh: '當叫人想像一隻「雀仔」時，大部分人會即刻諗起麻雀而唔係企鵝。邊個理論最解釋到呢個「心理典型」現象？',
+            opts: [
+              { en: 'Prototype theory', zh: '原型理論 (<span class="eng-term">Prototype theory</span>)' },
+              { en: 'Exemplar theory', zh: '範例理論 (<span class="eng-term">Exemplar theory</span>)' },
+              { en: 'Algorithmic categorization', zh: '演算法分類 (<span class="eng-term">Algorithmic categorization</span>)' },
+              { en: 'Functional fixedness', zh: '功能固著 (<span class="eng-term">Functional fixedness</span>)' }
+            ],
+            ans: 0,
+            expEn: 'Correct: Prototype theory holds that we categorize new items by comparing them to the single "best" or most average representation of a category (e.g., sparrow for bird). Why distractors fail: Exemplar theory compares against all stored specific memories of past instances, not one averaged prototype; algorithms are step-by-step rules; functional fixedness is a problem-solving obstacle.',
+            expZh: '點解啱：<span class="eng-term">Prototype theory</span> 認為我哋腦入面有一個類別嘅「最典型/平均代表」（例如麻雀代表雀仔）。點解其他錯：<span class="eng-term">Exemplar theory</span> 係同過去記低嘅每一個具體例子比較，唔係單一平均值；<span class="eng-term">Algorithm</span> 係解難步驟；<span class="eng-term">Functional fixedness</span> 係解難障礙。'
+          },
+          {
+            id: 'l6_m2',
+            ref: 'Lec 6 · Heuristics & Biases',
+            qEn: 'After watching dramatic news reports about a plane crash, Alex decides to drive 12 hours instead of flying, believing flying is more dangerous. Which heuristic is driving this judgment?',
+            qZh: '睇完誇張嘅空難新聞之後，Alex 決定揸 12 個鐘車都唔搭飛機，覺得搭飛機仲危險。佢受邊種啟發法影響？',
+            opts: [
+              { en: 'Representativeness heuristic', zh: '代表性啟發法 (<span class="eng-term">Representativeness heuristic</span>)' },
+              { en: 'Availability heuristic', zh: '可得性啟發法 (<span class="eng-term">Availability heuristic</span>)' },
+              { en: 'Mental set', zh: '心智定勢 (<span class="eng-term">Mental set</span>)' },
+              { en: 'Confirmation bias', zh: '確認偏誤 (<span class="eng-term">Confirmation bias</span>)' }
+            ],
+            ans: 1,
+            expEn: 'Correct: The availability heuristic judges likelihood based on how easily vivid examples come to mind. Vivid media coverage makes plane crashes mentally available. Why distractors fail: Representativeness judges probability by similarity to a stereotype; mental set is sticking to old problem-solving strategies; confirmation bias is seeking evidence that supports existing beliefs.',
+            expZh: '點解啱：<span class="eng-term">Availability heuristic</span> 係用「腦入面有幾容易諗起例子」嚟估計機率，空難新聞好震撼所以好易諗起。點解其他錯：<span class="eng-term">Representativeness</span> 係靠似唔似刻板印象去判斷；<span class="eng-term">Mental set</span> 係死守舊解難方法。'
+          },
+          {
+            id: 'l6_m3',
+            ref: 'Lec 6 · Language & Brain (Aphasia)',
+            qEn: 'A stroke patient speaks fluently with normal grammar and rhythm, yet their sentences make no sense ("The green clock jumped the singing banana") and they struggle to comprehend spoken questions. Which area is likely damaged?',
+            qZh: '一位中風病人講嘢好流暢、語調正常，但完全唔知佢講乜（「綠色時鐘跳咗唱歌香蕉」），而且聽唔明人哋問佢嘅問題。邊個腦區受損？',
+            opts: [
+              { en: 'Broca’s area (left frontal lobe)', zh: '布羅卡區 (<span class="eng-term">Broca’s area</span>)' },
+              { en: 'Wernicke’s area (left temporal lobe)', zh: '韋尼克區 (<span class="eng-term">Wernicke’s area</span>)' },
+              { en: 'Occipital cortex', zh: '枕葉皮層 (<span class="eng-term">Occipital cortex</span>)' },
+              { en: 'Cerebellum', zh: '小腦 (<span class="eng-term">Cerebellum</span>)' }
+            ],
+            ans: 1,
+            expEn: 'Correct: Wernicke’s aphasia produces fluent but meaningless speech ("word salad") and severe comprehension deficits. Why distractors fail: Broca’s aphasia causes effortful, halting, non-fluent speech while comprehension remains largely intact.',
+            expZh: '點解啱：<span class="eng-term">Wernicke’s aphasia</span> 嘅特徵係「講得流暢但無意義」加理解困難。點解其他錯：<span class="eng-term">Broca’s aphasia</span> 係「講嘢好辛苦、斷斷續續」，但聽得明人哋講乜。'
+          },
+          {
+            id: 'l6_m4',
+            ref: 'Lec 6 · Intelligence Testing & IQ',
+            qEn: 'Using the classic ratio IQ formula (IQ = MA / CA × 100), what is the IQ of an 8-year-old child who performs at the mental age of a 10-year-old?',
+            qZh: '用經典比率智商公式（IQ = MA / CA × 100），一個 8 歲小朋友嘅心智年齡（MA）係 10 歲，佢嘅 IQ 係幾多？',
+            opts: [
+              { en: '80', zh: '80' },
+              { en: '100', zh: '100' },
+              { en: '125', zh: '125' },
+              { en: '120', zh: '120' }
+            ],
+            ans: 2,
+            expEn: 'Correct: IQ = (10 / 8) × 100 = 1.25 × 100 = 125. Note that modern tests like the Wechsler scales use deviation IQ (mean = 100, SD = 15) instead of ratio IQ for adults. Why distractors fail: 80 reverses MA and CA; 100 means MA equals CA.',
+            expZh: '點解啱：(10 ÷ 8) × 100 = 125。記住現代韋氏量表 (<span class="eng-term">Wechsler</span>) 係用離差智商（平均 100，SD = 15），唔再用比率公式計大人。'
+          },
+          {
+            id: 'l6_m5',
+            ref: 'Lec 6 · Fluid vs. Crystallized Intelligence',
+            qEn: 'Which statement accurately contrasts Cattell’s fluid intelligence (Gf) and crystallized intelligence (Gc) across adulthood?',
+            qZh: '關於 Cattell 嘅流體智力 (<span class="eng-term">Fluid intelligence</span>) 同晶體智力 (<span class="eng-term">Crystallized intelligence</span>) 隨年齡嘅變化，邊句啱？',
+            opts: [
+              { en: 'Both decline sharply starting at age 25.', zh: '兩者都由 25 歲開始急跌。' },
+              { en: 'Fluid intelligence peaks in early adulthood and gradually declines, whereas crystallized intelligence remains stable or increases with age.', zh: '<span class="eng-term">Fluid intelligence</span> 喺成年早期見頂後慢慢跌，而 <span class="eng-term">Crystallized intelligence</span> 會保持穩定甚至上升。' },
+              { en: 'Crystallized intelligence is the ability to solve novel abstract puzzles without prior knowledge.', zh: '<span class="eng-term">Crystallized intelligence</span> 係指唔靠舊知識去解全新抽象題目嘅能力。' },
+              { en: 'Fluid intelligence is measured primarily by vocabulary and general knowledge tests.', zh: '<span class="eng-term">Fluid intelligence</span> 主要靠詞彙同常識測驗去量度。' }
+            ],
+            ans: 1,
+            expEn: 'Correct: Fluid intelligence (novel reasoning, processing speed) peaks in young adulthood and slowly declines; crystallized intelligence (accumulated vocabulary, facts, expertise) stays stable or grows across life. Why distractors fail: C and D swap the definitions of fluid and crystallized intelligence.',
+            expZh: '點解啱：<span class="eng-term">Fluid</span> 係即場解新題、邏輯速度，年紀大會慢慢跌；<span class="eng-term">Crystallized</span> 係累積知識同詞彙，越老越豐富或保持穩定。'
+          }
+        ],
+        tf: [
+          {
+            id: 'l6_tf1',
+            ref: 'Lec 6 · Language & Aphasia',
+            stmtEn: 'Patients with Broca’s aphasia speak effortlessly and rapidly, but their speech is completely meaningless.',
+            stmtZh: '患有 <span class="eng-term">Broca’s aphasia</span> 嘅病人講嘢好流暢好快，但內容完全無意義。',
+            ans: false,
+            trapEn: 'EXAM TRAP: That describes Wernicke’s aphasia! Broca’s aphasia = "Broken" speech (halting, effortful, telegraphic), with comprehension mostly intact.',
+            trapZh: '考試伏位：呢個係 <span class="eng-term">Wernicke’s aphasia</span> 嘅特徵！記口訣：<span class="eng-term">Broca = Broken</span>（講嘢斷斷續續好辛苦，但聽得明）。'
+          },
+          {
+            id: 'l6_tf2',
+            ref: 'Lec 6 · Psychometrics',
+            stmtEn: 'If an IQ test gives the exact same score every time you take it, it is guaranteed to be both reliable and valid.',
+            stmtZh: '如果一個智商測驗每次考都得出完全一樣嘅分數，就一定同時具備信度 (<span class="eng-term">Reliability</span>) 同效度 (<span class="eng-term">Validity</span>)。',
+            ans: false,
+            trapEn: 'EXAM TRAP: Consistency only proves Reliability, NOT Validity! Measuring someone’s head circumference with a tape measure is highly reliable, but it is NOT a valid measure of intelligence.',
+            trapZh: '考試伏位：次次一樣只係代表有 <span class="eng-term">Reliability</span>（穩定），唔代表有 <span class="eng-term">Validity</span>（準確量度到智力）。好似用軟尺量頭圍好準，但唔代表頭大就聰明！'
+          },
+          {
+            id: 'l6_tf3',
+            ref: 'Lec 6 · Language Units',
+            stmtEn: 'In English, the word "unbreakable" contains three morphemes ("un-", "break", "-able").',
+            stmtZh: '英文 "unbreakable" 呢個字包含三個語素 (<span class="eng-term">morphemes</span>)："un-"、"break"、"-able"。',
+            ans: true,
+            trapEn: 'CORRECT: Morphemes are the smallest units of MEANING (including prefixes and suffixes). Don’t confuse them with phonemes, which are the smallest units of SOUND.',
+            trapZh: '啱！<span class="eng-term">Morpheme</span> 係最細嘅「意義單位」（包字頭字尾）；咪同 <span class="eng-term">Phoneme</span>（最細「語音單位」）撈亂。'
+          },
+          {
+            id: 'l6_tf4',
+            ref: 'Lec 6 · Flynn Effect',
+            stmtEn: 'The Flynn Effect refers to the steady rise in average raw IQ test scores across generations over the past century.',
+            stmtZh: '<span class="eng-term">Flynn Effect</span> 係指過去一百年嚟，平均原始 IQ 分數隨世代穩步上升嘅現象。',
+            ans: true,
+            trapEn: 'CORRECT: Because raw scores rise ~3 points per decade (due to better nutrition, schooling, visual media), IQ tests must be periodically renormed so the mean stays at 100.',
+            trapZh: '啱！因為營養、教育改善，每一代人原始分都升，所以 IQ 測驗要定期重新校準 (<span class="eng-term">renorm</span>) 去保持平均分係 100。'
+          }
+        ],
+        spot: [
+          {
+            id: 'l6_s1',
+            ref: 'Lec 6 · Problem Solving Obstacles',
+            promptEn: 'In Duncker’s candle problem, participants fail to realize that the cardboard box holding the thumbtacks can be emptied and used as a candle shelf. Name this cognitive obstacle.',
+            promptZh: '喺 Duncker 嘅蠟燭實驗入面，參加者諗唔到可以倒出圖釘，將個紙盒當成蠟燭架用。呢個思維障礙叫咩名？',
+            answer: 'Functional fixedness',
+            aliases: ['functional fixedness'],
+            expEn: 'Functional fixedness is the tendency to perceive an object only in terms of its typical or customary function.',
+            expZh: '<span class="eng-term">Functional fixedness</span>（功能固著）係指只係見到物件平時嘅用途，諗唔到佢嘅新用法。'
+          },
+          {
+            id: 'l6_s2',
+            ref: 'Lec 6 · Heuristics',
+            promptEn: 'Linda is quiet, loves poetry, and wears glasses. People judge she is more likely to be a librarian than a salesperson, ignoring that salespeople vastly outnumber librarians. Name this heuristic.',
+            promptZh: 'Linda 好文靜、鍾意詩歌又戴眼鏡，大家覺得佢似圖書館管理員多過售貨員，但忽略咗售貨員人數多好多。呢個叫咩啟發法？',
+            answer: 'Representativeness heuristic',
+            aliases: ['representativeness heuristic', 'representativeness'],
+            expEn: 'Representativeness heuristic estimates probability based on how closely someone matches a prototype/stereotype, often causing base-rate neglect.',
+            expZh: '<span class="eng-term">Representativeness heuristic</span> 靠「似唔似某類人嘅刻板印象」去估機率，結果忽略咗基礎比率 (<span class="eng-term">base rate</span>)。'
+          },
+          {
+            id: 'l6_s3',
+            ref: 'Lec 6 · Theories of Intelligence',
+            promptEn: 'Charles Spearman observed that students who score high in math also tend to score high in verbal and spatial tasks, proposing a single underlying general intelligence factor. What is this factor called?',
+            promptZh: 'Spearman 發現數學高分嘅學生通常語文同空間能力都高分，於是提出一個單一嘅「一般智力因素」。呢個因素叫咩？',
+            answer: 'g factor',
+            aliases: ['g factor', 'general intelligence', 'g', 'spearman g', 'spearmans g'],
+            expEn: 'Spearman’s g (general intelligence factor) accounts for positive correlations across diverse cognitive tests.',
+            expZh: 'Spearman 嘅 <span class="eng-term">g factor</span>（一般智力）解釋到點解唔同認知測驗嘅分數會呈正相關。'
+          },
+          {
+            id: 'l6_s4',
+            ref: 'Lec 6 · Sternberg’s Triarchic Theory',
+            promptEn: 'Sternberg’s Triarchic Theory divides intelligence into Analytical, Creative, and a third type often called "street smarts" (adapting to everyday environments). Name this third type.',
+            promptZh: 'Sternberg 嘅三元智力理論包括分析、創意，同埋第三種俗稱「街頭智慧」（適應日常生活環境）嘅智力。第三種叫咩？',
+            answer: 'Practical intelligence',
+            aliases: ['practical intelligence', 'practical'],
+            expEn: 'Practical intelligence involves applying knowledge to real-world contexts and adapting to everyday challenges.',
+            expZh: '<span class="eng-term">Practical intelligence</span>（實用智力）係指將知識應用喺現實生活同解決日常問題嘅能力。'
+          }
+        ],
+        spelling: [
+          { word: 'heuristics', defEn: 'Mental shortcuts or rules of thumb for fast problem-solving and judgment.', defZh: '啟發法：快速解難同判斷嘅心理捷徑。' },
+          { word: 'prototype', defEn: 'The single best or most average representation of a category.', defZh: '原型：某個類別入面最典型、最平均嘅代表。' },
+          { word: 'exemplar', defEn: 'A specific remembered instance of a category used for comparison.', defZh: '範例：記憶入面某個類別嘅具體例子。' },
+          { word: 'morpheme', defEn: 'The smallest unit of meaning in a language (e.g., "un-", "cat", "-s").', defZh: '語素：語言入面最細嘅意義單位。' },
+          { word: 'phoneme', defEn: 'The smallest unit of sound that distinguishes words in a language.', defZh: '音素：語言入面最細嘅語音單位。' },
+          { word: 'aphasia', defEn: 'Impairment of language production or comprehension due to brain damage.', defZh: '失語症：因腦部受損引致嘅語言表達或理解障礙。' },
+          { word: 'crystallized', defEn: 'Accumulated knowledge, vocabulary, and skills gained through experience.', defZh: '晶體（智力）：隨經驗累積嘅知識、詞彙同技能。' },
+          { word: 'algorithm', defEn: 'A step-by-step procedure that guarantees a correct solution if followed.', defZh: '演算法：只要跟足步驟就一定搵到答案嘅解難程序。' },
+          { word: 'validity', defEn: 'The extent to which a test actually measures what it claims to measure.', defZh: '效度：測驗係咪真係量度到佢聲稱要量度嘅嘢。' },
+          { word: 'reliability', defEn: 'The consistency and repeatability of a test’s scores over time.', defZh: '信度：測驗分數嘅穩定性同可重複性。' }
+        ],
+        essay: {
+          id: 'essay_l6',
+          titleEn: 'Lec 6 Essay: Heuristics vs. Algorithms & Theories of Intelligence',
+          titleZh: '第 6 課論文：啟發法 vs 演算法 及 智力理論比較',
+          promptEn: 'Compare and contrast algorithms and heuristics in human decision-making (giving examples of two specific biases). Then, evaluate whether intelligence is best viewed as a single general factor (Spearman’s g) or multiple distinct abilities (Gardner / Sternberg).',
+          promptZh: '比較演算法 (<span class="eng-term">Algorithms</span>) 同啟發法 (<span class="eng-term">Heuristics</span>) 喺決策上嘅優缺點（舉出兩個具體偏誤例子）。然後評估智力應該被視為單一一般因素 (<span class="eng-term">Spearman’s g</span>) 定係多元獨立能力 (<span class="eng-term">Gardner / Sternberg</span>)。',
+          thesisEn: 'Human cognition trades off accuracy for speed via heuristics, and while a general factor (g) predicts academic performance well, broader models (Cattell, Sternberg, Gardner) capture real-world adaptability.',
+          thesisZh: '人類思維用 <span class="eng-term">Heuristics</span> 換取速度但易有偏誤；而智力方面，雖然 <span class="eng-term">g factor</span> 預測學業好準，但多元理論更能反映現實適應力。',
+          bodyEn: [
+            '1. Algorithms vs. Heuristics: Algorithms guarantee accuracy but are slow; heuristics are fast mental shortcuts but prone to Availability Heuristic (vivid plane crash) and Representativeness Heuristic (base-rate neglect).',
+            '2. Spearman’s g: Supported by positive manifold (correlations across IQ subtests) and strong predictive validity for school/job outcomes.',
+            '3. Multiple Abilities: Cattell splits g into Fluid (Gf) vs. Crystallized (Gc); Sternberg adds Creative & Practical intelligence; Gardner proposes 8 intelligences (including musical, interpersonal).'
+          ],
+          bodyZh: [
+            '1. 演算法 vs 啟發法：演算法準但慢；啟發法快但易中伏，例如 <span class="eng-term">Availability</span>（空難新聞）同 <span class="eng-term">Representativeness</span>（刻板印象忽略基礎比率）。',
+            '2. Spearman’s g：有大量數據支持唔同測驗正相關，預測學業表現好準。',
+            '3. 多元理論：Cattell 分流體同晶體智力；Sternberg 加入創意同實用智力；Gardner 提出八大智能。'
+          ],
+          evalEn: 'Evaluation: Gardner’s theory lacks strong psychometric validity (some "intelligences" look like talents), whereas hierarchical models combining g at the top with fluid/crystallized and practical skills offer the strongest synthesis.',
+          evalZh: '評價：Gardner 理論欠缺嚴格心理測量效度（部分似天賦多過智力），現代主流傾向階層模型，結合 <span class="eng-term">g</span> 同流體/晶體/實用能力。',
+          keyTerms: ['Algorithm', 'Availability Heuristic', 'Representativeness Heuristic', 'Spearman’s g', 'Fluid vs. Crystallized', 'Triarchic Theory', 'Validity'],
+          refs: ['Lec 6 · Problem Solving & Heuristics', 'Lec 6 · Intelligence Theories'],
+          rubric: [
+            'Clearly defines and contrasts algorithms vs. heuristics (speed vs. accuracy trade-off).',
+            'Accurately explains two specific heuristics/biases with concrete examples.',
+            'Explains Spearman’s g and why positive test correlations support it.',
+            'Contrasts g with at least two alternative models (Cattell, Sternberg, or Gardner).',
+            'Provides a balanced evaluation referencing psychometric validity/reliability.'
+          ]
+        }
+      },
+
+      {
+        id: 'lec7',
+        shortTitle: 'Lec 7: Learning',
+        titleEn: 'Lecture 7: Learning (Classical, Operant & Observational)',
+        titleZh: '第 7 課：學習（古典制約、操作制約與觀察學習）',
+        mcqs: [
+          {
+            id: 'l7_m1',
+            ref: 'Lec 7 · Classical Conditioning',
+            qEn: 'Every time Mia’s phone plays a specific chime right before she receives a stressful email from her boss, her heart races. Soon, just hearing the chime makes her heart race. What is the chime now?',
+            qZh: '每次 Mia 部電話響起特定提示音之後，佢就會收到老闆封好大壓力嘅電郵，令佢心跳加速。好快，淨係聽到個提示音佢就心跳加速。而家個提示音係咩？',
+            opts: [
+              { en: 'Unconditioned Stimulus (US)', zh: '無條件刺激 (<span class="eng-term">US</span>)' },
+              { en: 'Conditioned Stimulus (CS)', zh: '條件刺激 (<span class="eng-term">CS</span>)' },
+              { en: 'Conditioned Response (CR)', zh: '條件反應 (<span class="eng-term">CR</span>)' },
+              { en: 'Negative Reinforcer', zh: '負強化物 (<span class="eng-term">Negative Reinforcer</span>)' }
+            ],
+            ans: 1,
+            expEn: 'Correct: The chime started as a Neutral Stimulus (NS), was paired with the stressful email (US), and became a Conditioned Stimulus (CS) triggering the racing heart (CR). Why distractors fail: The stressful email is the US; the racing heart to the chime is the CR.',
+            expZh: '點解啱：提示音原本係中性刺激 (<span class="eng-term">NS</span>)，配對壓力電郵 (<span class="eng-term">US</span>) 後變成條件刺激 (<span class="eng-term">CS</span>)，引發心跳加速 (<span class="eng-term">CR</span>)。'
+          },
+          {
+            id: 'l7_m2',
+            ref: 'Lec 7 · Operant Conditioning Matrix',
+            qEn: 'Your car plays an annoying beeping sound until you buckle your seatbelt. You buckle up to stop the beeping, and you now buckle up faster every day. This is an example of:',
+            qZh: '架車不斷發出煩人嘅「咇咇」聲，直到你扣好安全帶先停。之後你每日上車都快手扣安全帶。呢個係屬於：',
+            opts: [
+              { en: 'Positive reinforcement', zh: '正強化 (<span class="eng-term">Positive reinforcement</span>)' },
+              { en: 'Negative reinforcement', zh: '負強化 (<span class="eng-term">Negative reinforcement</span>)' },
+              { en: 'Positive punishment', zh: '正懲罰 (<span class="eng-term">Positive punishment</span>)' },
+              { en: 'Negative punishment', zh: '負懲罰 (<span class="eng-term">Negative punishment</span>)' }
+            ],
+            ans: 1,
+            expEn: 'Correct: Negative = removing something (the annoying beep); Reinforcement = behavior increases (buckling up faster). Why distractors fail: Punishment always DECREASES behavior; positive reinforcement ADDS a pleasant stimulus.',
+            expZh: '點解啱：<span class="eng-term">Negative</span> = 拎走啲嘢（停咗煩人咇咇聲）；<span class="eng-term">Reinforcement</span> = 行為增加（越扣越快）。記住：負強化唔係懲罰！'
+          },
+          {
+            id: 'l7_m3',
+            ref: 'Lec 7 · Reinforcement Schedules',
+            qEn: 'Which reinforcement schedule produces a high, steady rate of responding and is the MOST resistant to extinction (as seen in slot machines)?',
+            qZh: '邊種強化時制會產生高而穩定嘅反應率，而且最難消退 (<span class="eng-term">resistant to extinction</span>)，就好似老虎機咁？',
+            opts: [
+              { en: 'Fixed-Ratio (FR)', zh: '固定比率 (<span class="eng-term">FR</span>)' },
+              { en: 'Variable-Ratio (VR)', zh: '變動比率 (<span class="eng-term">VR</span>)' },
+              { en: 'Fixed-Interval (FI)', zh: '固定時距 (<span class="eng-term">FI</span>)' },
+              { en: 'Variable-Interval (VI)', zh: '變動時距 (<span class="eng-term">VI</span>)' }
+            ],
+            ans: 1,
+            expEn: 'Correct: Variable-Ratio (VR) delivers reinforcement after an unpredictable number of responses, creating high response rates and maximum resistance to extinction. Why distractors fail: FI creates a "scalloped" pattern (pause after reward); FR has a brief post-reinforcement pause.',
+            expZh: '點解啱：<span class="eng-term">Variable-Ratio (VR)</span> 唔知要撳幾多次先中獎，所以反應率最高亦最難戒（最難消退）。<span class="eng-term">FI</span> 會出現扇貝形（拎完獎會偷懶）。'
+          },
+          {
+            id: 'l7_m4',
+            ref: 'Lec 7 · Rescorla-Wagner Model',
+            qEn: 'According to the Rescorla-Wagner model, classical conditioning depends most critically on:',
+            qZh: '根據 <span class="eng-term">Rescorla-Wagner</span> 模型，古典制約最關鍵係取決於咩？',
+            opts: [
+              { en: 'Simple temporal contiguity alone (CS and US happening close in time)', zh: '單純時間接近 (<span class="eng-term">contiguity</span>)' },
+              { en: 'Contingency / predictive value (how reliably the CS predicts the US)', zh: '關聯性/預測力 (<span class="eng-term">contingency</span>：CS 有幾可靠預測到 US)' },
+              { en: 'Whether the organism receives a primary reinforcer', zh: '有機體有冇收到初級強化物' },
+              { en: 'Observing a model perform the behavior first', zh: '先觀察榜樣示範行為' }
+            ],
+            ans: 1,
+            expEn: 'Correct: Rescorla showed that contingency (predictive value / prediction error) matters more than mere pairing frequency. If the US occurs just as often without the CS, conditioning fails. Why distractors fail: Pavlov emphasized contiguity, which Rescorla-Wagner updated with cognitive prediction.',
+            expZh: '點解啱：Rescorla 證明 <span class="eng-term">contingency</span>（CS 係咪真係預測到 US）先係關鍵，唔係淨係時間貼近就得。'
+          },
+          {
+            id: 'l7_m5',
+            ref: 'Lec 7 · Observational Learning',
+            qEn: 'In Bandura’s Bobo Doll experiment, children who watched an adult model get rewarded for hitting the doll were more likely to imitate the aggression. This illustrates:',
+            qZh: '喺 Bandura 嘅 Bobo 公仔實驗中，小朋友見到大人打公仔之後有獎賞，佢哋更傾向模仿打公仔。呢個說明咗：',
+            opts: [
+              { en: 'Vicarious reinforcement', zh: '替代強化 (<span class="eng-term">Vicarious reinforcement</span>)' },
+              { en: 'Stimulus discrimination', zh: '刺激辨別 (<span class="eng-term">Stimulus discrimination</span>)' },
+              { en: 'Spontaneous recovery', zh: '自發恢復 (<span class="eng-term">Spontaneous recovery</span>)' },
+              { en: 'Shaping by successive approximations', zh: '逐步塑造 (<span class="eng-term">Shaping</span>)' }
+            ],
+            ans: 0,
+            expEn: 'Correct: Vicarious reinforcement occurs when observing someone else being rewarded increases the observer’s likelihood of performing that behavior. Why distractors fail: Discrimination and spontaneous recovery are classical/operant phenomena; shaping requires direct reinforcement of the learner.',
+            expZh: '點解啱：<span class="eng-term">Vicarious reinforcement</span>（替代強化）係見到人哋做完有獎，自己都跟住做，唔使自己親身試過先學到。'
+          }
+        ],
+        tf: [
+          {
+            id: 'l7_tf1',
+            ref: 'Lec 7 · Operant Conditioning',
+            stmtEn: 'Negative reinforcement and punishment are essentially the same thing because both involve unpleasant stimuli.',
+            stmtZh: '負強化 (<span class="eng-term">Negative reinforcement</span>) 同懲罰 (<span class="eng-term">Punishment</span>) 本質上係一樣，因為兩者都涉及令人唔舒服嘅刺激。',
+            ans: false,
+            trapEn: 'EXAM TRAP (#1 Classic Psych Trap!): Reinforcement ALWAYS increases behavior; Punishment ALWAYS decreases behavior. Negative reinforcement INCREASES behavior by removing something unpleasant.',
+            trapZh: '考試頭號大伏位！<span class="eng-term">Reinforcement</span> 永遠令行為「增加」；<span class="eng-term">Punishment</span> 永遠令行為「減少」。負強化係拎走討厭嘢去令行為增加！'
+          },
+          {
+            id: 'l7_tf2',
+            ref: 'Lec 7 · Extinction & Spontaneous Recovery',
+            stmtEn: 'Once a classically conditioned response (CR) is extinguished, the original CS-US association is permanently erased from memory.',
+            stmtZh: '一旦古典制約反應 (<span class="eng-term">CR</span>) 消退 (<span class="eng-term">extinguished</span>) 咗，原本嘅 CS-US 聯結就會喺記憶中永久刪除。',
+            ans: false,
+            trapEn: 'EXAM TRAP: Extinction is new inhibitory learning, NOT erasure! That is why Spontaneous Recovery occurs—after a rest period, the CR can suddenly reappear when the CS is presented again.',
+            trapZh: '考試伏位：<span class="eng-term">Extinction</span> 唔係刪除記憶，只係學咗新嘅抑制！所以過一排會出現 <span class="eng-term">Spontaneous Recovery</span>（自發恢復）。'
+          },
+          {
+            id: 'l7_tf3',
+            ref: 'Lec 7 · Operant Conditioning',
+            stmtEn: 'Taking away a teenager’s smartphone for breaking curfew so they stop coming home late is an example of negative punishment.',
+            stmtZh: '因為青少年夜歸而沒收佢部電話，令佢唔再遲返屋企，係屬於負懲罰 (<span class="eng-term">Negative punishment</span>)。',
+            ans: true,
+            trapEn: 'CORRECT: Negative = removing a desired stimulus (phone); Punishment = decreasing the target behavior (coming home late).',
+            trapZh: '啱！<span class="eng-term">Negative</span> = 拎走想要嘅嘢（沒收電話）；<span class="eng-term">Punishment</span> = 減少夜歸行為。'
+          },
+          {
+            id: 'l7_tf4',
+            ref: 'Lec 7 · Biological Constraints',
+            stmtEn: 'Conditioned taste aversion (Garcia effect) demonstrates that any neutral stimulus can be paired equally easily with any unconditioned stimulus.',
+            stmtZh: '味覺厭惡制約 (<span class="eng-term">Garcia effect</span>) 證明任何中性刺激都可以同樣容易咁同任何無條件刺激配對。',
+            ans: false,
+            trapEn: 'EXAM TRAP: The Garcia effect proves the OPPOSITE—biological preparedness! Organisms easily associate taste with nausea (even hours later), but NOT lights/sounds with nausea.',
+            trapZh: '考試伏位：啱啱相反！<span class="eng-term">Garcia effect</span> 證明生物準備性 (<span class="eng-term">biological preparedness</span>)——動物極易將「味道」同「作嘔」聯結，但好難將「聲音」同「作嘔」聯結。'
+          }
+        ],
+        spot: [
+          {
+            id: 'l7_s1',
+            ref: 'Lec 7 · Classical Conditioning (Little Albert)',
+            promptEn: 'After Little Albert was conditioned to fear a white rat, he also began crying at the sight of a white rabbit, a fur coat, and a Santa beard. Name this phenomenon.',
+            promptZh: 'Little Albert 被制約驚白老鼠之後，連見到白兔、毛毛大衣同聖誕老人鬍鬚都喊。呢個現象叫咩？',
+            answer: 'Stimulus generalization',
+            aliases: ['stimulus generalization', 'generalization'],
+            expEn: 'Stimulus generalization occurs when stimuli similar to the original CS also elicit the conditioned response.',
+            expZh: '<span class="eng-term">Stimulus generalization</span>（刺激類化）係指同原本 CS 相似嘅刺激都會引發同樣嘅條件反應。'
+          },
+          {
+            id: 'l7_s2',
+            ref: 'Lec 7 · Operant Conditioning',
+            promptEn: 'A dog trainer rewards a puppy first for looking at a hoop, then for walking near it, and finally only for jumping through it. Name this technique of reinforcing successive approximations.',
+            promptZh: '訓犬師先獎賞隻狗望住個圈，再獎佢行近個圈，最後只獎佢跳過個圈。呢種逐步逼近目標行為嘅技巧叫咩？',
+            answer: 'Shaping',
+            aliases: ['shaping', 'successive approximations'],
+            expEn: 'Shaping reinforces gradual steps (successive approximations) toward a complex target behavior.',
+            expZh: '<span class="eng-term">Shaping</span>（塑造）透過獎賞一步步接近目標嘅行為，教識動物或人做複雜動作。'
+          },
+          {
+            id: 'l7_s3',
+            ref: 'Lec 7 · Reinforcement Schedules',
+            promptEn: 'A professor gives pop quizzes at unpredictable times during the semester, keeping students studying steadily every week. Which reinforcement schedule is this?',
+            promptZh: '教授喺學期入面唔定時突擊小測，令學生每個禮拜都穩定溫書。呢個係邊種強化時制？',
+            answer: 'Variable-interval',
+            aliases: ['variable-interval', 'variable interval', 'vi', 'variable interval schedule'],
+            expEn: 'Variable-Interval (VI) reinforces the first response after unpredictable time intervals, producing steady, moderate responding.',
+            expZh: '<span class="eng-term">Variable-Interval (VI)</span> 係按「唔固定嘅時間間隔」給予強化，令行為保持穩定。'
+          },
+          {
+            id: 'l7_s4',
+            ref: 'Lec 7 · Thorndike’s Law',
+            promptEn: 'Thorndike placed hungry cats in puzzle boxes and proposed that behaviors followed by satisfying consequences become more likely, while those followed by unpleasant consequences become less likely. Name this law.',
+            promptZh: 'Thorndike 將肚餓嘅貓放入謎箱，提出「帶嚟滿意結果嘅行為會更常出現，唔滿意就會減少」。呢條定律叫咩？',
+            answer: 'Law of Effect',
+            aliases: ['law of effect', 'thorndikes law of effect'],
+            expEn: 'Thorndike’s Law of Effect laid the foundation for B.F. Skinner’s operant conditioning.',
+            expZh: 'Thorndike 嘅 <span class="eng-term">Law of Effect</span>（效果律）係 Skinner 操作制約理論嘅基礎。'
+          }
+        ],
+        spelling: [
+          { word: 'conditioning', defEn: 'Learning associations between stimuli or between behaviors and consequences.', defZh: '制約：學習刺激之間或行為與結果之間嘅聯結。' },
+          { word: 'extinction', defEn: 'Weakening of a conditioned response when the CS is no longer paired with the US (or reinforcement stops).', defZh: '消退：當唔再配對或唔再有強化時，制約反應逐漸減弱。' },
+          { word: 'reinforcement', defEn: 'Any consequence that increases the likelihood of a behavior.', defZh: '強化：任何令行為出現機率增加嘅後果。' },
+          { word: 'punishment', defEn: 'Any consequence that decreases the likelihood of a behavior.', defZh: '懲罰：任何令行為出現機率減少嘅後果。' },
+          { word: 'generalization', defEn: 'Responding similarly to stimuli that resemble the original conditioned stimulus.', defZh: '類化：對同原條件刺激相似嘅刺激作出相同反應。' },
+          { word: 'discrimination', defEn: 'Learned ability to distinguish between a CS and other irrelevant stimuli.', defZh: '辨別：學識分辨條件刺激同其他無關刺激。' },
+          { word: 'contingency', defEn: 'The predictive relationship between a CS and US in the Rescorla-Wagner model.', defZh: '關聯性/預測關係：CS 預測 US 出現嘅可靠程度。' },
+          { word: 'habituation', defEn: 'Decreased responsiveness to a repeated, harmless stimulus over time.', defZh: '習慣化：對重複出現嘅無害刺激反應逐漸減弱。' },
+          { word: 'observational', defEn: 'Learning by watching and imitating the behavior of others (Bandura).', defZh: '觀察（學習）：透過觀察同模仿他人行為而學習。' },
+          { word: 'spontaneous', defEn: 'As in spontaneous recovery: reappearance of an extinguished CR after a rest period.', defZh: '自發（恢復）：休息一段時間後，消退咗嘅反應再次出現。' }
+        ],
+        essay: {
+          id: 'essay_l7',
+          titleEn: 'Lec 7 Essay: Classical vs. Operant Conditioning in Phobias & Habits',
+          titleZh: '第 7 課論文：古典制約 vs 操作制約如何解釋恐懼症同習慣',
+          promptEn: 'Explain how classical conditioning and operant conditioning work together (two-process theory) to create and maintain a specific phobia (e.g., fear of dogs). Include CS/US/CR, generalization, and negative reinforcement.',
+          promptZh: '解釋古典制約 (<span class="eng-term">Classical conditioning</span>) 同操作制約 (<span class="eng-term">Operant conditioning</span>) 點樣合作（雙過程理論）去形成同維持恐懼症（例如驚狗）。必須包括 CS/US/CR、類化同負強化。',
+          thesisEn: 'Phobias are typically acquired through classical conditioning (associating a neutral stimulus with trauma) and maintained long-term through operant conditioning via negative reinforcement (avoidance).',
+          thesisZh: '恐懼症通常由古典制約「形成」（中性刺激配對創傷），再由操作制約嘅負強化「維持」（逃避行為令焦慮減少）。',
+          bodyEn: [
+            '1. Acquisition (Classical): A dog (NS) bites a child (pain = US, fear = UR). The dog becomes a CS triggering fear (CR). Stimulus generalization spreads fear to all dogs.',
+            '2. Maintenance (Operant): Crossing the street to avoid a dog immediately reduces anxiety. Removing anxiety = Negative Reinforcement, which strengthens avoidance and prevents extinction.',
+            '3. Treatment & Observational Factor: Exposure therapy promotes extinction; Bandura’s observational learning also shows children can acquire phobias vicariously by watching fearful parents.'
+          ],
+          bodyZh: [
+            '1. 形成（古典制約）：狗 (NS) 咬人（痛 = US，驚 = UR）→ 狗變成 CS 引發驚 (CR)，再透過 <span class="eng-term">Stimulus generalization</span> 擴散到驚所有狗。',
+            '2. 維持（操作制約）：行去對面馬路避開隻狗，焦慮即刻減少（拎走唔舒服 = <span class="eng-term">Negative reinforcement</span>），令逃避行為越嚟越強，阻止咗消退。',
+            '3. 治療同觀察學習：暴露療法促成 <span class="eng-term">Extinction</span>；另外 Bandura 指出小朋友都可以透過觀察父母驚狗而學識驚。'
+          ],
+          evalEn: 'Evaluation: Pure conditioning overlooks biological preparedness (we fear snakes/dogs more easily than flowers) and cognitive appraisals, which modern CBT integrates.',
+          evalZh: '評價：純行為論忽略咗生物準備性（人易驚蛇同狗多過驚花）同認知評估，現代認知行為治療結合咗呢啲因素。',
+          keyTerms: ['Classical Conditioning', 'US / CS / CR', 'Stimulus Generalization', 'Negative Reinforcement', 'Extinction', 'Observational Learning'],
+          refs: ['Lec 7 · Classical Conditioning', 'Lec 7 · Operant Conditioning', 'Lec 7 · Observational Learning'],
+          rubric: [
+            'Correctly maps NS, US, UR, CS, and CR in the phobia acquisition example.',
+            'Includes stimulus generalization (fear spreading to similar stimuli).',
+            'Accurately explains avoidance as Negative Reinforcement (removing anxiety increases avoidance).',
+            'Explains why avoidance prevents extinction of the conditioned fear.',
+            'Evaluates limitations (e.g., biological preparedness or Bandura’s observational learning).'
+          ]
+        }
+      },
+
+      {
+        id: 'lec8',
+        shortTitle: 'Lec 8: Personality',
+        titleEn: 'Lecture 8: Personality Theories, Traits & Culture',
+        titleZh: '第 8 課：人格理論、特質與文化',
+        mcqs: [
+          {
+            id: 'l8_m1',
+            ref: 'Lec 8 · Freud’s Defense Mechanisms',
+            qEn: 'After getting yelled at by his boss at work, Ken comes home and snaps angrily at his younger brother for a tiny mistake. Which Freudian defense mechanism is this?',
+            qZh: 'Ken 喺公司俾老闆鬧完之後，返到屋企因為細佬少少錯就發佢脾氣。呢個係 Freud 邊種防衛機制？',
+            opts: [
+              { en: 'Projection', zh: '投射 (<span class="eng-term">Projection</span>)' },
+              { en: 'Displacement', zh: '轉移 (<span class="eng-term">Displacement</span>)' },
+              { en: 'Sublimation', zh: '昇華 (<span class="eng-term">Sublimation</span>)' },
+              { en: 'Reaction formation', zh: '反向形成 (<span class="eng-term">Reaction formation</span>)' }
+            ],
+            ans: 1,
+            expEn: 'Correct: Displacement redirects unacceptable impulses (anger at the boss) toward a safer, less threatening target (younger brother). Why distractors fail: Projection attributes one’s own unacceptable feelings to others; sublimation channels impulses into socially valued activities (e.g., boxing, art); reaction formation expresses the exact opposite emotion.',
+            expZh: '點解啱：<span class="eng-term">Displacement</span>（轉移）係將對權威嘅怒氣發洩喺較安全嘅對象身上。點解其他錯：<span class="eng-term">Projection</span> 係屈人哋有自己嘅念頭；<span class="eng-term">Sublimation</span> 係化為社會認可嘅正面活動。'
+          },
+          {
+            id: 'l8_m2',
+            ref: 'Lec 8 · Big Five (OCEAN)',
+            qEn: 'In the Big Five (OCEAN) model, a student who is highly organized, disciplined, punctual, and always submits assignments early scores high on:',
+            qZh: '喺大五人格 (<span class="eng-term">Big Five OCEAN</span>) 模型中，一個好有條理、自律、準時、永遠提早交功課嘅學生，喺邊個維度高分？',
+            opts: [
+              { en: 'Openness to Experience', zh: '經驗開放性 (<span class="eng-term">Openness</span>)' },
+              { en: 'Conscientiousness', zh: '盡責性 (<span class="eng-term">Conscientiousness</span>)' },
+              { en: 'Agreeableness', zh: '親和性 (<span class="eng-term">Agreeableness</span>)' },
+              { en: 'Extraversion', zh: '外向性 (<span class="eng-term">Extraversion</span>)' }
+            ],
+            ans: 1,
+            expEn: 'Correct: Conscientiousness reflects self-discipline, organization, dependability, and goal-directedness (e.g., Andy Lau’s disciplined work ethic in the lecture deck). Why distractors fail: Openness is curiosity/creativity; Agreeableness is warmth/trust; Extraversion is sociability.',
+            expZh: '點解啱：<span class="eng-term">Conscientiousness</span> 代表自律、有組織、可靠同目標導向（好似課堂例子劉德華咁勤力自律）。'
+          },
+          {
+            id: 'l8_m3',
+            ref: 'Lec 8 · Personality Assessment',
+            qEn: 'Which statement accurately contrasts self-report inventories (like the MMPI) with projective tests (like the Rorschach Inkblot Test)?',
+            qZh: '關於自陳量表（如 <span class="eng-term">MMPI</span>）同投射測驗（如 <span class="eng-term">Rorschach</span> 墨跡測驗）嘅比較，邊句啱？',
+            opts: [
+              { en: 'Projective tests have much higher reliability and standardized scoring than self-report inventories.', zh: '投射測驗嘅信度同標準化程度遠高於自陳量表。' },
+              { en: 'Self-report inventories are standardized and have stronger reliability/validity, though they can be affected by social desirability bias.', zh: '自陳量表標準化程度同信效度較高，但可能受社會期許偏誤 (<span class="eng-term">social desirability bias</span>) 影響。' },
+              { en: 'The MMPI is designed to reveal unconscious Freudian desires through ambiguous inkblots.', zh: 'MMPI 係透過模糊墨跡去揭示潛意識。' },
+              { en: 'Projective tests cannot be influenced by the examiner’s subjective interpretation.', zh: '投射測驗唔會受施測者主觀詮釋影響。' }
+            ],
+            ans: 1,
+            expEn: 'Correct: Self-report tests (MMPI, NEO-PI, TIPI) are objective, standardized, and psychometrically stronger, though respondents may fake good (social desirability). Projective tests (Rorschach, TAT) have lower reliability and validity due to subjective scoring.',
+            expZh: '點解啱：自陳量表信效度高好多，但缺點係受訪者可能會為咗好睇而報大數 (<span class="eng-term">social desirability</span>)；投射測驗主觀性強，信效度較低。'
+          },
+          {
+            id: 'l8_m4',
+            ref: 'Lec 8 · Humanistic Perspective',
+            qEn: 'Carl Rogers argued that healthy personality growth and self-actualization require an environment offering genuineness, empathy, and:',
+            qZh: 'Carl Rogers 認為健康人格成長同自我實現需要真誠、同理心，仲有：',
+            opts: [
+              { en: 'Unconditional positive regard', zh: '無條件正面關懷 (<span class="eng-term">Unconditional positive regard</span>)' },
+              { en: 'Strict superego control', zh: '嚴格超我控制 (<span class="eng-term">Superego</span>)' },
+              { en: 'High neuroticism', zh: '高神經質 (<span class="eng-term">Neuroticism</span>)' },
+              { en: 'Variable-ratio reinforcement', zh: '變動比率強化' }
+            ],
+            ans: 0,
+            expEn: 'Correct: Rogers emphasized unconditional positive regard—accepting and valuing a person regardless of their mistakes—to foster congruence between real self and ideal self.',
+            expZh: '點解啱：Rogers 強調 <span class="eng-term">Unconditional positive regard</span>（無條件接納），幫助真實自我同理想自我達到一致。'
+          },
+          {
+            id: 'l8_m5',
+            ref: 'Lec 8 · Self & Culture',
+            qEn: 'Compared to Western individualistic cultures (Independent self-construal), East Asian collectivistic cultures tend to emphasize an Interdependent self-construal, meaning identity is defined primarily through:',
+            qZh: '相比西方個人主義嘅獨立型自我 (<span class="eng-term">Independent self</span>)，東亞集體主義傾向互依型自我 (<span class="eng-term">Interdependent self</span>)，即係身份主要透過咩嚟定義？',
+            opts: [
+              { en: 'Unique personal traits and autonomy separate from others', zh: '獨立於他人嘅獨特個人特質同自主權' },
+              { en: 'Social roles, relationships, and group harmony', zh: '社會角色、人際關係同群體和諧' },
+              { en: 'Unconscious id impulses', zh: '潛意識本我衝動' },
+              { en: 'High openness and low agreeableness', zh: '高開放性同低親和性' }
+            ],
+            ans: 1,
+            expEn: 'Correct: Interdependent self-construal defines the self in relation to family, social roles, and maintaining group harmony. Why distractors fail: Option A describes Independent self-construal.',
+            expZh: '點解啱：<span class="eng-term">Interdependent self</span> 重視家庭、社會角色同群體和諧；選項 A 係 <span class="eng-term">Independent self</span>。'
+          }
+        ],
+        tf: [
+          {
+            id: 'l8_tf1',
+            ref: 'Lec 8 · Big Five & TIPI',
+            stmtEn: 'In the Ten-Item Personality Inventory (TIPI), all 10 items are scored in the same positive direction without reverse-scoring.',
+            stmtZh: '喺十題人格量表 (<span class="eng-term">TIPI</span>) 入面，全部 10 條題目都係正向計分，唔需要反向計分 (<span class="eng-term">reverse-scoring</span>)。',
+            ans: false,
+            trapEn: 'EXAM TRAP: In TIPI, each of the 5 traits has 1 positively-keyed item and 1 reverse-scored item (e.g., "Reserved, quiet" is reverse-scored for Extraversion using 8 − score).',
+            trapZh: '考試伏位：TIPI 每個特質都有 1 條正向題同 1 條反向題（要計 8 減分數），用嚟防止受訪者求其全部揀同意！'
+          },
+          {
+            id: 'l8_tf2',
+            ref: 'Lec 8 · Freud’s Structural Model',
+            stmtEn: 'In Freud’s theory, the Ego operates on the pleasure principle and demands immediate gratification.',
+            stmtZh: '喺 Freud 理論中，自我 (<span class="eng-term">Ego</span>) 按快樂原則運作，要求即時滿足。',
+            ans: false,
+            trapEn: 'EXAM TRAP: The ID operates on the pleasure principle! The EGO operates on the REALITY principle, mediating between the Id and the moral Superego.',
+            trapZh: '考試伏位：按快樂原則係本我 (<span class="eng-term">Id</span>)！自我 (<span class="eng-term">Ego</span>) 係按「現實原則」(<span class="eng-term">Reality principle</span>) 喺本我同超我之間做和事佬。'
+          },
+          {
+            id: 'l8_tf3',
+            ref: 'Lec 8 · Defense Mechanisms',
+            stmtEn: 'Channeling aggressive impulses into becoming a competitive boxer or surgeon is an example of sublimation.',
+            stmtZh: '將攻擊衝動轉化為做職業拳手或外科醫生，係昇華 (<span class="eng-term">Sublimation</span>) 嘅例子。',
+            ans: true,
+            trapEn: 'CORRECT: Sublimation is considered the most mature/healthy defense mechanism because it channels raw impulses into socially productive achievements.',
+            trapZh: '啱！<span class="eng-term">Sublimation</span> 係最成熟、正面嘅防衛機制，將衝動轉化為社會認可嘅成就。'
+          },
+          {
+            id: 'l8_tf4',
+            ref: 'Lec 8 · Big Five Trait Stability',
+            stmtEn: 'Big Five personality traits are completely fixed at age 18 and never show any mean-level change across adulthood.',
+            stmtZh: '大五人格特質喺 18 歲就完全定型，成年後永遠唔會有平均水平嘅改變。',
+            ans: false,
+            trapEn: 'EXAM TRAP: While traits show strong rank-order stability, people generally become MORE conscientious and agreeable and LESS neurotic as they mature through adulthood (maturity principle).',
+            trapZh: '考試伏位：雖然相對排名穩定，但隨年齡成熟，大家平均會越嚟越盡責、親和，而神經質會下降。'
+          }
+        ],
+        spot: [
+          {
+            id: 'l8_s1',
+            ref: 'Lec 8 · Deck Examples (Big Five OCEAN)',
+            promptEn: 'In our lecture examples, Steve Jobs was famous for radical innovation and vision (high Openness), yet often harsh and uncompromising with staff. Which Big Five trait was he LOW on?',
+            promptZh: '課堂例子講到 Steve Jobs 極具創新視野（高開放性），但對下屬好嚴苛、唔易妥協。佢喺大五人格邊個特質「偏低」？',
+            answer: 'Agreeableness',
+            aliases: ['agreeableness', 'low agreeableness'],
+            expEn: 'Low Agreeableness is characterized by being critical, competitive, blunt, and less accommodating—contrasting with Doraemon’s high Agreeableness.',
+            expZh: '低 <span class="eng-term">Agreeableness</span>（親和性）代表較尖銳、唔易妥協；相反課堂例子多啦 A 夢就係高親和性！'
+          },
+          {
+            id: 'l8_s2',
+            ref: 'Lec 8 · Deck Examples (Big Five OCEAN)',
+            promptEn: 'In the lecture slides, Doraemon is warm, helpful, trusting, and always ready to help Nobita. Which Big Five trait does Doraemon best exemplify?',
+            promptZh: '課堂投影片入面，多啦 A 夢溫暖、樂於助人、信賴朋友，永遠幫大雄。佢最代表大五人格邊個特質？',
+            answer: 'Agreeableness',
+            aliases: ['agreeableness', 'high agreeableness'],
+            expEn: 'High Agreeableness reflects kindness, empathy, cooperation, and warmth toward others.',
+            expZh: '高 <span class="eng-term">Agreeableness</span>（親和性）代表友善、合作同同理心。'
+          },
+          {
+            id: 'l8_s3',
+            ref: 'Lec 8 · Freud’s Defense Mechanisms',
+            promptEn: 'A student fails an exam because they didn’t study, but tells everyone, "The professor wrote unfair trick questions anyway, so grades don’t even matter." Name this defense mechanism.',
+            promptZh: '一位學生無溫書所以肥佬，但周圍同人講：「個教授出埋啲陰濕題，成績根本唔重要。」呢個係邊種防衛機制？',
+            answer: 'Rationalization',
+            aliases: ['rationalization', 'rationalisation'],
+            expEn: 'Rationalization invents logical-sounding excuses to justify failure or unacceptable behavior and protect self-esteem.',
+            expZh: '<span class="eng-term">Rationalization</span>（合理化/酸葡萄）係搵聽落好合理嘅藉口去保護自尊心。'
+          },
+          {
+            id: 'l8_s4',
+            ref: 'Lec 8 · Freud’s Defense Mechanisms',
+            promptEn: 'Someone who secretly dislikes their coworker goes out of their way to shower that coworker with overly sweet compliments and gifts. Name this defense mechanism.',
+            promptZh: '一個人內心好憎某個同事，但表面上反而過度讚美對方、送禮物。呢個係邊種防衛機制？',
+            answer: 'Reaction formation',
+            aliases: ['reaction formation'],
+            expEn: 'Reaction formation transforms an unacceptable unconscious impulse into its exaggerated opposite.',
+            expZh: '<span class="eng-term">Reaction formation</span>（反向形成）係將內心唔接受嘅情緒轉化成完全相反嘅誇張表現。'
+          }
+        ],
+        spelling: [
+          { word: 'conscientiousness', defEn: 'Big Five trait reflecting discipline, organization, and dependability.', defZh: '盡責性：自律、有條理同可靠。' },
+          { word: 'extraversion', defEn: 'Big Five trait reflecting sociability, energy, and positive emotionality.', defZh: '外向性：健談、有活力同喜歡社交。' },
+          { word: 'neuroticism', defEn: 'Big Five trait reflecting emotional instability, anxiety, and negative affect.', defZh: '神經質：容易焦慮、情緒波動大。' },
+          { word: 'agreeableness', defEn: 'Big Five trait reflecting warmth, trust, empathy, and cooperation.', defZh: '親和性：友善、信任他人同合作。' },
+          { word: 'rationalization', defEn: 'Defense mechanism creating logical excuses to hide real motives or failures.', defZh: '合理化：搵藉口去掩飾失敗或真實動機。' },
+          { word: 'sublimation', defEn: 'Channeling unacceptable impulses into socially valued activities.', defZh: '昇華：將衝動轉化為社會認可嘅正面活動。' },
+          { word: 'displacement', defEn: 'Redirecting emotions/anger from a threatening target to a safer one.', defZh: '轉移：將情緒發洩喺較安全嘅對象身上。' },
+          { word: 'projection', defEn: 'Attributing one’s own unacceptable thoughts or feelings to someone else.', defZh: '投射：將自己唔接受嘅念頭歸咎於別人。' },
+          { word: 'actualization', defEn: 'As in self-actualization: fulfilling one’s fullest human potential (Maslow/Rogers).', defZh: '（自我）實現：發揮個人最大潛能。' },
+          { word: 'interdependent', defEn: 'Self-construal defining identity through social roles and group harmony.', defZh: '互依型（自我）：透過社會關係同群體和諧定義自己。' }
+        ],
+        essay: {
+          id: 'essay_l8',
+          titleEn: 'Lec 8 Essay: Psychodynamic vs. Trait (Big Five) Approaches to Personality',
+          titleZh: '第 8 課論文：精神動力學 vs 大五特質論比較',
+          promptEn: 'Compare Freud’s psychodynamic perspective with the Big Five (OCEAN) trait model in explaining and measuring personality. Discuss testability, assessment methods, and cultural considerations.',
+          promptZh: '比較 Freud 嘅精神動力學同大五人格 (<span class="eng-term">Big Five OCEAN</span>) 喺解釋同量度人格方面嘅分別，並討論可驗證性、評估工具同文化因素。',
+          thesisEn: 'While Freud’s psychodynamic theory highlighted unconscious conflict and defense mechanisms, the Big Five model provides a far more empirically testable, reliable, and cross-culturally validated framework.',
+          thesisZh: 'Freud 嘅理論啟發咗我哋對潛意識同防衛機制嘅理解，但大五人格模型喺科學驗證、量度信度同跨文化適用性上都優勝得多。',
+          bodyEn: [
+            '1. Core Mechanisms: Freud focuses on Id/Ego/Superego conflict and defense mechanisms (repression, projection, displacement); Big Five describes five continuous dimensions (O, C, E, A, N).',
+            '2. Assessment & Psychometrics: Psychodynamic projective tests (Rorschach/TAT) suffer from low reliability; Big Five self-reports (NEO-PI, TIPI) have strong reliability and predictive validity (e.g., Conscientiousness predicts GPA/job performance).',
+            '3. Culture & Self: Big Five replicates across many cultures, though East Asian interdependent self-construals highlight relational harmony beyond purely individual traits.'
+          ],
+          bodyZh: [
+            '1. 核心機制：Freud 講本我/自我/超我衝突同防衛機制；大五講五個連續特質維度 (OCEAN)。',
+            '2. 評估與心理測量：投射測驗信效度低；大五自陳量表（如 TIPI）信效度高，而且 <span class="eng-term">Conscientiousness</span> 準確預測學業同工作表現。',
+            '3. 文化因素：大五跨文化表現穩定，但東亞嘅 <span class="eng-term">Interdependent self</span> 提醒我哋要考慮人際關係脈絡。'
+          ],
+          evalEn: 'Evaluation: Freud’s theory is largely unfalsifiable (retrospective explanation), whereas Big Five is descriptive rather than explaining *why* traits develop—integrating biological and humanistic perspectives gives a fuller picture.',
+          evalZh: '評價：Freud 理論難證偽；大五就偏向「描述」多過解釋成因，結合生物同人本觀點會更全面。',
+          keyTerms: ['Id / Ego / Superego', 'Defense Mechanisms', 'Big Five (OCEAN)', 'TIPI', 'Projective vs. Self-Report', 'Interdependent Self'],
+          refs: ['Lec 8 · Psychodynamic', 'Lec 8 · Trait Approach & Assessment', 'Lec 8 · Self & Culture'],
+          rubric: [
+            'Accurately summarizes Freud’s structural model and at least two defense mechanisms.',
+            'Accurately defines all five OCEAN dimensions.',
+            'Contrasts projective tests vs. self-report inventories on reliability and validity.',
+            'Evaluates scientific testability / falsifiability of both approaches.',
+            'Integrates cultural perspective (Independent vs. Interdependent self-construal).'
+          ]
+        }
+      },
+
+      {
+        id: 'lec9',
+        shortTitle: 'Lec 9: Social Psych',
+        titleEn: 'Lecture 9: Social Psychology (Attribution, Influence & Groups)',
+        titleZh: '第 9 課：社會心理學（歸因、說服、從眾與群體動力）',
+        mcqs: [
+          {
+            id: 'l9_m1',
+            ref: 'Lec 9 · Attribution Biases',
+            qEn: 'When a classmate arrives late to a group meeting, you assume they are lazy and irresponsible. When YOU arrive late the next week, you blame the MTR delay. This asymmetry is called:',
+            qZh: '當組員開會遲到，你覺得佢懶散唔負責任；下星期你自己遲到，你就賴港鐵壞車。呢種雙重標準叫咩？',
+            opts: [
+              { en: 'Self-serving bias', zh: '自利偏誤 (<span class="eng-term">Self-serving bias</span>)' },
+              { en: 'Actor-observer bias', zh: '行動者-觀察者偏誤 (<span class="eng-term">Actor-observer bias</span>)' },
+              { en: 'Cognitive dissonance', zh: '認知失調 (<span class="eng-term">Cognitive dissonance</span>)' },
+              { en: 'Group polarization', zh: '群體極化 (<span class="eng-term">Group polarization</span>)' }
+            ],
+            ans: 1,
+            expEn: 'Correct: Actor-observer bias is attributing OTHERS’ behavior to internal dispositions (lazy) while attributing our OWN behavior to external situations (MTR delay). Why distractors fail: Self-serving bias specifically contrasts our own SUCCESS (internal) vs. our own FAILURE (external).',
+            expZh: '點解啱：<span class="eng-term">Actor-observer bias</span> 係「睇人哋就怪性格（內在），睇自己就怪環境（外在）」。咪同 <span class="eng-term">Self-serving bias</span>（自己成功靠實力、自己失敗怪環境）撈亂！'
+          },
+          {
+            id: 'l9_m2',
+            ref: 'Lec 9 · Persuasion (ELM)',
+            qEn: 'A skincare ad features a popular K-pop idol smiling with catchy music, giving zero scientific data about the ingredients. According to the Elaboration Likelihood Model, this ad targets the:',
+            qZh: '一個護膚品廣告請咗當紅 K-pop 偶像微笑配洗腦歌，完全無講成分數據。根據 <span class="eng-term">ELM</span> 模型，呢個廣告用緊邊條路徑？',
+            opts: [
+              { en: 'Central route to persuasion', zh: '中央路徑 (<span class="eng-term">Central route</span>)' },
+              { en: 'Peripheral route to persuasion', zh: '周邊路徑 (<span class="eng-term">Peripheral route</span>)' },
+              { en: 'Foot-in-the-door route', zh: '登門檻效應' },
+              { en: 'Contact hypothesis', zh: '接觸假說' }
+            ],
+            ans: 1,
+            expEn: 'Correct: The peripheral route relies on superficial cues (celebrity attractiveness, music, emotion) when audiences have low motivation or ability to scrutinize arguments. Why distractors fail: Central route relies on strong logical arguments and evidence, producing longer-lasting attitude change.',
+            expZh: '點解啱：<span class="eng-term">Peripheral route</span> 靠表面線索（明星樣貌、音樂）；<span class="eng-term">Central route</span> 先係靠邏輯數據，而且態度改變較持久。'
+          },
+          {
+            id: 'l9_m3',
+            ref: 'Lec 9 · Compliance Techniques',
+            qEn: 'A charity volunteer first asks you to donate $5,000. After you politely refuse, they immediately ask if you could just buy a $20 flag sticker, and you agree. Which compliance technique is this?',
+            qZh: '義工先叫你捐 $5,000，你拒絕之後，佢即刻問你可唔可以買張 $20 旗仔，你結果應承咗。呢個係邊種順從技巧？',
+            opts: [
+              { en: 'Foot-in-the-door', zh: '登門檻效應 (<span class="eng-term">Foot-in-the-door</span>)' },
+              { en: 'Door-in-the-face', zh: '留面子效應 (<span class="eng-term">Door-in-the-face</span>)' },
+              { en: 'Low-balling', zh: '拋低球技巧 (<span class="eng-term">Low-balling</span>)' },
+              { en: 'Social loafing', zh: '社會惰化 (<span class="eng-term">Social loafing</span>)' }
+            ],
+            ans: 1,
+            expEn: 'Correct: Door-in-the-face starts with an unreasonably large request (rejected) followed by a smaller target request, leveraging the reciprocity norm (they "compromised", so you feel obliged to reciprocate). Why distractors fail: Foot-in-the-door starts SMALL then asks LARGE; low-balling gets commitment first then reveals hidden costs.',
+            expZh: '點解啱：<span class="eng-term">Door-in-the-face</span> 係「先大後細」，利用互惠規範 (<span class="eng-term">reciprocity</span>) 令人覺得對方讓咗步。相反 <span class="eng-term">Foot-in-the-door</span> 係「先細後大」。'
+          },
+          {
+            id: 'l9_m4',
+            ref: 'Lec 9 · Conformity & Obedience',
+            qEn: 'In Solomon Asch’s line-judgment conformity study, what dramatically REDUCED participants’ conformity to the wrong majority?',
+            qZh: '喺 Asch 嘅線段從眾實驗入面，邊個因素大幅「減低」咗參加者跟錯大隊嘅比率？',
+            opts: [
+              { en: 'Increasing group size from 3 to 7', zh: '將人數由 3 人加到 7 人' },
+              { en: 'Having just ONE lone dissenter (ally) give the correct answer', zh: '只要有「一個」同伴講出正確答案，打破一致同意 (<span class="eng-term">unanimity</span>)' },
+              { en: 'Making the participant answer out loud in public', zh: '要參加者公開大聲作答' },
+              { en: 'Making the lines harder to judge', zh: '令線段長度更難分辨' }
+            ],
+            ans: 1,
+            expEn: 'Correct: Breaking group unanimity with even a single ally slashed conformity dramatically. Why distractors fail: Public responding and ambiguous tasks INCREASE conformity.',
+            expZh: '點解啱：只要有一個人打破 <span class="eng-term">unanimity</span>（全場一致），從眾率就會大跌！公開作答同題目模糊反而會令從眾增加。'
+          },
+          {
+            id: 'l9_m5',
+            ref: 'Lec 9 · Sternberg’s Triangular Theory of Love',
+            qEn: 'According to Sternberg’s Triangular Theory of Love, a long-term married couple who share deep emotional closeness (Intimacy) and lifelong devotion (Commitment), but whose physical excitement (Passion) has faded, experience:',
+            qZh: '根據 Sternberg 嘅愛情三角理論，一對結婚多年嘅夫婦有深厚親密感 (<span class="eng-term">Intimacy</span>) 同承諾 (<span class="eng-term">Commitment</span>)，但激情 (<span class="eng-term">Passion</span>) 已經減退，呢種係咩愛？',
+            opts: [
+              { en: 'Romantic love', zh: '浪漫之愛 (<span class="eng-term">Romantic love</span>)' },
+              { en: 'Companionate love', zh: '伴侶之愛 (<span class="eng-term">Companionate love</span>)' },
+              { en: 'Fatuous love', zh: '愚昧之愛 (<span class="eng-term">Fatuous love</span>)' },
+              { en: 'Consummate love', zh: '完美之愛 (<span class="eng-term">Consummate love</span>)' }
+            ],
+            ans: 1,
+            expEn: 'Correct: Intimacy + Commitment = Companionate love. Why distractors fail: Romantic = Intimacy + Passion; Fatuous = Passion + Commitment; Consummate = all three.',
+            expZh: '點解啱：親密 + 承諾 = <span class="eng-term">Companionate love</span>。浪漫 = 親密 + 激情；愚昧 = 激情 + 承諾；完美 = 三者齊全。'
+          }
+        ],
+        tf: [
+          {
+            id: 'l9_tf1',
+            ref: 'Lec 9 · Cognitive Dissonance',
+            stmtEn: 'In Festinger & Carlsmith’s (1959) boring peg-turning study, participants paid $20 rated the task as MORE enjoyable than those paid $1.',
+            stmtZh: '喺 Festinger & Carlsmith (1959) 嘅無聊實驗中，收 $20 講大話嘅參加者比收 $1 嘅人覺得個任務「更好玩」。',
+            ans: false,
+            trapEn: 'EXAM TRAP: The $1 group rated it MORE enjoyable! Why? $20 gave them plenty of external justification for lying (no dissonance). The $1 group had insufficient justification, so they changed their attitude to reduce cognitive dissonance!',
+            trapZh: '考試大伏位：收 $1 嗰組先覺得好玩！因為收 $20 有足夠外在理由講大話，唔會失調；收 $1 理由唔夠，唯有呃自己「其實幾好玩」嚟減低 <span class="eng-term">Cognitive dissonance</span>。'
+          },
+          {
+            id: 'l9_tf2',
+            ref: 'Lec 9 · Bystander Effect',
+            stmtEn: 'The Bystander Effect occurs primarily because people in large crowds are naturally cold-hearted and lack empathy.',
+            stmtZh: '旁觀者效應 (<span class="eng-term">Bystander Effect</span>) 出現，主要係因為人群入面嘅人天生冷血無同理心。',
+            ans: false,
+            trapEn: 'EXAM TRAP: It is caused by Diffusion of Responsibility (assuming someone else will help) and Pluralistic Ignorance (seeing others stay calm and assuming it’s not an emergency)—NOT cold-heartedness.',
+            trapZh: '考試伏位：唔係因為冷血！係因為責任分散 (<span class="eng-term">Diffusion of responsibility</span>，以為其他人會幫) 同多元無知 (<span class="eng-term">Pluralistic ignorance</span>)。'
+          },
+          {
+            id: 'l9_tf3',
+            ref: 'Lec 9 · Group Dynamics',
+            stmtEn: 'Groupthink and Group Polarization are the exact same phenomenon.',
+            stmtZh: '群體迷思 (<span class="eng-term">Groupthink</span>) 同群體極化 (<span class="eng-term">Group polarization</span>) 係完全一樣嘅現象。',
+            ans: false,
+            trapEn: 'EXAM TRAP: Groupthink = suppressing dissent to preserve harmony, leading to poor decisions. Group polarization = group discussion pushing members’ initial attitudes to a more EXTREME version of the same side.',
+            trapZh: '考試伏位：<span class="eng-term">Groupthink</span> 係為咗和諧唔敢反對而做錯決定；<span class="eng-term">Group polarization</span> 係傾完之後原本嘅立場變得更極端。'
+          },
+          {
+            id: 'l9_tf4',
+            ref: 'Lec 9 · Milgram’s Obedience',
+            stmtEn: 'In Milgram’s baseline obedience study, roughly 65% of ordinary participants delivered the maximum 450-volt shock when instructed by the experimenter.',
+            stmtZh: '喺 Milgram 嘅基準服從實驗入面，大約 65% 普通參加者喺實驗員指示下撳到最高 450 伏特電擊。',
+            ans: true,
+            trapEn: 'CORRECT: About 65% went all the way to 450V—far higher than psychiatrists predicted—demonstrating the power of perceived legitimate authority.',
+            trapZh: '啱！大約 65% 人撳到最高 450V，證明權威壓力嘅威力遠超大家想像。'
+          }
+        ],
+        spot: [
+          {
+            id: 'l9_s1',
+            ref: 'Lec 9 · Deck Example (Mirror Concert)',
+            promptEn: 'In our lecture example, fans in the huge, dark, anonymous crowd at a Mirror concert scream, wave, and act far more uninhibitedly than they would alone. Name this loss of self-awareness in crowds.',
+            promptZh: '課堂例子：喺 Mirror 演唱會漆黑又人山人海嘅現場，粉絲因為匿名感而變得好瘋狂、唔再怕醜。呢種喺群眾中失去自我意識嘅現象叫咩？',
+            answer: 'Deindividuation',
+            aliases: ['deindividuation'],
+            expEn: 'Deindividuation is the loss of self-awareness and personal restraint in arousing, anonymous group situations.',
+            expZh: '<span class="eng-term">Deindividuation</span>（去個體化）係喺興奮、匿名嘅群體環境中，個人自我約束下降。'
+          },
+          {
+            id: 'l9_s2',
+            ref: 'Lec 9 · Deck Example (PsySo Talent Show)',
+            promptEn: 'In our lecture example, the PsySo committee planning a talent show is so cohesive and eager to maintain harmony that nobody voices doubts about a flawed plan, resulting in a disaster. Name this phenomenon.',
+            promptZh: '課堂例子：PsySo 籌備才藝表演時，大家太想維持和諧，無人敢提出反對意見，結果個計劃出事。呢個現象叫咩？',
+            answer: 'Groupthink',
+            aliases: ['groupthink', 'group think'],
+            expEn: 'Groupthink occurs when the desire for harmony in a cohesive group overrides realistic appraisal of alternatives.',
+            expZh: '<span class="eng-term">Groupthink</span>（群體迷思）係過分追求共識同和諧，壓抑咗批判性思考。'
+          },
+          {
+            id: 'l9_s3',
+            ref: 'Lec 9 · Compliance Techniques',
+            promptEn: 'A car dealer agrees to sell you a car for a super low price. After you sign the initial commitment, they suddenly say "Oops, the manager says we must add a $15,000 fee," yet you still buy it. Name this technique.',
+            promptZh: '車行先用超低價引你應承買車，等你心動簽咗初步協議之後，先話「經理話要加多 $15,000 手續費」，但你照買。呢種技巧叫咩？',
+            answer: 'Low-balling',
+            aliases: ['low-balling', 'lowballing', 'low ball', 'low-ball'],
+            expEn: 'Low-balling secures an initial commitment with an attractive offer, then reveals hidden costs once the person feels committed.',
+            expZh: '<span class="eng-term">Low-balling</span>（拋低球）先用荀價鎖定承諾，之後先加隱藏費用。'
+          },
+          {
+            id: 'l9_s4',
+            ref: 'Lec 9 · Reducing Prejudice',
+            promptEn: 'Allport proposed that bringing rival groups together reduces prejudice ONLY under specific conditions: equal status, common goals, cooperation, and institutional support. Name this hypothesis.',
+            promptZh: 'Allport 提出，要減少群體偏見，雙方接觸必須滿足平等地位、共同目標、合作同制度支持。呢個假說叫咩？',
+            answer: 'Contact hypothesis',
+            aliases: ['contact hypothesis', 'intergroup contact hypothesis'],
+            expEn: 'The Contact Hypothesis states that structured, equal-status cooperative contact reduces intergroup prejudice.',
+            expZh: '<span class="eng-term">Contact hypothesis</span>（接觸假說）指出有條件嘅平等合作接觸可以有效減少偏見。'
+          }
+        ],
+        spelling: [
+          { word: 'attribution', defEn: 'The process of explaining the causes of behavior (internal vs. external).', defZh: '歸因：解釋行為成因（內在性格 vs 外在環境）嘅過程。' },
+          { word: 'dissonance', defEn: 'Psychological tension when attitudes and behaviors conflict (Festinger).', defZh: '（認知）失調：態度同行為不一致引起嘅心理唔舒服。' },
+          { word: 'persuasion', defEn: 'Changing attitudes through central or peripheral routes (ELM).', defZh: '說服：透過中央或周邊路徑改變他人態度。' },
+          { word: 'deindividuation', defEn: 'Loss of self-awareness and restraint in anonymous crowds.', defZh: '去個體化：喺匿名人群中失去自我約束。' },
+          { word: 'groupthink', defEn: 'Faulty group decision-making caused by prioritizing harmony over dissent.', defZh: '群體迷思：為求一致和諧而壓抑異見，導致錯誤決策。' },
+          { word: 'conformity', defEn: 'Adjusting behavior or thinking to match a group standard (Asch).', defZh: '從眾：為咗跟大隊而調整自己嘅行為或諗法。' },
+          { word: 'obedience', defEn: 'Complying with direct commands from an authority figure (Milgram).', defZh: '服從：聽從權威人士嘅直接命令。' },
+          { word: 'altruism', defEn: 'Unselfish regard for the welfare of others without expecting reward.', defZh: '利他主義：唔求回報咁關心同幫助他人。' },
+          { word: 'bystander', defEn: 'As in bystander effect: being less likely to help when others are present.', defZh: '旁觀者（效應）：越多人在場，個人越唔傾向出手相助。' },
+          { word: 'reciprocity', defEn: 'Social norm obligating us to return favors or concessions.', defZh: '互惠（規範）：人哋幫你或讓步，你覺得有責任回報。' }
+        ],
+        essay: {
+          id: 'essay_l9',
+          titleEn: 'Lec 9 Essay: Social Influence (Conformity, Compliance & Obedience)',
+          titleZh: '第 9 課論文：社會影響（從眾、順從與服從）',
+          promptEn: 'Distinguish between conformity (Asch), compliance (Foot-in-the-door, Door-in-the-face, Low-balling), and obedience (Milgram). Explain key situational factors that increase or decrease social influence.',
+          promptZh: '分辨從眾 (<span class="eng-term">Conformity</span>)、順從 (<span class="eng-term">Compliance</span>) 同服從 (<span class="eng-term">Obedience</span>)，並解釋點樣嘅情境因素會增強或減弱呢啲社會影響。',
+          thesisEn: 'Social influence operates on a spectrum from subtle peer pressure (conformity) to direct requests (compliance) and authority commands (obedience), and is heavily governed by situational cues rather than personality alone.',
+          thesisZh: '社會影響由隱性朋輩壓力（從眾）、直接請求（順從）去到權威命令（服從），主要受情境因素左右而唔係單純性格。',
+          bodyEn: [
+            '1. Conformity (Asch): Yielding to unspoken group norms via normative (fitting in) and informational (assuming others know better) influence. Drops sharply when unanimity is broken by one ally.',
+            '2. Compliance: Responding to direct requests—Foot-in-the-door (small → large), Door-in-the-face (large → small via reciprocity), Low-balling (hidden costs after commitment).',
+            '3. Obedience (Milgram): Following explicit authority commands (65% reached 450V). Drops when authority is distant, victim is closer, or peers rebel.'
+          ],
+          bodyZh: [
+            '1. 從眾 (Asch)：受規範性（想融入）同資訊性（以為人哋啱）影響；只要有一個同伴反對打破一致，從眾即刻大跌。',
+            '2. 順從：回應直接請求——登門檻（先細後大）、留面子（先大後細靠互惠）、拋低球（鎖定承諾後加價）。',
+            '3. 服從 (Milgram)：聽從權威命令（65% 到 450V）；權威越遠、受害者越近、或者有同伴反抗，服從率都會大跌。'
+          ],
+          evalEn: 'Evaluation: Classic studies raise ethical concerns (deception, distress in Milgram) and cultural variation (higher conformity in collectivistic cultures), yet powerfully show how ordinary people can be swayed by situations.',
+          evalZh: '評價：經典實驗有研究倫理爭議（例如 Milgram 令參加者好大壓力），亦存在文化差異，但有力證明情境壓力嘅影響。',
+          keyTerms: ['Conformity', 'Normative vs. Informational', 'Unanimity', 'Foot-in-the-door', 'Door-in-the-face', 'Obedience', 'Milgram'],
+          refs: ['Lec 9 · Conformity & Compliance', 'Lec 9 · Obedience'],
+          rubric: [
+            'Clearly distinguishes conformity, compliance, and obedience.',
+            'Explains Asch’s study and key moderators (unanimity, group size, public vs. private).',
+            'Accurately defines at least two compliance techniques with mechanisms.',
+            'Explains Milgram’s findings and situational factors affecting obedience.',
+            'Includes ethical or cross-cultural evaluation.'
+          ]
+        }
+      },
+
+      {
+        id: 'lec10',
+        shortTitle: 'Lec 10: Disorders',
+        titleEn: 'Lecture 10: Psychological Disorders & Diagnosis',
+        titleZh: '第 10 課：心理障礙與診斷',
+        mcqs: [
+          {
+            id: 'l10_m1',
+            ref: 'Lec 10 · Schizophrenia Symptoms',
+            qEn: 'Which of the following is a NEGATIVE symptom of schizophrenia?',
+            qZh: '以下邊一項係思覺失調 (<span class="eng-term">Schizophrenia</span>) 嘅「陰性症狀」(<span class="eng-term">Negative symptom</span>)？',
+            opts: [
+              { en: 'Auditory hallucinations (hearing voices)', zh: '聽覺幻覺 (<span class="eng-term">Hallucinations</span>)' },
+              { en: 'Persecutory delusions', zh: '被害妄想 (<span class="eng-term">Delusions</span>)' },
+              { en: 'Avolition (severe lack of motivation) and flat affect', zh: '意志缺乏 (<span class="eng-term">Avolition</span>) 同情感平淡 (<span class="eng-term">Flat affect</span>)' },
+              { en: 'Disorganized speech', zh: '言語混亂 (<span class="eng-term">Disorganized speech</span>)' }
+            ],
+            ans: 2,
+            expEn: 'Correct: Negative symptoms represent an ABSENCE or reduction of normal functioning (e.g., avolition, anhedonia, flat affect, alogia). Why distractors fail: Hallucinations, delusions, and disorganized speech are POSITIVE symptoms (excess/addition of abnormal experiences).',
+            expZh: '點解啱：<span class="eng-term">Negative symptoms</span> 係「少咗」正常功能（例如無動力、無快感、無表情）；幻覺同妄想係「多咗」異常體驗，屬於 <span class="eng-term">Positive symptoms</span>！'
+          },
+          {
+            id: 'l10_m2',
+            ref: 'Lec 10 · Mood Disorders',
+            qEn: 'What is the key diagnostic difference between Bipolar I Disorder and Bipolar II Disorder?',
+            qZh: '躁鬱症一型 (<span class="eng-term">Bipolar I</span>) 同二型 (<span class="eng-term">Bipolar II</span>) 最關鍵嘅診斷分別係咩？',
+            opts: [
+              { en: 'Bipolar I requires at least one full Manic episode, whereas Bipolar II involves Hypomanic episodes plus Major Depressive episodes.', zh: '<span class="eng-term">Bipolar I</span> 必須有至少一次完整躁狂發作 (<span class="eng-term">Mania</span>)，而 <span class="eng-term">Bipolar II</span> 係輕躁狂 (<span class="eng-term">Hypomania</span>) 加重度抑鬱發作。' },
+              { en: 'Bipolar II is more severe and always involves psychosis.', zh: 'Bipolar II 較嚴重而且一定有思覺失調。' },
+              { en: 'Bipolar I never includes depressive symptoms.', zh: 'Bipolar I 永遠唔會有抑鬱症狀。' },
+              { en: 'Bipolar II is another name for Major Depressive Disorder.', zh: 'Bipolar II 係重度抑鬱症嘅別稱。' }
+            ],
+            ans: 0,
+            expEn: 'Correct: Bipolar I is defined by at least one full manic episode (severe impairment/hospitalization); Bipolar II involves hypomania (less severe, no psychosis) plus at least one major depressive episode.',
+            expZh: '點解啱：<span class="eng-term">Bipolar I</span> 有完整躁狂 (<span class="eng-term">Mania</span>)；<span class="eng-term">Bipolar II</span> 只有較輕微嘅輕躁狂 (<span class="eng-term">Hypomania</span>) 加重度抑鬱。'
+          },
+          {
+            id: 'l10_m3',
+            ref: 'Lec 10 · Anxiety vs. OCD',
+            qEn: 'Leo is plagued by intrusive, distressing thoughts that his hands are contaminated (even after washing), so he washes them 40 times a day to temporarily relieve the anxiety. In OCD, the intrusive thoughts are ____ and the handwashing is ____.',
+            qZh: 'Leo 不斷有無法控制嘅念頭覺得隻手好污糟，於是每日洗 40 次手去暫時減輕焦慮。喺強迫症 (<span class="eng-term">OCD</span>) 入面，念頭係 ____，洗手係 ____。',
+            opts: [
+              { en: 'compulsions; obsessions', zh: '強迫行為；強迫念頭' },
+              { en: 'obsessions; compulsions', zh: '強迫念頭 (<span class="eng-term">Obsessions</span>)；強迫行為 (<span class="eng-term">Compulsions</span>)' },
+              { en: 'delusions; hallucinations', zh: '妄想；幻覺' },
+              { en: 'panic attacks; phobias', zh: '驚恐發作；恐懼症' }
+            ],
+            ans: 1,
+            expEn: 'Correct: Obsessions = unwanted, intrusive thoughts/images; Compulsions = repetitive behaviors or mental acts performed to neutralize the anxiety from obsessions.',
+            expZh: '點解啱：<span class="eng-term">Obsessions</span> 係揮之不去嘅念頭；<span class="eng-term">Compulsions</span> 係用嚟減輕焦慮嘅重複行為。'
+          },
+          {
+            id: 'l10_m4',
+            ref: 'Lec 10 · Personality Disorders',
+            qEn: 'Which personality disorder is characterized by pervasive instability in relationships, intense fear of abandonment, impulsivity, and rapid mood swings?',
+            qZh: '邊一種人格障礙嘅特徵係人際關係極唔穩定、極度驚被遺棄、衝動行為同情緒大起大落？',
+            opts: [
+              { en: 'Antisocial Personality Disorder', zh: '反社會型人格障礙 (<span class="eng-term">Antisocial PD</span>)' },
+              { en: 'Borderline Personality Disorder', zh: '邊緣型人格障礙 (<span class="eng-term">Borderline PD</span>)' },
+              { en: 'Narcissistic Personality Disorder', zh: '自戀型人格障礙 (<span class="eng-term">Narcissistic PD</span>)' },
+              { en: 'Avoidant Personality Disorder', zh: '迴避型人格障礙' }
+            ],
+            ans: 1,
+            expEn: 'Correct: Borderline Personality Disorder (BPD) centers on emotional dysregulation, unstable self-image/relationships, and frantic efforts to avoid abandonment. Why distractors fail: Antisocial PD centers on disregard for others’ rights/lack of remorse; Narcissistic PD centers on grandiosity and need for admiration.',
+            expZh: '點解啱：<span class="eng-term">Borderline PD</span> 核心係情緒同關係極唔穩定、好驚被拋棄；<span class="eng-term">Antisocial</span> 係漠視他人權益無內疚感。'
+          },
+          {
+            id: 'l10_m5',
+            ref: 'Lec 10 · Etiology (Diathesis-Stress)',
+            qEn: 'According to the Diathesis-Stress Model, a psychological disorder such as Major Depressive Disorder develops when:',
+            qZh: '根據素質-壓力模型 (<span class="eng-term">Diathesis-Stress Model</span>)，重度抑鬱症等心理障礙通常喺咩情況下發病？',
+            opts: [
+              { en: 'Genetic vulnerability alone guarantees the disorder regardless of environment.', zh: '單靠基因脆弱性就一定會發病，唔關環境事。' },
+              { en: 'An underlying biological/psychological predisposition (diathesis) interacts with significant environmental stressors.', zh: '內在脆弱素質 (<span class="eng-term">diathesis</span>) 同重大環境壓力 (<span class="eng-term">stress</span>) 互相作用。' },
+              { en: 'A person has poor moral character.', zh: '個人品格有問題。' },
+              { en: 'Only after a single childhood dream.', zh: '只係因為發咗一個童年噩夢。' }
+            ],
+            ans: 1,
+            expEn: 'Correct: Diathesis = predisposing vulnerability (genetic, neurochemical, cognitive); Stress = triggering life adversity. Neither alone is usually sufficient.',
+            expZh: '點解啱：<span class="eng-term">Diathesis</span>（先天/內在易感性）加上 <span class="eng-term">Stress</span>（後天生活壓力）互相觸發先會發病。'
+          }
+        ],
+        tf: [
+          {
+            id: 'l10_tf1',
+            ref: 'Lec 10 · Diagnostic Manuals (DSM-5 vs. DSM-4)',
+            stmtEn: 'The DSM-5 continues to use the five-axis (multi-axial) diagnostic system introduced in the DSM-IV.',
+            stmtZh: '<span class="eng-term">DSM-5</span> 繼續沿用 <span class="eng-term">DSM-IV</span> 嘅五軸 (<span class="eng-term">multi-axial</span>) 診斷系統。',
+            ans: false,
+            trapEn: 'EXAM TRAP: DSM-5 DROPPED the multi-axial system (Axes I–V) and moved to a non-axial categorical/dimensional system aligned more closely with ICD-11!',
+            trapZh: '考試大伏位：<span class="eng-term">DSM-5</span> 已經「取消咗」DSM-IV 嘅五軸系統，改用非軸向分類並同 <span class="eng-term">ICD-11</span> 接軌！'
+          },
+          {
+            id: 'l10_tf2',
+            ref: 'Lec 10 · Schizophrenia vs. DID',
+            stmtEn: 'Schizophrenia literally means "split personality," where a person switches between two or more distinct identities.',
+            stmtZh: '思覺失調 (<span class="eng-term">Schizophrenia</span>) 嘅意思就係「多重人格分裂」，病人會喺幾個唔同身份之間切換。',
+            ans: false,
+            trapEn: 'EXAM TRAP: Switching between distinct identities is Dissociative Identity Disorder (DID), NOT schizophrenia! Schizophrenia means a split from reality (psychosis: delusions/hallucinations).',
+            trapZh: '考試大伏位：幾個身份切換係解離性身份障礙 (<span class="eng-term">DID</span>)！<span class="eng-term">Schizophrenia</span> 係同「現實脫節」（幻覺、妄想），唔係多重人格！'
+          },
+          {
+            id: 'l10_tf3',
+            ref: 'Lec 10 · Narcissistic Personality Disorder',
+            stmtEn: 'Vulnerable narcissism is characterized by hypersensitivity to criticism, insecurity, and fragile self-esteem, unlike the overt arrogance of grandiose narcissism.',
+            stmtZh: '脆弱型自戀 (<span class="eng-term">Vulnerable narcissism</span>) 嘅特徵係對批評極度敏感、無安全感同自尊脆弱，同誇大型自戀 (<span class="eng-term">Grandiose</span>) 嘅高調傲慢唔同。',
+            ans: true,
+            trapEn: 'CORRECT: Both share entitlement and self-absorption, but grandiose narcissists are loud/dominant whereas vulnerable narcissists are defensive, anxious, and easily hurt.',
+            trapZh: '啱！兩種自戀都以自我為中心，但 <span class="eng-term">Grandiose</span> 係高調霸道，<span class="eng-term">Vulnerable</span> 係玻璃心、極怕批評。'
+          },
+          {
+            id: 'l10_tf4',
+            ref: 'Lec 10 · Criteria of Abnormality (4 Ds)',
+            stmtEn: 'Unusual or statistically rare behavior (Deviance) by itself is sufficient to diagnose a psychological disorder.',
+            stmtZh: '只要一個人嘅行為喺統計上好罕見（偏離常態 <span class="eng-term">Deviance</span>），就足夠診斷佢有心理障礙。',
+            ans: false,
+            trapEn: 'EXAM TRAP: Genius IQ or eccentric hobbies are statistically deviant but NOT disorders! Diagnosis considers the 4 Ds: Deviance, Distress, Dysfunction (impairing daily life), and Danger.',
+            trapZh: '考試伏位：單係「罕見」唔等於有病（天才都好罕見！）。要配合 4Ds：偏離 (<span class="eng-term">Deviance</span>)、痛苦 (<span class="eng-term">Distress</span>)、功能受損 (<span class="eng-term">Dysfunction</span>) 同危險 (<span class="eng-term">Danger</span>)。'
+          }
+        ],
+        spot: [
+          {
+            id: 'l10_s1',
+            ref: 'Lec 10 · Mood Disorders',
+            promptEn: 'For the past month, Sara has felt persistently empty, lost all interest in her favorite hobbies, sleeps 12 hours a day, and feels worthless. Name the symptom of "loss of pleasure/interest" AND the likely disorder.',
+            promptZh: '過去一個月，Sara 持續感到空虛、對以往鍾意嘅興趣完全失去快感、日瞓 12 個鐘、覺得自己毫無價值。請問「失去快感」呢個症狀叫咩？（答症狀英文名）',
+            answer: 'Anhedonia',
+            aliases: ['anhedonia', 'major depressive disorder', 'mdd', 'anhedonia mdd'],
+            expEn: 'Anhedonia (loss of pleasure/interest) is a core symptom of Major Depressive Disorder (MDD), which requires ≥2 weeks of symptoms.',
+            expZh: '<span class="eng-term">Anhedonia</span>（快感缺失）係重度抑鬱症 (<span class="eng-term">MDD</span>) 嘅核心症狀之一（需持續至少兩星期）。'
+          },
+          {
+            id: 'l10_s2',
+            ref: 'Lec 10 · Anxiety Disorders',
+            promptEn: 'Out of nowhere while sitting on the bus, David experiences a sudden surge of terror, pounding heart, shortness of breath, and feels like he is having a heart attack for 10 minutes. He now constantly fears having another attack. Name this disorder.',
+            promptZh: 'David 坐巴士嗰陣無端端突然極度恐慌、心跳狂飆、唞唔到氣，以為自己心臟病發，維持 10 分鐘；之後佢日日驚再發作。呢個係咩障礙？',
+            answer: 'Panic disorder',
+            aliases: ['panic disorder', 'panic attack'],
+            expEn: 'Panic Disorder involves recurrent, unexpected panic attacks plus persistent worry about future attacks—distinct from GAD’s chronic, free-floating worry.',
+            expZh: '<span class="eng-term">Panic disorder</span>（驚恐症）係突發、劇烈嘅驚恐發作加持續擔心再發作；唔同於 <span class="eng-term">GAD</span> 嘅長期廣泛性擔憂。'
+          },
+          {
+            id: 'l10_s3',
+            ref: 'Lec 10 · Dissociative Disorders',
+            promptEn: 'After severe stress, Maya feels as if she is floating outside her own body watching herself like a movie character, though she knows it’s not really happening. Name this dissociative experience.',
+            promptZh: '經歷極大壓力後，Maya 覺得自己好似靈魂出竅喺出面望住自己做戲咁，但佢理智上知道唔係真。呢種解離體驗叫咩？',
+            answer: 'Depersonalization',
+            aliases: ['depersonalization', 'depersonalisation', 'depersonalization disorder'],
+            expEn: 'Depersonalization is feeling detached from one’s own body/self; Derealization is feeling that the external world is unreal or dreamlike.',
+            expZh: '<span class="eng-term">Depersonalization</span>（人格解體）係覺得脫離自己身體；<span class="eng-term">Derealization</span> 係覺得外在世界好唔真實。'
+          },
+          {
+            id: 'l10_s4',
+            ref: 'Lec 10 · Neurodevelopmental Disorders',
+            promptEn: 'A 6-year-old boy shows persistent deficits in social communication/eye contact alongside restricted, repetitive interests and strong adherence to routines. Name this neurodevelopmental disorder.',
+            promptZh: '一個 6 歲男童持續喺社交互動同眼神接觸上有困難，同時有狹窄重複嘅興趣同非常執著於日常規律。呢個係咩神經發育障礙？',
+            answer: 'Autism Spectrum Disorder',
+            aliases: ['autism spectrum disorder', 'asd', 'autism'],
+            expEn: 'Autism Spectrum Disorder (ASD) is characterized by persistent deficits in social communication/interaction plus restricted, repetitive patterns of behavior.',
+            expZh: '自閉症譜系障礙 (<span class="eng-term">ASD</span>) 兩大核心特徵：社交溝通困難 + 局限重複嘅行為或興趣。'
+          }
+        ],
+        spelling: [
+          { word: 'schizophrenia', defEn: 'Severe psychotic disorder involving delusions, hallucinations, and negative symptoms.', defZh: '思覺失調：涉及妄想、幻覺及陰性症狀嘅嚴重精神障礙。' },
+          { word: 'anhedonia', defEn: 'Inability to experience pleasure from normally enjoyable activities.', defZh: '快感缺失：對平時開心嘅活動失去快感。' },
+          { word: 'avolition', defEn: 'Severe lack of motivation or drive to initiate goal-directed activities.', defZh: '意志缺乏：嚴重缺乏動力去開始日常活動。' },
+          { word: 'hallucination', defEn: 'A false sensory perception (e.g., hearing voices) without an external stimulus.', defZh: '幻覺：無外在刺激下出現嘅虛假感官知覺。' },
+          { word: 'delusion', defEn: 'A fixed, false belief held despite clear contrary evidence.', defZh: '妄想：即使有相反證據仍然堅信不移嘅錯誤信念。' },
+          { word: 'depersonalization', defEn: 'Feeling detached from or observing one’s own body or mind from outside.', defZh: '人格解體：覺得脫離自己身體或好似旁觀自己。' },
+          { word: 'dissociative', defEn: 'Disorders involving disruptions in memory, awareness, or identity.', defZh: '解離性（障礙）：記憶、意識或身份出現斷裂。' },
+          { word: 'diathesis', defEn: 'An underlying biological or psychological predisposition to a disorder.', defZh: '易感素質：先天或內在嘅發病脆弱性。' },
+          { word: 'compulsion', defEn: 'A repetitive behavior or mental act performed to reduce obsession-driven anxiety.', defZh: '強迫行為：用嚟減輕強迫念頭焦慮嘅重複行為。' },
+          { word: 'narcissistic', defEn: 'Personality disorder marked by grandiosity/fragility, entitlement, and low empathy.', defZh: '自戀型（人格障礙）：誇大或脆弱自尊、欠缺同理心。' }
+        ],
+        essay: {
+          id: 'essay_l10',
+          titleEn: 'Lec 10 Essay: Diagnosing & Explaining Major Depressive Disorder vs. Schizophrenia',
+          titleZh: '第 10 課論文：重度抑鬱症 vs 思覺失調嘅診斷與成因',
+          promptEn: 'Discuss the 4 Ds of abnormality and how DSM-5/ICD-11 classify disorders. Then compare the core symptoms and biopsychosocial (diathesis-stress) causes of Major Depressive Disorder (MDD) and Schizophrenia.',
+          promptZh: '討論異常行為嘅 4Ds 標準同 <span class="eng-term">DSM-5 / ICD-11</span> 嘅分類作用，然後比較重度抑鬱症 (<span class="eng-term">MDD</span>) 同思覺失調 (<span class="eng-term">Schizophrenia</span>) 嘅核心症狀同素質-壓力成因。',
+          thesisEn: 'Clinical diagnosis relies on convergent criteria (4 Ds) within DSM-5/ICD-11, and both MDD and Schizophrenia illustrate how genetic/neurobiological vulnerabilities interact with environmental stress.',
+          thesisZh: '臨床診斷結合 4Ds 同 DSM-5/ICD-11，而 MDD 同思覺失調都印證咗基因/神經脆弱性點樣同環境壓力互動引致發病。',
+          bodyEn: [
+            '1. 4 Ds & Classification: Deviance, Distress, Dysfunction, Danger. DSM-5 dropped DSM-IV’s multi-axial system to improve clinical utility and align with ICD-11, though labeling risks stigma.',
+            '2. MDD: Persistent depressed mood, anhedonia (≥2 weeks). Diathesis-stress involves serotonin/norepinephrine, cognitive distortions (learned helplessness), and major life losses.',
+            '3. Schizophrenia: Positive symptoms (delusions, hallucinations) vs. Negative symptoms (avolition, anhedonia, flat affect). Involves dopamine dysregulation, enlarged ventricles, high heritability (~50% MZ twins) + prenatal/environmental stress.'
+          ],
+          bodyZh: [
+            '1. 4Ds 與分類：偏離、痛苦、功能受損、危險；DSM-5 取消五軸系統並同 ICD-11 接軌，但診斷標籤要注意污名化風險。',
+            '2. MDD：持續低落、快感缺失（≥2 星期）；涉及血清素、負面認知同生活創傷。',
+            '3. 思覺失調：陽性症狀（幻覺妄想）vs 陰性症狀（意志缺乏、情感平淡）；涉及多巴胺失調、高度遺傳加環境壓力。'
+          ],
+          evalEn: 'Evaluation: Categorical manuals simplify communication and treatment matching, but high comorbidity and symptom overlap show why dimensional and culturally sensitive assessment is essential.',
+          evalZh: '評價：分類手冊方便溝通同配對治療，但共病率 (<span class="eng-term">comorbidity</span>) 高，所以要配合維度同文化敏感度去評估。',
+          keyTerms: ['4 Ds', 'DSM-5 vs. ICD-11', 'Anhedonia', 'Positive vs. Negative Symptoms', 'Diathesis-Stress Model', 'Dopamine / Serotonin'],
+          refs: ['Lec 10 · Abnormality & DSM-5', 'Lec 10 · Schizophrenia', 'Lec 10 · Mood Disorders'],
+          rubric: [
+            'Defines all 4 Ds of abnormality accurately.',
+            'Notes DSM-5’s shift away from DSM-IV’s multi-axial system and mentions stigma/comorbidity.',
+            'Accurately contrasts MDD symptoms (anhedonia, ≥2 weeks) with Schizophrenia (positive vs. negative).',
+            'Applies the Diathesis-Stress Model to both disorders with biological and environmental factors.',
+            'Provides a critical evaluation of categorical diagnosis.'
+          ]
+        }
+      },
+
+      {
+        id: 'lec11',
+        shortTitle: 'Lec 11: Stress & Health',
+        titleEn: 'Lecture 11: Stress, Health & Positive Psychology',
+        titleZh: '第 11 課：壓力、健康與正向心理學',
+        mcqs: [
+          {
+            id: 'l11_m1',
+            ref: 'Lec 11 · Biological Stress Pathways (SAM vs. HPA)',
+            qEn: 'Which biological stress pathway acts FAST (within seconds) via the sympathetic nervous system to release adrenaline (epinephrine) and noradrenaline?',
+            qZh: '邊一條生理壓力路徑反應「最快」（幾秒內），透過交感神經系統釋放腎上腺素 (<span class="eng-term">epinephrine</span>)？',
+            opts: [
+              { en: 'HPA axis (Hypothalamic-Pituitary-Adrenal)', zh: '<span class="eng-term">HPA axis</span>（下丘腦-垂體-腎上腺軸）' },
+              { en: 'SAM axis (Sympathetic-Adrenal-Medullary)', zh: '<span class="eng-term">SAM axis</span>（交感神經-腎上腺髓質軸）' },
+              { en: 'Parasympathetic recovery axis', zh: '副交感神經恢復軸' },
+              { en: 'Eudaimonic pathway', zh: '幸福路徑' }
+            ],
+            ans: 1,
+            expEn: 'Correct: The SAM axis is the rapid "fight-or-flight" neural pathway releasing epinephrine/norepinephrine from the adrenal medulla. Why distractors fail: The HPA axis is the SLOWER endocrine pathway releasing cortisol from the adrenal cortex.',
+            expZh: '點解啱：<span class="eng-term">SAM axis</span> 係極速戰或逃路徑（釋放腎上腺素）；<span class="eng-term">HPA axis</span> 係較慢嘅內分泌路徑（釋放皮質醇 <span class="eng-term">cortisol</span>）。'
+          },
+          {
+            id: 'l11_m2',
+            ref: 'Lec 11 · Selye’s General Adaptation Syndrome (GAS)',
+            qEn: 'During exam month, a student initially feels shocked (Stage 1), then copes intensely for three weeks while staying alert (Stage 2), and finally catches a bad flu and collapses from burnout (Stage 3). In Selye’s GAS, these three stages are:',
+            qZh: '考試月期間，學生一開始好震驚（階段 1），之後撐住溫足三個禮拜（階段 2），最後病倒兼耗盡（階段 3）。喺 Selye 嘅 <span class="eng-term">GAS</span> 入面，呢三個階段依次係：',
+            opts: [
+              { en: 'Alarm → Resistance → Exhaustion', zh: '警覺期 (<span class="eng-term">Alarm</span>) → 抵抗期 (<span class="eng-term">Resistance</span>) → 耗竭期 (<span class="eng-term">Exhaustion</span>)' },
+              { en: 'Primary → Secondary → Tertiary', zh: '初級 → 次級 → 三級' },
+              { en: 'Resistance → Alarm → Recovery', zh: '抵抗 → 警覺 → 恢復' },
+              { en: 'Eustress → Distress → Homeostasis', zh: '良性壓力 → 惡性壓力 → 恆定' }
+            ],
+            ans: 0,
+            expEn: 'Correct: Selye’s GAS progresses through Alarm (initial shock/SAM activation), Resistance (sustained coping/high cortisol), and Exhaustion (depleted resources, immune suppression, illness).',
+            expZh: '點解啱：記住順序 <span class="eng-term">A-R-E</span>：<span class="eng-term">Alarm</span>（警覺）→ <span class="eng-term">Resistance</span>（抵抗）→ <span class="eng-term">Exhaustion</span>（耗竭，免疫力下跌易病）。'
+          },
+          {
+            id: 'l11_m3',
+            ref: 'Lec 11 · Stress Appraisal (Lazarus)',
+            qEn: 'When facing a tough final exam, evaluating "How threatening or important is this exam to me?" is ____ appraisal, whereas evaluating "Do I have the time and study skills to handle it?" is ____ appraisal.',
+            qZh: '面對好難嘅期末考，評估「呢份卷對我有幾大威脅？」係 ____ 評估，而評估「我有冇足夠時間同能力應付？」係 ____ 評估。',
+            opts: [
+              { en: 'secondary; primary', zh: '次級；初級' },
+              { en: 'primary; secondary', zh: '初級 (<span class="eng-term">Primary</span>)；次級 (<span class="eng-term">Secondary</span>)' },
+              { en: 'problem-focused; emotion-focused', zh: '問題導向；情緒導向' },
+              { en: 'hedonic; eudaimonic', zh: '享樂；實現' }
+            ],
+            ans: 1,
+            expEn: 'Correct: Primary appraisal evaluates the stakes/threat of the stressor; Secondary appraisal evaluates one’s coping resources and options.',
+            expZh: '點解啱：<span class="eng-term">Primary appraisal</span> 睇件事大唔大鑊；<span class="eng-term">Secondary appraisal</span> 睇自己有冇資源應付。'
+          },
+          {
+            id: 'l11_m4',
+            ref: 'Lec 11 · Coping Strategies',
+            qEn: 'After failing a midterm, Ben makes a concrete study schedule and visits his professor during office hours to fix his weak topics. This is an example of:',
+            qZh: '期中考肥佬之後，Ben 訂立具體溫書時間表同約教授問書去補底。呢個係屬於：',
+            opts: [
+              { en: 'Emotion-focused coping', zh: '情緒導向應對 (<span class="eng-term">Emotion-focused coping</span>)' },
+              { en: 'Problem-focused coping', zh: '問題導向應對 (<span class="eng-term">Problem-focused coping</span>)' },
+              { en: 'Learned helplessness', zh: '習得無助' },
+              { en: 'Denial', zh: '否認' }
+            ],
+            ans: 1,
+            expEn: 'Correct: Problem-focused coping directly tackles or modifies the source of stress (best when the stressor is controllable). Why distractors fail: Emotion-focused coping manages emotional distress (e.g., venting, mindfulness, reappraisal), which is especially helpful for uncontrollable stressors.',
+            expZh: '點解啱：<span class="eng-term">Problem-focused coping</span> 係直接解決壓力源頭（適合可控嘅事）；<span class="eng-term">Emotion-focused</span> 係調節情緒（適合無法改變嘅事）。'
+          },
+          {
+            id: 'l11_m5',
+            ref: 'Lec 11 · Positive Psychology (Hedonic vs. Eudaimonic)',
+            qEn: 'Which statement best distinguishes Hedonic well-being from Eudaimonic well-being?',
+            qZh: '邊一句最準確分辨享樂幸福感 (<span class="eng-term">Hedonic</span>) 同實現幸福感 (<span class="eng-term">Eudaimonic</span>)？',
+            opts: [
+              { en: 'Hedonic focuses on pleasure and positive emotions, whereas Eudaimonic focuses on meaning, purpose, and personal growth.', zh: '<span class="eng-term">Hedonic</span> 重視快樂同正面情緒；<span class="eng-term">Eudaimonic</span> 重視人生意義、目標同個人成長。' },
+              { en: 'Eudaimonic means eating delicious food and avoiding all discomfort.', zh: 'Eudaimonic 即係食好西同避開所有唔舒服。' },
+              { en: 'Hedonic well-being is only possible during chronic stress.', zh: 'Hedonic 只會喺長期壓力下出現。' },
+              { en: 'They are exact synonyms in positive psychology.', zh: '兩者喺正向心理學係完全同義詞。' }
+            ],
+            ans: 0,
+            expEn: 'Correct: Hedonic = pleasure, enjoyment, life satisfaction (subjective well-being); Eudaimonic = living authentically with purpose, mastery, and meaning.',
+            expZh: '點解啱：<span class="eng-term">Hedonic</span> 講開心享受；<span class="eng-term">Eudaimonic</span> 講意義、使命感同自我成長。'
+          }
+        ],
+        tf: [
+          {
+            id: 'l11_tf1',
+            ref: 'Lec 11 · SAM vs. HPA Axis',
+            stmtEn: 'The HPA axis is faster than the SAM axis and primarily releases adrenaline (epinephrine).',
+            stmtZh: '<span class="eng-term">HPA axis</span> 比 <span class="eng-term">SAM axis</span> 反應更快，而且主要釋放腎上腺素。',
+            ans: false,
+            trapEn: 'EXAM TRAP: Completely reversed! SAM = FAST (seconds) → adrenaline/noradrenaline. HPA = SLOWER (minutes/hours) → CORTISOL.',
+            trapZh: '考試大伏位：完全調轉咗！<span class="eng-term">SAM</span> = 快（腎上腺素）；<span class="eng-term">HPA</span> = 慢（皮質醇 <span class="eng-term">cortisol</span>）。'
+          },
+          {
+            id: 'l11_tf2',
+            ref: 'Lec 11 · Yerkes-Dodson Law',
+            stmtEn: 'According to the Yerkes-Dodson inverted-U curve, zero stress always produces the highest possible exam performance.',
+            stmtZh: '根據 Yerkes-Dodson 倒 U 曲線，完全零壓力永遠會帶嚟最高嘅考試表現。',
+            ans: false,
+            trapEn: 'EXAM TRAP: Too little arousal/stress leads to boredom and sluggishness; MODERATE (optimal) stress maximizes performance, while excessive stress impairs it.',
+            trapZh: '考試伏位：零壓力會令人太放鬆無動力；適中 (<span class="eng-term">moderate</span>) 壓力先係表現最佳點，過高先會表現大跌！'
+          },
+          {
+            id: 'l11_tf3',
+            ref: 'Lec 11 · Coping Strategies',
+            stmtEn: 'Emotion-focused coping is always maladaptive and inferior to problem-focused coping.',
+            stmtZh: '情緒導向應對 (<span class="eng-term">Emotion-focused coping</span>) 永遠都係唔健康、差過問題導向應對。',
+            ans: false,
+            trapEn: 'EXAM TRAP: When a stressor is UNCONTROLLABLE (e.g., bereavement or waiting for medical results), healthy emotion-focused coping (social support, cognitive reappraisal, acceptance) is actually MORE adaptive!',
+            trapZh: '考試伏位：面對「無法改變」嘅壓力（例如親人離世），健康嘅情緒導向應對（尋求支持、認知重評）反而更有用！'
+          },
+          {
+            id: 'l11_tf4',
+            ref: 'Lec 11 · Psychoneuroimmunology',
+            stmtEn: 'Chronic, prolonged elevation of cortisol suppresses immune function, making individuals more vulnerable to infections and slower wound healing.',
+            stmtZh: '長期過高嘅皮質醇 (<span class="eng-term">cortisol</span>) 會抑制免疫系統，令人更易感染同傷口癒合得慢。',
+            ans: true,
+            trapEn: 'CORRECT: While short-term stress mobilizes energy adaptively, chronic HPA activation and sustained cortisol suppress lymphocytes and natural killer cells.',
+            trapZh: '啱！短期壓力有幫助，但長期高皮質醇會壓抑免疫細胞，令身體易病。'
+          }
+        ],
+        spot: [
+          {
+            id: 'l11_s1',
+            ref: 'Lec 11 · HPA Axis Hormone',
+            promptEn: 'During prolonged stress, the hypothalamus signals the pituitary gland to release ACTH, which stimulates the adrenal cortex to secrete this primary stress hormone. Name this hormone.',
+            promptZh: '喺長期壓力下，下丘腦指示垂體分泌 ACTH，再刺激腎上腺皮質分泌呢種主要壓力荷爾蒙。佢叫咩名？',
+            answer: 'Cortisol',
+            aliases: ['cortisol'],
+            expEn: 'Cortisol is the signature glucocorticoid hormone of the HPA axis, mobilizing glucose but suppressing immunity when chronically elevated.',
+            expZh: '<span class="eng-term">Cortisol</span>（皮質醇）係 HPA 軸嘅主要荷爾蒙，長期過高會損害免疫力同海馬體。'
+          },
+          {
+            id: 'l11_s2',
+            ref: 'Lec 11 · Health Psychology Model',
+            promptEn: 'Unlike the traditional biomedical model that looks only at germs and genes, this model explains health and illness as the interaction of biological, psychological, and social factors. Name this model.',
+            promptZh: '唔同於傳統淨係睇細菌同基因嘅生物醫學模型，呢個模型認為健康係由生理、心理同社會因素共同決定。佢叫咩模型？',
+            answer: 'Biopsychosocial model',
+            aliases: ['biopsychosocial model', 'biopsychosocial'],
+            expEn: 'The Biopsychosocial Model integrates biological predispositions, psychological habits/stress, and social support/culture.',
+            expZh: '<span class="eng-term">Biopsychosocial model</span>（生物-心理-社會模型）全面考慮三方面對健康嘅影響。'
+          },
+          {
+            id: 'l11_s3',
+            ref: 'Lec 11 · Positive Psychology',
+            promptEn: 'A medical volunteer works exhausting 12-hour shifts in a rural clinic. Even though it is not physically "pleasurable," she feels deeply fulfilled because her work has purpose and meaning. Which type of well-being is this?',
+            promptZh: '一位義工醫生喺偏遠診所每日做足 12 個鐘，雖然身體好攰唔算「享樂」，但佢覺得好充實好有意義。呢種係邊種幸福感？',
+            answer: 'Eudaimonic well-being',
+            aliases: ['eudaimonic well-being', 'eudaimonic', 'eudaimonia'],
+            expEn: 'Eudaimonic well-being centers on meaning, purpose, virtue, and self-realization rather than mere hedonic pleasure.',
+            expZh: '<span class="eng-term">Eudaimonic well-being</span> 強調人生意義、價值同使命感，即使過程辛苦都感到充實。'
+          },
+          {
+            id: 'l11_s4',
+            ref: 'Lec 11 · Stress & Coping',
+            promptEn: 'The capacity to bounce back and adapt positively in the face of significant adversity, trauma, or chronic stress is known as:',
+            promptZh: '喺面對重大逆境、創傷或長期壓力之後，能夠反彈並正面適應嘅能力叫咩？',
+            answer: 'Resilience',
+            aliases: ['resilience', 'psychological resilience'],
+            expEn: 'Resilience is supported by flexible coping, optimism, emotion regulation, and strong social support.',
+            expZh: '<span class="eng-term">Resilience</span>（抗逆力/心理韌性）可以透過社會支持、靈活應對同樂觀思維去培養。'
+          }
+        ],
+        spelling: [
+          { word: 'cortisol', defEn: 'Primary stress hormone released by the adrenal cortex via the HPA axis.', defZh: '皮質醇：HPA 軸釋放嘅主要壓力荷爾蒙。' },
+          { word: 'epinephrine', defEn: 'Adrenaline; fast-acting stress hormone released via the SAM axis.', defZh: '腎上腺素：SAM 軸快速釋放嘅荷爾蒙。' },
+          { word: 'hypothalamic', defEn: 'Relating to the hypothalamus, the brain’s stress-response control center.', defZh: '下丘腦嘅：啟動壓力軸嘅腦部指揮中心。' },
+          { word: 'pituitary', defEn: 'Endocrine "master gland" that releases ACTH in the HPA axis.', defZh: '腦垂體：喺 HPA 軸中分泌 ACTH 嘅內分泌腺。' },
+          { word: 'resilience', defEn: 'Ability to adapt positively and recover from adversity or stress.', defZh: '抗逆力：面對逆境後反彈同適應嘅能力。' },
+          { word: 'biopsychosocial', defEn: 'Model integrating biological, psychological, and social factors in health.', defZh: '生物-心理-社會（模型）：全面解釋健康與疾病。' },
+          { word: 'eudaimonic', defEn: 'Well-being derived from meaning, purpose, and personal growth.', defZh: '實現型（幸福感）：源自人生意義同成長。' },
+          { word: 'hedonic', defEn: 'Well-being derived from pleasure, enjoyment, and positive emotion.', defZh: '享樂型（幸福感）：源自快樂同正面情緒。' },
+          { word: 'homeostasis', defEn: 'The body’s maintenance of a stable internal physiological balance.', defZh: '體內恆定：身體維持內部生理平衡嘅狀態。' },
+          { word: 'psychoneuroimmunology', defEn: 'Study of how psychological stress interacts with the nervous and immune systems.', defZh: '心理神經免疫學：研究心理、神經同免疫系統嘅互動。' }
+        ],
+        essay: {
+          id: 'essay_l11',
+          titleEn: 'Lec 11 Essay: Stress Pathways (SAM/HPA), Coping & Positive Psychology',
+          titleZh: '第 11 課論文：壓力生理路徑、應對策略與正向心理學',
+          promptEn: 'Trace how chronic academic stress affects physical health via Selye’s GAS and the SAM vs. HPA axes. Then discuss how Lazarus’s appraisal model, coping strategies, and hedonic/eudaimonic well-being promote resilience.',
+          promptZh: '解釋長期學業壓力點樣透過 Selye 嘅 <span class="eng-term">GAS</span> 同 <span class="eng-term">SAM / HPA</span> 路徑影響身體健康，再討論 Lazarus 認知評估、應對策略同兩種幸福感點樣提升抗逆力。',
+          thesisEn: 'While acute stress activates adaptive SAM fight-or-flight responses, chronic HPA cortisol elevation leads to GAS exhaustion and immune suppression—making cognitive appraisal, flexible coping, and eudaimonic meaning vital buffers.',
+          thesisZh: '短期壓力靠 SAM 軸幫我哋應戰，但長期 HPA 高皮質醇會導致 GAS 耗竭同免疫力下跌；透過認知評估、靈活應對同建立人生意義可以有效緩衝壓力。',
+          bodyEn: [
+            '1. Biological Pathways & GAS: Acute stress triggers fast SAM (epinephrine) in Alarm stage; chronic stress sustains HPA (cortisol) through Resistance until Exhaustion suppresses immunity (psychoneuroimmunology).',
+            '2. Appraisal & Coping: Lazarus’s primary (threat) and secondary (resources) appraisals shape stress intensity. Problem-focused coping fits controllable stressors (study plan), while emotion-focused coping (reappraisal, social support) fits uncontrollable ones.',
+            '3. Positive Psychology: Balancing hedonic recovery (rest, joy) with eudaimonic purpose (meaningful goals) strengthens resilience and biopsychosocial health.'
+          ],
+          bodyZh: [
+            '1. 生理路徑與 GAS：警覺期啟動快速 SAM（腎上腺素）；長期壓力令 HPA 持續分泌皮質醇，去到耗竭期就壓抑免疫系統。',
+            '2. 評估與應對：Lazarus 嘅初級同次級評估決定壓力大細；可控事用問題導向，不可控事用健康情緒導向。',
+            '3. 正向心理學：平衡 <span class="eng-term">Hedonic</span>（適度放鬆開心）同 <span class="eng-term">Eudaimonic</span>（長遠意義），增強抗逆力。'
+          ],
+          evalEn: 'Evaluation: Stress is not inherently harmful (Yerkes-Dodson optimal arousal); interventions work best when targeting all three biopsychosocial levels (sleep/exercise, cognitive reappraisal, and social support).',
+          evalZh: '評價：壓力唔係一味壞（Yerkes-Dodson 適中壓力表現最好），最有效嘅干預係同時照顧生理、心理同社交層面。',
+          keyTerms: ['SAM vs. HPA Axis', 'Cortisol', 'Selye’s GAS', 'Primary / Secondary Appraisal', 'Problem vs. Emotion-Focused', 'Hedonic vs. Eudaimonic'],
+          refs: ['Lec 11 · GAS & Biological Pathways', 'Lec 11 · Coping & Resilience', 'Lec 11 · Positive Psychology'],
+          rubric: [
+            'Accurately contrasts SAM (fast, epinephrine) and HPA (slow, cortisol) axes.',
+            'Maps all three stages of Selye’s GAS and links chronic cortisol to immune suppression.',
+            'Applies Lazarus’s primary and secondary appraisal to a concrete stress scenario.',
+            'Distinguishes when problem-focused vs. emotion-focused coping is most adaptive.',
+            'Integrates hedonic vs. eudaimonic well-being and the biopsychosocial model.'
+          ]
+        }
+      }
+    ];
+
+    const INTEGRATIVE_ESSAYS = [
+      {
+        id: 'essay_int1',
+        titleEn: 'Integrative Final Essay 1: Learning, Cognition & Biology in Phobias & MDD (Lec 7 + Lec 10 + Lec 11)',
+        titleZh: '跨課題綜合論文 1：結合學習、認知與生理因素解釋恐懼症及抑鬱症',
+        promptEn: 'Using a biopsychosocial framework, integrate Classical/Operant Conditioning (Lec 7), Diathesis-Stress & Diagnostic Criteria (Lec 10), and HPA-Axis Stress Mechanisms (Lec 11) to explain how anxiety/mood disorders develop and persist.',
+        promptZh: '用生物-心理-社會框架，結合古典/操作制約（Lec 7）、素質-壓力模型（Lec 10）同 HPA 壓力軸（Lec 11），解釋焦慮症/抑鬱症點樣形成同持續。',
+        thesisEn: 'Psychological disorders rarely stem from a single cause; instead, biological diatheses and chronic HPA stress interact with conditioned fear/avoidance loops to maintain clinical dysfunction.',
+        thesisZh: '心理障礙好少係單一成因，通常係先天脆弱素質同長期 HPA 壓力，加上條件制約同逃避循環互相強化所致。',
+        bodyEn: [
+          '1. Biological & Stress Diathesis (Lec 10 & 11): Genetic vulnerability + chronic life stress → prolonged HPA activation & elevated cortisol, disrupting mood regulation and neurotransmission.',
+          '2. Conditioning Maintenance Loops (Lec 7): Classical conditioning pairs cues with distress; operant negative reinforcement (avoidance/withdrawal) temporarily lowers anxiety/effort, preventing extinction and deepening MDD/phobias.',
+          '3. Clinical Criteria & Treatment: Symptoms cross into disorder when meeting the 4 Ds (distress, dysfunction); effective treatment combines exposure/behavioral activation (learning) with cognitive reappraisal and biological support.'
+        ],
+        bodyZh: [
+          '1. 生理同壓力素質（Lec 10 & 11）：遺傳易感性加長期壓力令 HPA 軸皮質醇長期過高，影響情緒神經傳遞。',
+          '2. 制約維持循環（Lec 7）：古典制約令線索觸發焦慮；操作制約嘅負強化（逃避社交/環境）短暫舒服但阻止咗消退。',
+          '3. 診斷與治療：達到 4Ds 就構成障礙，最有效係結合暴露/行為激活、認知重評同生理調節。'
+        ],
+        evalEn: 'Evaluation: Integrating Lec 7, 10, and 11 overcomes reductionism (purely biological or purely behavioral), showing why multimodal therapy yields lower relapse rates.',
+        evalZh: '評價：跨課題整合避免咗單一還原論，解釋到點解多模式治療復發率最低。',
+        keyTerms: ['Biopsychosocial', 'Diathesis-Stress', 'HPA Axis / Cortisol', 'Classical Conditioning', 'Negative Reinforcement', '4 Ds'],
+        refs: ['Lec 7 · Conditioning', 'Lec 10 · Mood & Anxiety Disorders', 'Lec 11 · HPA Axis'],
+        rubric: [
+          'Integrates biological vulnerability and HPA-axis cortisol mechanisms (Lec 10 + 11).',
+          'Applies classical conditioning and negative reinforcement accurately (Lec 7).',
+          'Connects symptoms to clinical abnormality criteria (4 Ds / DSM-5).',
+          'Proposes evidence-based intervention linking at least two lectures.',
+          'Demonstrates clear cross-chapter synthesis rather than isolated summaries.'
+        ]
+      },
+      {
+        id: 'essay_int2',
+        titleEn: 'Integrative Final Essay 2: Social Influence, Attribution & Stress in University Life (Lec 8 + Lec 9 + Lec 11)',
+        titleZh: '跨課題綜合論文 2：大學生活入面嘅人格、社會影響、歸因與壓力應對',
+        promptEn: 'Analyze a realistic university group-project crisis by integrating Big Five Personality traits (Lec 8), Attribution Biases & Group Dynamics (Lec 9), and Stress Appraisal & Coping (Lec 11).',
+        promptZh: '用一個真實嘅大學 Group Project 危機做例子，整合大五人格（Lec 8）、歸因偏誤與群體動力（Lec 9）同壓力評估與應對（Lec 11）進行分析。',
+        thesisEn: 'Group-project stress is amplified when personality clashes and social loafing trigger hostile internal attributions, yet structured communication, problem-focused coping, and social support restore both performance and well-being.',
+        thesisZh: 'Group project 壓力往往因為人格差異同社會惰化引發惡意內在歸因，但透過清晰分工、問題導向應對同正面支持可以化解危機。',
+        bodyEn: [
+          '1. Personality & Group Dynamics (Lec 8 & 9): Differences in Conscientiousness/Agreeableness interact with Social Loafing (free-riding) and Groupthink (nobody speaking up early about weak ideas).',
+          '2. Attribution Biases (Lec 9): Members commit the Fundamental Attribution Error / Actor-Observer Bias—blaming a quiet teammate’s "laziness" while excusing their own delays as "busy schedule."',
+          '3. Stress & Coping (Lec 11): High primary threat appraisal triggers SAM/HPA stress; shifting to Problem-Focused Coping (clear individual accountability) + Emotion-Focused reappraisal prevents GAS exhaustion.'
+        ],
+        bodyZh: [
+          '1. 人格與群體動力（Lec 8 & 9）：<span class="eng-term">Conscientiousness</span> 差異遇上 <span class="eng-term">Social loafing</span>（freeride）同 <span class="eng-term">Groupthink</span>（無人敢出聲）。',
+          '2. 歸因偏誤（Lec 9）：大家犯咗 <span class="eng-term">Actor-observer bias</span>，怪組員懶散但原諒自己忙。',
+          '3. 壓力與應對（Lec 11）：高威脅評估引發壓力；改用問題導向應對（清楚分工問責）加情緒調節可以避免耗竭。'
+        ],
+        evalEn: 'Evaluation: Recognizing situational factors (cultural interdependent harmony norms in HK universities) alongside individual traits helps students move from blame to constructive resilience.',
+        evalZh: '評價：同時考慮香港大學文化入面重視和諧嘅 <span class="eng-term">Interdependent</span> 規範同個人特質，有助將互相指責轉化為建設性抗逆。',
+        keyTerms: ['Conscientiousness', 'Social Loafing', 'Groupthink', 'Actor-Observer Bias', 'Primary/Secondary Appraisal', 'Problem-Focused Coping'],
+        refs: ['Lec 8 · Big Five & Culture', 'Lec 9 · Attribution & Groups', 'Lec 11 · Appraisal & Coping'],
+        rubric: [
+          'Applies at least two Big Five traits accurately to the group scenario (Lec 8).',
+          'Explains social loafing and/or groupthink clearly (Lec 9).',
+          'Applies FAE or Actor-Observer Bias to teammate conflict (Lec 9).',
+          'Applies Lazarus’s appraisal and problem/emotion-focused coping (Lec 11).',
+          'Offers a cohesive, practical synthesis with cultural or evaluative insight.'
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       PERSISTENT STATE (localStorage)
+       ===================================================================== */
+    const STORAGE_KEY = 'psyc1000b_studio_v1';
+    const DEFAULT_STATE = {
+      lang: 'bi',            // 'bi' | 'en' | 'zh'
+      activeTab: 'lec6',     // 'lec6'..'lec11' | 'arena'
+      activeSubTab: 'mcq',   // 'mcq' | 'tf' | 'spot' | 'spelling' | 'essay'
+      mcqAnswers: {},        // { qId: chosenIndex }
+      mcqFilter: 'all',      // 'all' | 'missed'
+      tfAnswers: {},         // { tfId: boolean }
+      spotResults: {},       // { spotId: { input, correct, revealed } }
+      spellingMode: 'tiles', // 'tiles' | 'type'
+      spellingMissedOnly: false,
+      spellingIndex: {},     // { lecId: 0..9 }
+      spellingMissed: {},    // { word: true }
+      spellingMastered: {},  // { word: true }
+      essayDrafts: {},       // { essayId: string }
+      essayRubrics: {},      // { essayId: [bool x 5] }
+      essayOpenModel: {}     // { essayId: bool }
+    };
+
+    let state = loadState();
+
+    // Transient UI state (not persisted)
+    let tileState = { word: '', pool: [], placed: [], diffHtml: '' };
+    let arena = {
+      active: false,
+      finished: false,
+      format: 'all',
+      length: 10,
+      useTimer: false,
+      secondsLeft: 0,
+      timerHandle: null,
+      questions: [],
+      idx: 0,
+      answers: [] // { lecId, correct }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { /* ignore quota errors */ }
+      renderHeaderStats();
+    }
+
+    /* =====================================================================
+       BILINGUAL HELPER & UTILITIES
+       ===================================================================== */
+    function bi(en, zh) {
+      if (state.lang === 'en') return `<span class="bi-en">${en}</span>`;
+      if (state.lang === 'zh') return `<span class="bi-zh-only">${zh}</span>`;
+      return `<span class="bi-en">${en}</span><span class="bi-zh">${zh}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function normalizeAns(s) {
+      return String(s || '').toLowerCase().replace(/[-_.,'"()]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function setLang(mode) {
+      state.lang = mode;
+      saveState();
+      updateLangButtons();
+      renderApp();
+    }
+
+    function updateLangButtons() {
+      ['bi', 'en', 'zh'].forEach(m => {
+        const el = document.getElementById('lang-' + m);
+        if (el) el.classList.toggle('active', state.lang === m);
+      });
+    }
+
+    function speakWord(word, rate = 1.0) {
+      if (!('speechSynthesis' in window)) {
+        const notice = document.getElementById('speech-fallback');
+        if (notice) notice.style.display = 'block';
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = rate;
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        const notice = document.getElementById('speech-fallback');
+        if (notice) notice.style.display = 'block';
+      }
+    }
+
+    /* =====================================================================
+       GLOBAL PROGRESS & MODALS
+       ===================================================================== */
+    function renderHeaderStats() {
+      let done = 0, correct = 0;
+      LECTURES.forEach(lec => {
+        lec.mcqs.forEach(q => {
+          if (state.mcqAnswers[q.id] !== undefined) {
+            done++;
+            if (state.mcqAnswers[q.id] === q.ans) correct++;
+          }
+        });
+        lec.tf.forEach(q => {
+          if (state.tfAnswers[q.id] !== undefined) {
+            done++;
+            if (state.tfAnswers[q.id] === q.ans) correct++;
+          }
+        });
+        lec.spot.forEach(q => {
+          if (state.spotResults[q.id]) {
+            done++;
+            if (state.spotResults[q.id].correct) correct++;
+          }
+        });
+      });
+      const acc = done ? Math.round((correct / done) * 100) : 0;
+      const pill = document.getElementById('global-mastery-pill');
+      if (pill) pill.textContent = `${done}/78 Drills · ${acc}% Acc`;
+    }
+
+    function openConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('open');
+    }
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.remove('open');
+    }
+    function confirmResetProgress() {
+      if (arena.timerHandle) clearInterval(arena.timerHandle);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      closeConfirmModal();
+      updateLangButtons();
+      renderNav();
+      renderApp();
+    }
+
+    function openGlossaryModal(lecId) {
+      const lec = LECTURES.find(l => l.id === lecId);
+      if (!lec) return;
+      document.getElementById('glossary-modal-title').textContent = `${lec.shortTitle} · 10 Key Terms`;
+      document.getElementById('glossary-modal-body').innerHTML = lec.spelling.map(item => `
+        <div class="glossary-item">
+          <div>
+            <div style="font-weight:800;color:var(--indigo);font-size:1rem;">${item.word}</div>
+            <div style="font-size:0.9rem;margin-top:2px;">${bi(item.defEn, item.defZh)}</div>
+          </div>
+          <button class="btn" onclick="speakWord('${item.word}', 1.0)">🔊 Speak</button>
+        </div>
+      `).join('');
+      document.getElementById('glossary-modal').classList.add('open');
+    }
+    function closeGlossaryModal() {
+      document.getElementById('glossary-modal').classList.remove('open');
+    }
+
+    /* =====================================================================
+       NAVIGATION
+       ========================================================= */
+    function renderNav() {
+      const nav = document.getElementById('top-nav');
+      let html = LECTURES.map(l => `
+        <button class="nav-tab ${state.activeTab === l.id ? 'active' : ''}" onclick="switchTab('${l.id}')">
+          ${l.shortTitle}
+        </button>
+      `).join('');
+      html += `
+        <button class="nav-tab arena-tab ${state.activeTab === 'arena' ? 'active' : ''}" onclick="switchTab('arena')">
+          Mixed Arena & Essay Studio
+        </button>
+      `;
+      nav.innerHTML = html;
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      renderNav();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchSubTab(subId) {
+      state.activeSubTab = subId;
+      saveState();
+      renderApp();
+    }
+
+    /* =====================================================================
+       MAIN RENDERER
+       ===================================================================== */
+    function renderApp() {
+      const main = document.getElementById('app-main');
+      if (state.activeTab === 'arena') {
+        main.innerHTML = renderArenaAndEssays();
+        return;
+      }
+      const lec = LECTURES.find(l => l.id === state.activeTab) || LECTURES[0];
+      const subTabs = [
+        { id: 'mcq', label: '1. MCQs (5)' },
+        { id: 'tf', label: '2. T/F Traps (4)' },
+        { id: 'spot', label: '3. Spot the Concept (4)' },
+        { id: 'spelling', label: '4. Spelling & Audio Lab (10)' },
+        { id: 'essay', label: '5. Mock Essay' }
+      ];
+
+      let bodyHtml = '';
+      if (state.activeSubTab === 'mcq') bodyHtml = renderMcqTab(lec);
+      else if (state.activeSubTab === 'tf') bodyHtml = renderTfTab(lec);
+      else if (state.activeSubTab === 'spot') bodyHtml = renderSpotTab(lec);
+      else if (state.activeSubTab === 'spelling') bodyHtml = renderSpellingTab(lec);
+      else if (state.activeSubTab === 'essay') bodyHtml = renderEssayCard(lec.essay);
+
+      main.innerHTML = `
+        <div class="lec-banner">
+          <div>
+            <h2>${lec.titleEn}</h2>
+            <div class="sub-zh">${lec.titleZh}</div>
+          </div>
+          <span class="ref-pill">${lec.shortTitle}</span>
+        </div>
+        <div class="sub-tabs">
+          ${subTabs.map(st => `
+            <button class="sub-tab ${state.activeSubTab === st.id ? 'active' : ''}" onclick="switchSubTab('${st.id}')">
+              ${st.label}
+            </button>
+          `).join('')}
+        </div>
+        ${bodyHtml}
+      `;
+    }
+
+    /* =====================================================================
+       SUB-TAB 1: MCQs
+       ===================================================================== */
+    function renderMcqTab(lec) {
+      const missedList = lec.mcqs.filter(q => state.mcqAnswers[q.id] !== undefined && state.mcqAnswers[q.id] !== q.ans);
+      const list = state.mcqFilter === 'missed' ? missedList : lec.mcqs;
+
+      let html = `
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="btn ${state.mcqFilter === 'all' ? 'active-filter' : ''}" onclick="setMcqFilter('all')">All (${lec.mcqs.length})</button>
+            <button class="btn ${state.mcqFilter === 'missed' ? 'active-filter' : ''}" onclick="setMcqFilter('missed')">Missed Only (${missedList.length})</button>
+          </div>
+          <button class="btn" onclick="resetLectureMcqs('${lec.id}')">Reset Lecture MCQs</button>
+        </div>
+      `;
+
+      if (list.length === 0) {
+        html += `<div class="card">No missed MCQs in this lecture! Great job. / 呢一課暫時無錯題！</div>`;
+        return html;
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      html += list.map((q, idx) => {
+        const chosen = state.mcqAnswers[q.id];
+        const answered = chosen !== undefined;
+        const isCorrect = chosen === q.ans;
+        return `
+          <div class="card">
+            <div class="q-header">
+              <span class="q-num">MCQ ${idx + 1}</span>
+              <span class="ref-pill">${q.ref}</span>
+            </div>
+            <div class="q-stem">${bi(q.qEn, q.qZh)}</div>
+            <div class="options-list">
+              ${q.opts.map((o, oi) => {
+                let cls = '';
+                if (answered) {
+                  if (oi === q.ans) cls = 'correct';
+                  else if (oi === chosen) cls = 'wrong';
+                }
+                return `
+                  <button class="opt-btn ${cls}" onclick="answerMcq('${q.id}', ${oi})">
+                    <span class="opt-letter">${letters[oi]}.</span>
+                    <span>${bi(o.en, o.zh)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="feedback-box ${isCorrect ? 'ok' : 'bad'}">
+                <div style="font-weight:800;margin-bottom:4px;">${isCorrect ? '✓ Correct! 答啱！' : '✕ Not quite. 唔緊要，睇下解釋：'}</div>
+                ${bi(q.expEn, q.expZh)}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+      return html;
+    }
+
+    function answerMcq(qId, optIdx) {
+      state.mcqAnswers[qId] = optIdx;
+      saveState();
+      renderApp();
+    }
+    function setMcqFilter(f) {
+      state.mcqFilter = f;
+      saveState();
+      renderApp();
+    }
+    function resetLectureMcqs(lecId) {
+      const lec = LECTURES.find(l => l.id === lecId);
+      if (lec) lec.mcqs.forEach(q => delete state.mcqAnswers[q.id]);
+      state.mcqFilter = 'all';
+      saveState();
+      renderApp();
+    }
+
+    /* =====================================================================
+       SUB-TAB 2: TRUE / FALSE EXAM TRAPS
+       ===================================================================== */
+    function renderTfTab(lec) {
+      return lec.tf.map((item, idx) => {
+        const chosen = state.tfAnswers[item.id];
+        const answered = chosen !== undefined;
+        const isCorrect = chosen === item.ans;
+        return `
+          <div class="card">
+            <div class="q-header">
+              <span class="q-num">Exam Trap ${idx + 1}</span>
+              <span class="ref-pill">${item.ref}</span>
+            </div>
+            <div class="q-stem">${bi(item.stmtEn, item.stmtZh)}</div>
+            <div class="tf-btn-row">
+              <button class="tf-btn ${answered ? (item.ans === true ? 'correct' : (chosen === true ? 'wrong' : '')) : ''}" onclick="answerTf('${item.id}', true)">TRUE 正確</button>
+              <button class="tf-btn ${answered ? (item.ans === false ? 'correct' : (chosen === false ? 'wrong' : '')) : ''}" onclick="answerTf('${item.id}', false)">FALSE 錯誤</button>
+            </div>
+            ${answered ? `
+              <div class="trap-alert">
+                <div class="trap-title">⚠ ${isCorrect ? 'Trap Dodged! 成功避伏！' : 'Exam Trap Alert! 中伏位提醒！'} (Answer: ${item.ans ? 'TRUE' : 'FALSE'})</div>
+                ${bi(item.trapEn, item.trapZh)}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerTf(tfId, val) {
+      state.tfAnswers[tfId] = val;
+      saveState();
+      renderApp();
+    }
+
+    /* =====================================================================
+       SUB-TAB 3: SPOT THE CONCEPT & FILL-IN-THE-BLANK
+       ===================================================================== */
+    function renderSpotTab(lec) {
+      return lec.spot.map((item, idx) => {
+        const res = state.spotResults[item.id];
+        return `
+          <div class="card">
+            <div class="q-header">
+              <span class="q-num">Scenario Drill ${idx + 1}</span>
+              <span class="ref-pill">${item.ref}</span>
+            </div>
+            <div class="q-stem">${bi(item.promptEn, item.promptZh)}</div>
+            <div class="input-row">
+              <input type="text" class="text-input" id="spot-in-${item.id}" placeholder="Type exact English psychology term..." value="${res ? escapeHtml(res.input || '') : ''}" onkeydown="if(event.key==='Enter') checkSpot('${lec.id}','${item.id}')" />
+              <button class="btn btn-amber" onclick="showSpotHint('${lec.id}','${item.id}')">Letter Hint</button>
+              <button class="btn btn-primary" onclick="checkSpot('${lec.id}','${item.id}')">Check</button>
+              <button class="btn" onclick="revealSpot('${lec.id}','${item.id}')">Reveal</button>
+            </div>
+            <div id="spot-hint-${item.id}"></div>
+            ${res ? `
+              <div class="feedback-box ${res.correct ? 'ok' : 'bad'}">
+                <div style="font-weight:800;margin-bottom:4px;">
+                  ${res.correct ? '✓ Spot on! 答啱！' : (res.revealed ? 'Answer Revealed:' : '✕ Not quite — Check the official term:')}
+                  <span class="eng-term">${item.answer}</span>
+                </div>
+                ${bi(item.expEn, item.expZh)}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function showSpotHint(lecId, spotId) {
+      const lec = LECTURES.find(l => l.id === lecId);
+      const item = lec.spot.find(s => s.id === spotId);
+      const hintStr = item.answer.split(' ').map(w => w[0] + '_'.repeat(Math.max(1, w.length - 1)) + ` (${w.length})`).join('   ');
+      const el = document.getElementById('spot-hint-' + spotId);
+      if (el) el.innerHTML = `<div class="hint-box">Hint: ${hintStr}</div>`;
+    }
+
+    function checkSpot(lecId, spotId) {
+      const lec = LECTURES.find(l => l.id === lecId);
+      const item = lec.spot.find(s => s.id === spotId);
+      const inp = document.getElementById('spot-in-' + spotId).value;
+      const norm = normalizeAns(inp);
+      const accepted = [item.answer, ...(item.aliases || [])].map(normalizeAns);
+      const ok = accepted.includes(norm);
+      state.spotResults[spotId] = { input: inp, correct: ok, revealed: false };
+      saveState();
+      renderApp();
+    }
+
+    function revealSpot(lecId, spotId) {
+      const lec = LECTURES.find(l => l.id === lecId);
+      const item = lec.spot.find(s => s.id === spotId);
+      state.spotResults[spotId] = { input: item.answer, correct: false, revealed: true };
+      saveState();
+      renderApp();
+    }
+
+    /* =====================================================================
+       SUB-TAB 4: SPELLING & PRONUNCIATION LAB
+       ===================================================================== */
+    function initTileState(word) {
+      if (tileState.word === word) return;
+      const chars = word.split('').map((ch, i) => ({ id: i, ch }));
+      // Deterministic-ish shuffle
+      for (let i = chars.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [chars[i], chars[j]] = [chars[j], chars[i]];
+      }
+      tileState = { word, pool: chars, placed: [], diffHtml: '' };
+    }
+
+    function renderSpellingTab(lec) {
+      let deck = lec.spelling;
+      if (state.spellingMissedOnly) {
+        deck = deck.filter(item => state.spellingMissed[item.word]);
+      }
+      const totalMissed = lec.spelling.filter(i => state.spellingMissed[i.word]).length;
+
+      let topBar = `
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="btn ${state.spellingMode === 'tiles' ? 'active-filter' : ''}" onclick="setSpellingMode('tiles')">Guided Tiles</button>
+            <button class="btn ${state.spellingMode === 'type' ? 'active-filter' : ''}" onclick="setSpellingMode('type')">Blind Typing</button>
+            <button class="btn ${state.spellingMissedOnly ? 'active-filter' : ''}" onclick="toggleSpellingMissedOnly()">Missed Only (${totalMissed})</button>
+          </div>
+          <button class="btn btn-teal" onclick="openGlossaryModal('${lec.id}')">Quick Glossary Peek (10)</button>
+        </div>
+        <div id="speech-fallback" style="display:none;margin-bottom:10px;" class="trap-alert">
+          Audio pronunciation is unavailable in this browser; please use the definition clues and Glossary Peek.
+        </div>
+      `;
+
+      if (deck.length === 0) {
+        return topBar + `<div class="card">No missed spelling words in this lecture! Toggle off "Missed Only" to practice all 10 terms.</div>`;
+      }
+
+      let curIdx = state.spellingIndex[lec.id] || 0;
+      if (curIdx >= deck.length) curIdx = 0;
+      const item = deck[curIdx];
+      initTileState(item.word);
+
+      const masteredBadge = state.spellingMastered[item.word] ? '<span class="ref-pill" style="background:var(--green-light);color:var(--green);border-color:var(--green-border);">✓ Mastered</span>' : '';
+
+      let interactiveArea = '';
+      if (state.spellingMode === 'tiles') {
+        interactiveArea = `
+          <div style="font-size:0.84rem;color:var(--text-muted);margin-top:8px;">Click scrambled tiles to build the word (click placed tiles to remove):</div>
+          <div class="tile-answer-box">
+            ${tileState.placed.length === 0
+              ? '<span style="color:var(--text-muted);font-size:0.86rem;">Your letters appear here...</span>'
+              : tileState.placed.map((t, pi) => `<button class="letter-tile placed" onclick="removeTile(${pi})">${t.ch}</button>`).join('')}
+          </div>
+          <div class="tile-pool">
+            ${tileState.pool.map((t, pi) => `<button class="letter-tile" onclick="placeTile(${pi})">${t.ch}</button>`).join('')}
+          </div>
+          <div class="pill-group" style="margin-top:12px;">
+            <button class="btn btn-primary" onclick="checkSpelling('${item.word}')">Check Spelling</button>
+            <button class="btn btn-amber" onclick="hintNextTile()">Next Letter Hint</button>
+            <button class="btn" onclick="resetTiles('${item.word}')">Clear</button>
+          </div>
+        `;
+      } else {
+        interactiveArea = `
+          <div class="input-row" style="margin-top:14px;">
+            <input type="text" class="text-input" id="spell-blind-input" placeholder="Type the exact spelling..." autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter') checkSpelling('${item.word}')" />
+            <button class="btn btn-primary" onclick="checkSpelling('${item.word}')">Check Spelling</button>
+          </div>
+        `;
+      }
+
+      return topBar + `
+        <div class="spelling-stage">
+          <div class="q-header">
+            <span class="q-num">Term ${curIdx + 1} of ${deck.length} (${item.word.length} letters)</span>
+            <div class="pill-group">
+              ${masteredBadge}
+              <button class="btn" onclick="speakWord('${item.word}', 1.0)">🔊 Speak (1.0x)</button>
+              <button class="btn" onclick="speakWord('${item.word}', 0.75)">🐢 Slow (0.75x)</button>
+            </div>
+          </div>
+          <div class="card" style="background:var(--surface-soft);margin-bottom:12px;">
+            ${bi(item.defEn, item.defZh)}
+          </div>
+          ${interactiveArea}
+          ${tileState.diffHtml ? `<div style="margin-top:14px;">${tileState.diffHtml}</div>` : ''}
+          <div style="display:flex;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px solid var(--border);">
+            <button class="btn" onclick="stepSpelling('${lec.id}', -1, ${deck.length})">← Previous</button>
+            <button class="btn btn-primary" onclick="stepSpelling('${lec.id}', 1, ${deck.length})">Next Term →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function setSpellingMode(m) {
+      state.spellingMode = m;
+      tileState.diffHtml = '';
+      saveState();
+      renderApp();
+    }
+    function toggleSpellingMissedOnly() {
+      state.spellingMissedOnly = !state.spellingMissedOnly;
+      tileState.word = '';
+      saveState();
+      renderApp();
+    }
+    function stepSpelling(lecId, delta, len) {
+      let idx = (state.spellingIndex[lecId] || 0) + delta;
+      if (idx < 0) idx = len - 1;
+      if (idx >= len) idx = 0;
+      state.spellingIndex[lecId] = idx;
+      tileState.word = '';
+      saveState();
+      renderApp();
+    }
+    function placeTile(poolIdx) {
+      const [t] = tileState.pool.splice(poolIdx, 1);
+      if (t) tileState.placed.push(t);
+      tileState.diffHtml = '';
+      renderApp();
+    }
+    function removeTile(placedIdx) {
+      const [t] = tileState.placed.splice(placedIdx, 1);
+      if (t) tileState.pool.push(t);
+      tileState.diffHtml = '';
+      renderApp();
+    }
+    function resetTiles(word) {
+      tileState.word = '';
+      initTileState(word);
+      renderApp();
+    }
+    function hintNextTile() {
+      const targetChar = tileState.word[tileState.placed.length];
+      if (!targetChar) return;
+      const idx = tileState.pool.findIndex(t => t.ch === targetChar);
+      if (idx !== -1) placeTile(idx);
+    }
+    function checkSpelling(target) {
+      const attempt = state.spellingMode === 'tiles'
+        ? tileState.placed.map(t => t.ch).join('')
+        : (document.getElementById('spell-blind-input')?.value || '').trim().toLowerCase();
+
+      const ok = attempt === target.toLowerCase();
+      if (ok) {
+        state.spellingMastered[target] = true;
+        delete state.spellingMissed[target];
+      } else {
+        state.spellingMissed[target] = true;
+      }
+
+      // Character-by-character smart diff
+      const maxLen = Math.max(target.length, attempt.length);
+      let charsHtml = '';
+      for (let i = 0; i < maxLen; i++) {
+        const tc = target[i];
+        const ac = attempt[i];
+        if (ac === tc) {
+          charsHtml += `<span class="diff-char diff-ok">${escapeHtml(ac)}</span>`;
+        } else if (ac === undefined) {
+          charsHtml += `<span class="diff-char diff-miss" title="Missing: ${tc}">${escapeHtml(tc)}</span>`;
+        } else {
+          charsHtml += `<span class="diff-char diff-bad" title="Expected: ${tc || 'none'}">${escapeHtml(ac)}</span>`;
+        }
+      }
+      tileState.diffHtml = `
+        <div class="feedback-box ${ok ? 'ok' : 'bad'}">
+          <div style="font-weight:800;">${ok ? '✓ Perfect Spelling! 串啱晒！' : `✕ Almost! Correct spelling: <span class="eng-term">${target}</span>`}</div>
+          <div class="diff-row">${charsHtml}</div>
+        </div>
+      `;
+      saveState();
+      renderApp();
+    }
+
+    /* =====================================================================
+       SUB-TAB 5: MOCK ESSAY STUDIO CARD
+       ===================================================================== */
+    function renderEssayCard(essay) {
+      const draft = state.essayDrafts[essay.id] || '';
+      const words = draft.trim() ? draft.trim().split(/\s+/).length : 0;
+      const openModel = !!state.essayOpenModel[essay.id];
+      const checks = state.essayRubrics[essay.id] || [false, false, false, false, false];
+      const score = checks.filter(Boolean).length * 2;
+
+      return `
+        <div class="card">
+          <div class="q-header">
+            <div>
+              <h3 style="margin:0 0 4px 0;color:var(--indigo);">${essay.titleEn}</h3>
+              <div style="font-size:0.88rem;color:var(--text-muted);">${essay.titleZh}</div>
+            </div>
+            <span class="mastery-pill">Self-Score: ${score} / 10</span>
+          </div>
+          <div class="card" style="background:var(--surface-soft);margin:12px 0;">
+            ${bi(essay.promptEn, essay.promptZh)}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <label style="font-weight:700;font-size:0.86rem;">Your Outline / Draft Scratchpad (Auto-saved):</label>
+            <span style="font-size:0.8rem;color:var(--text-muted);" id="wc-${essay.id}">${words} words</span>
+          </div>
+          <textarea class="essay-textarea" placeholder="Draft your thesis, body points, key terms, and evaluation here..." oninput="updateEssayDraft('${essay.id}', this.value)">${escapeHtml(draft)}</textarea>
+
+          <div style="margin-top:12px;">
+            <button class="btn btn-primary" onclick="toggleEssayModel('${essay.id}')">
+              ${openModel ? 'Hide Answer Structure & Points' : 'Show Answer Structure & Points'}
+            </button>
+          </div>
+
+          ${openModel ? `
+            <div class="model-outline">
+              <div class="outline-sec">
+                <h4>Thesis / Core Argument</h4>
+                ${bi(essay.thesisEn, essay.thesisZh)}
+              </div>
+              <div class="outline-sec">
+                <h4>Body Paragraphs / Core Points</h4>
+                ${essay.bodyEn.map((b, i) => `<div style="margin-bottom:6px;">${bi(b, essay.bodyZh[i])}</div>`).join('')}
+              </div>
+              <div class="outline-sec">
+                <h4>Evaluation / Application</h4>
+                ${bi(essay.evalEn, essay.evalZh)}
+              </div>
+              <div class="outline-sec">
+                <h4>High-Yield Key Terms</h4>
+                <div>${essay.keyTerms.map(k => `<span class="term-pill">${k}</span>`).join('')}</div>
+              </div>
+              <div class="outline-sec" style="margin-bottom:0;">
+                <h4>Lecture & Section References</h4>
+                <div>${essay.refs.map(r => `<span class="ref-pill" style="margin-right:6px;">${r}</span>`).join('')}</div>
+              </div>
+            </div>
+          ` : ''}
+
+          <div style="margin-top:16px;">
+            <div style="font-weight:800;font-size:0.9rem;margin-bottom:6px;">Self-Marking Rubric Checklist (2 marks each = /10)</div>
+            <div class="rubric-list">
+              ${essay.rubric.map((r, ri) => `
+                <label class="rubric-item ${checks[ri] ? 'checked' : ''}">
+                  <input type="checkbox" ${checks[ri] ? 'checked' : ''} onchange="toggleRubric('${essay.id}', ${ri})" />
+                  <span style="font-size:0.88rem;">${r} <strong>(+2)</strong></span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateEssayDraft(id, val) {
+      state.essayDrafts[id] = val;
+      saveState();
+      const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+      const wc = document.getElementById('wc-' + id);
+      if (wc) wc.textContent = `${words} words`;
+    }
+    function toggleEssayModel(id) {
+      state.essayOpenModel[id] = !state.essayOpenModel[id];
+      saveState();
+      renderApp();
+    }
+    function toggleRubric(id, idx) {
+      if (!state.essayRubrics[id]) state.essayRubrics[id] = [false, false, false, false, false];
+      state.essayRubrics[id][idx] = !state.essayRubrics[id][idx];
+      saveState();
+      renderApp();
+    }
+
+    /* =====================================================================
+       TAB 7: MIXED PRACTICE ARENA & FULL ESSAY STUDIO
+       ===================================================================== */
+    function renderArenaAndEssays() {
+      let arenaHtml = '';
+      if (!arena.active && !arena.finished) {
+        arenaHtml = `
+          <div class="card">
+            <h2 style="margin:0 0 6px 0;color:var(--indigo);">Cross-Lecture Mixed Practice Arena</h2>
+            <p style="margin:0 0 12px 0;color:var(--text-muted);">Randomized final exam simulation across Lectures 6–11 with lecture-by-lecture accuracy breakdown.</p>
+            <div class="arena-setup-grid">
+              <div>
+                <label style="font-weight:700;font-size:0.84rem;display:block;margin-bottom:4px;">Question Format</label>
+                <select class="text-input" style="width:100%;" onchange="arena.format=this.value">
+                  <option value="all" ${arena.format==='all'?'selected':''}>All-Format Exam Mix (MCQ + T/F + Spot)</option>
+                  <option value="mcq" ${arena.format==='mcq'?'selected':''}>Mixed MCQs Only</option>
+                  <option value="tf" ${arena.format==='tf'?'selected':''}>Mixed T/F Exam Traps Only</option>
+                  <option value="spot" ${arena.format==='spot'?'selected':''}>Mixed Spot-the-Concept Only</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-weight:700;font-size:0.84rem;display:block;margin-bottom:4px;">Quiz Length</label>
+                <select class="text-input" style="width:100%;" onchange="arena.length=Number(this.value)">
+                  <option value="10" ${arena.length===10?'selected':''}>10 Questions (Quick Sprint)</option>
+                  <option value="18" ${arena.length===18?'selected':''}>18 Questions (Mid-Length)</option>
+                  <option value="25" ${arena.length===25?'selected':''}>25 Questions (Full Mock)</option>
+                </select>
+              </div>
+              <div style="display:flex;align-items:flex-end;">
+                <label class="rubric-item" style="width:100%;margin:0;">
+                  <input type="checkbox" ${arena.useTimer?'checked':''} onchange="arena.useTimer=this.checked" />
+                  <span style="font-size:0.86rem;font-weight:600;">Enable Countdown Timer (45s/q)</span>
+                </label>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="startArena()">Start Mixed Exam</button>
+          </div>
+        `;
+      } else if (arena.active) {
+        const q = arena.questions[arena.idx];
+        const ansObj = arena.answers[arena.idx];
+        const pct = Math.round(((arena.idx + (ansObj ? 1 : 0)) / arena.questions.length) * 100);
+        const mins = Math.floor(arena.secondsLeft / 60);
+        const secs = String(arena.secondsLeft % 60).padStart(2, '0');
+
+        let qBody = '';
+        if (q.type === 'mcq') {
+          const letters = ['A', 'B', 'C', 'D'];
+          qBody = `
+            <div class="q-stem">${bi(q.data.qEn, q.data.qZh)}</div>
+            <div class="options-list">
+              ${q.data.opts.map((o, oi) => {
+                let cls = '';
+                if (ansObj) {
+                  if (oi === q.data.ans) cls = 'correct';
+                  else if (oi === ansObj.chosen) cls = 'wrong';
+                }
+                return `<button class="opt-btn ${cls}" ${ansObj?'disabled':''} onclick="submitArenaMcq(${oi})"><span class="opt-letter">${letters[oi]}.</span><span>${bi(o.en, o.zh)}</span></button>`;
+              }).join('')}
+            </div>
+            ${ansObj ? `<div class="feedback-box ${ansObj.correct?'ok':'bad'}">${bi(q.data.expEn, q.data.expZh)}</div>` : ''}
+          `;
+        } else if (q.type === 'tf') {
+          qBody = `
+            <div class="q-stem">${bi(q.data.stmtEn, q.data.stmtZh)}</div>
+            <div class="tf-btn-row">
+              <button class="tf-btn ${ansObj ? (q.data.ans===true?'correct':(ansObj.chosen===true?'wrong':'')) : ''}" ${ansObj?'disabled':''} onclick="submitArenaTf(true)">TRUE 正確</button>
+              <button class="tf-btn ${ansObj ? (q.data.ans===false?'correct':(ansObj.chosen===false?'wrong':'')) : ''}" ${ansObj?'disabled':''} onclick="submitArenaTf(false)">FALSE 錯誤</button>
+            </div>
+            ${ansObj ? `<div class="trap-alert"><div class="trap-title">⚠ Answer: ${q.data.ans?'TRUE':'FALSE'}</div>${bi(q.data.trapEn, q.data.trapZh)}</div>` : ''}
+          `;
+        } else {
+          qBody = `
+            <div class="q-stem">${bi(q.data.promptEn, q.data.promptZh)}</div>
+            <div class="input-row">
+              <input type="text" class="text-input" id="arena-spot-in" ${ansObj?'disabled':''} value="${ansObj?escapeHtml(ansObj.chosen):''}" placeholder="Type exact English term..." onkeydown="if(event.key==='Enter') submitArenaSpot()" />
+              ${!ansObj ? `<button class="btn btn-primary" onclick="submitArenaSpot()">Submit</button>` : ''}
+            </div>
+            ${ansObj ? `<div class="feedback-box ${ansObj.correct?'ok':'bad'}"><strong>Official Term:</strong> <span class="eng-term">${q.data.answer}</span><br/>${bi(q.data.expEn, q.data.expZh)}</div>` : ''}
+          `;
+        }
+
+        arenaHtml = `
+          <div class="card">
+            <div class="q-header">
+              <span class="q-num">Question ${arena.idx + 1} of ${arena.questions.length} · ${q.type.toUpperCase()}</span>
+              <div class="pill-group">
+                ${arena.useTimer ? `<span class="ref-pill" id="arena-timer-badge">⏱ ${mins}:${secs}</span>` : ''}
+                ${ansObj ? `<span class="ref-pill">${q.data.ref}</span>` : `<span class="ref-pill" style="background:var(--surface-soft);color:var(--text-muted);border-color:var(--border);">Source Hidden Until Answered</span>`}
+                <button class="btn" onclick="quitArena()">Quit</button>
+              </div>
+            </div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+            ${qBody}
+            ${ansObj ? `
+              <div style="display:flex;justify-content:flex-end;margin-top:14px;">
+                <button class="btn btn-primary" onclick="nextArenaQuestion()">
+                  ${arena.idx + 1 < arena.questions.length ? 'Next Question →' : 'View Results & Breakdown →'}
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      } else {
+        // Finished breakdown
+        const total = arena.answers.length;
+        const correct = arena.answers.filter(a => a && a.correct).length;
+        const acc = total ? Math.round((correct / total) * 100) : 0;
+        const byLec = LECTURES.map(l => {
+          const items = arena.answers.filter(a => a && a.lecId === l.id);
+          const ok = items.filter(a => a.correct).length;
+          return { short: l.shortTitle, total: items.length, ok, pct: items.length ? Math.round((ok / items.length) * 100) : null };
+        });
+
+        arenaHtml = `
+          <div class="card">
+            <div class="q-header">
+              <h2 style="margin:0;color:var(--indigo);">Exam Arena Complete!</h2>
+              <span class="mastery-pill">${correct} / ${total} (${acc}%)</span>
+            </div>
+            <h4 style="margin:12px 0 8px;">Accuracy Breakdown by Lecture (Lec 6–11)</h4>
+            ${byLec.map(b => `
+              <div class="chart-row">
+                <span class="chart-label">${b.short}</span>
+                <div class="chart-track">
+                  <div class="chart-bar" style="width:${b.pct !== null ? b.pct : 0}%;background:${b.pct !== null && b.pct < 60 ? 'var(--amber)' : 'var(--teal)'};"></div>
+                </div>
+                <span class="chart-val">${b.total ? `${b.ok}/${b.total} (${b.pct}%)` : '—'}</span>
+              </div>
+            `).join('')}
+            <div style="margin-top:16px;">
+              <button class="btn btn-primary" onclick="quitArena()">New Mixed Quiz</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const allEssays = [...INTEGRATIVE_ESSAYS, ...LECTURES.map(l => l.essay)];
+      return `
+        ${arenaHtml}
+        <div class="lec-banner" style="margin-top:24px;">
+          <div>
+            <h2>Full Mock Essay Studio (2 Integrative + 6 Lecture Prompts)</h2>
+            <div class="sub-zh">完整論文寫作工作室：2 題跨課題綜合大題 + 6 課獨立大題</div>
+          </div>
+        </div>
+        ${allEssays.map(e => renderEssayCard(e)).join('')}
+      `;
+    }
+
+    function startArena() {
+      let pool = [];
+      LECTURES.forEach(l => {
+        if (arena.format === 'all' || arena.format === 'mcq') {
+          l.mcqs.forEach(m => pool.push({ type: 'mcq', lecId: l.id, data: m }));
+        }
+        if (arena.format === 'all' || arena.format === 'tf') {
+          l.tf.forEach(t => pool.push({ type: 'tf', lecId: l.id, data: t }));
+        }
+        if (arena.format === 'all' || arena.format === 'spot') {
+          l.spot.forEach(s => pool.push({ type: 'spot', lecId: l.id, data: s }));
+        }
+      });
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      arena.questions = pool.slice(0, Math.min(arena.length, pool.length));
+      arena.idx = 0;
+      arena.answers = [];
+      arena.active = true;
+      arena.finished = false;
+      if (arena.timerHandle) clearInterval(arena.timerHandle);
+      if (arena.useTimer) {
+        arena.secondsLeft = arena.questions.length * 45;
+        arena.timerHandle = setInterval(() => {
+          arena.secondsLeft--;
+          const el = document.getElementById('arena-timer-badge');
+          if (el) {
+            const m = Math.floor(Math.max(0, arena.secondsLeft) / 60);
+            const s = String(Math.max(0, arena.secondsLeft) % 60).padStart(2, '0');
+            el.textContent = `⏱ ${m}:${s}`;
+          }
+          if (arena.secondsLeft <= 0) {
+            clearInterval(arena.timerHandle);
+            arena.active = false;
+            arena.finished = true;
+            renderApp();
+          }
+        }, 1000);
+      }
+      renderApp();
+    }
+
+    function submitArenaMcq(oi) {
+      const q = arena.questions[arena.idx];
+      arena.answers[arena.idx] = { lecId: q.lecId, chosen: oi, correct: oi === q.data.ans };
+      renderApp();
+    }
+    function submitArenaTf(val) {
+      const q = arena.questions[arena.idx];
+      arena.answers[arena.idx] = { lecId: q.lecId, chosen: val, correct: val === q.data.ans };
+      renderApp();
+    }
+    function submitArenaSpot() {
+      const q = arena.questions[arena.idx];
+      const inp = document.getElementById('arena-spot-in').value;
+      const accepted = [q.data.answer, ...(q.data.aliases || [])].map(normalizeAns);
+      arena.answers[arena.idx] = { lecId: q.lecId, chosen: inp, correct: accepted.includes(normalizeAns(inp)) };
+      renderApp();
+    }
+    function nextArenaQuestion() {
+      if (arena.idx + 1 < arena.questions.length) {
+        arena.idx++;
+      } else {
+        if (arena.timerHandle) clearInterval(arena.timerHandle);
+        arena.active = false;
+        arena.finished = true;
+      }
+      renderApp();
+    }
+    function quitArena() {
+      if (arena.timerHandle) clearInterval(arena.timerHandle);
+      arena.active = false;
+      arena.finished = false;
+      renderApp();
+    }
+
+    /* =====================================================================
+       INITIALIZE APP
+       ===================================================================== */
+    window.onload = function () {
+      updateLangButtons();
+      renderHeaderStats();
+      renderNav();
+      renderApp();
+    };
+  </script>
+</body>
+</html>
