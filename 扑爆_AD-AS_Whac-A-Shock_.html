@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>扑爆 AD-AS：Whac-A-Shock!</title>
+  <style>
+    :root {
+      --font-main: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      --turf-1: #2ea44f;
+      --turf-2: #248a40;
+      --turf-dark: #18642d;
+      --cream: #fffdf5;
+      --ink: #1e293b;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --blue: #2563eb;
+      --green: #16a34a;
+      --wood-light: #e7c08e;
+      --wood-mid: #c68b4d;
+      --wood-dark: #7a4b1f;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--font-main);
+      color: var(--ink);
+      background:
+        repeating-linear-gradient(
+          90deg,
+          var(--turf-1) 0px,
+          var(--turf-1) 60px,
+          var(--turf-2) 60px,
+          var(--turf-2) 120px
+        );
+    }
+
+    /* Subtle radial vignette for arcade warmth */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 255, 220, 0.12) 0%, rgba(10, 50, 20, 0.35) 100%);
+      z-index: 0;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100dvh;
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px 12px;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+    }
+    .screen.active {
+      display: flex;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      font-family: var(--font-main);
+      font-weight: 800;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      line-height: 1.1;
+    }
+    .btn:active {
+      transform: translateY(3px);
+    }
+    .btn-primary {
+      background: linear-gradient(180deg, #ffdf4d 0%, #f59e0b 100%);
+      color: #2b1800;
+      box-shadow: 0 6px 0 #8a4b00, 0 10px 20px rgba(0,0,0,0.28);
+      font-size: clamp(1.25rem, 3.2vw, 1.8rem);
+      padding: 14px 36px;
+    }
+    .btn-primary:hover { filter: brightness(1.05); }
+    .btn-primary:active { box-shadow: 0 2px 0 #8a4b00; }
+
+    .btn-green {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      color: #fff;
+      text-shadow: 0 2px 0 rgba(0,0,0,0.25);
+      box-shadow: 0 5px 0 #14532d;
+      padding: 12px 24px;
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+    }
+    .btn-green:active { box-shadow: 0 2px 0 #14532d; }
+
+    .btn-cream {
+      background: var(--cream);
+      color: var(--ink);
+      box-shadow: 0 4px 0 #475569;
+      padding: 8px 14px;
+      font-size: 0.92rem;
+    }
+    .btn-cream:active { box-shadow: 0 1px 0 #475569; }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+      color: #fff;
+      box-shadow: 0 5px 0 #1e3a8a;
+      padding: 12px 20px;
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+    }
+    .btn-blue:active { box-shadow: 0 2px 0 #1e3a8a; }
+
+    /* ===== START SCREEN ===== */
+    .start-card {
+      margin: auto;
+      width: 100%;
+      max-width: 680px;
+      background: rgba(255, 253, 245, 0.96);
+      border: 4px solid var(--ink);
+      border-radius: 28px;
+      padding: clamp(16px, 3vh, 28px) clamp(16px, 3.5vw, 32px);
+      box-shadow: 0 10px 0 rgba(20, 40, 20, 0.45), 0 18px 36px rgba(0,0,0,0.3);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(10px, 1.8vh, 16px);
+    }
+
+    .title-main {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #b45309;
+      text-shadow: 0 3px 0 #fde68a, 0 5px 0 var(--ink);
+      line-height: 1.08;
+    }
+    .subtitle-badge {
+      display: inline-block;
+      background: #1e293b;
+      color: #fde047;
+      font-weight: 800;
+      font-size: clamp(0.85rem, 2.2vw, 1.05rem);
+      padding: 5px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    .hero-mole-wrap {
+      width: clamp(118px, 20vh, 155px);
+      height: clamp(96px, 16vh, 128px);
+      position: relative;
+      margin: -2px auto 0;
+    }
+    .hero-mole-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .hero-mole-bob {
+      animation: heroBob 1.9s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+    @keyframes heroBob {
+      0%, 100% { transform: translateY(10px); }
+      50% { transform: translateY(-4px); }
+    }
+    .hero-wave {
+      animation: waveArm 0.7s ease-in-out infinite alternate;
+      transform-origin: 36px 76px;
+    }
+    @keyframes waveArm {
+      0% { transform: rotate(-16deg); }
+      100% { transform: rotate(18deg); }
+    }
+
+    .rule-line {
+      margin: 0;
+      font-size: clamp(0.92rem, 2.2vw, 1.12rem);
+      font-weight: 700;
+      color: #334155;
+      background: #fef3c7;
+      border: 2px dashed #f59e0b;
+      padding: 7px 14px;
+      border-radius: 12px;
+      width: 100%;
+    }
+
+    .mode-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+    .mode-pill {
+      padding: 10px 10px;
+      border-radius: 14px;
+      border: 3px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      cursor: pointer;
+      font-family: var(--font-main);
+      transition: all 0.15s ease;
+    }
+    .mode-pill strong {
+      display: block;
+      font-size: clamp(0.95rem, 2.2vw, 1.08rem);
+      font-weight: 900;
+    }
+    .mode-pill span {
+      display: block;
+      font-size: clamp(0.72rem, 1.6vw, 0.82rem);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .mode-pill.selected {
+      border-color: var(--ink);
+      background: #dcfce7;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+    .mode-pill.selected.arcade {
+      background: #ffedd5;
+      color: #7c2d12;
+      box-shadow: 0 4px 0 #c2410c;
+    }
+
+    .start-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .meta-pill {
+      background: #e2e8f0;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+    }
+
+    /* ===== TOP HUD ===== */
+    .hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #fff;
+      border: 3px solid #fff;
+      border-radius: 16px;
+      padding: 6px 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+    }
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .round-badge {
+      background: #fde047;
+      color: #1e293b;
+      font-weight: 900;
+      font-size: clamp(0.85rem, 2vw, 1.05rem);
+      padding: 3px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .phase-pill {
+      background: rgba(255,255,255,0.16);
+      color: #e2e8f0;
+      font-size: clamp(0.7rem, 1.6vw, 0.85rem);
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .hearts {
+      font-size: clamp(1rem, 2.2vw, 1.3rem);
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+    .score-pill {
+      font-weight: 900;
+      font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+      color: #fde047;
+      white-space: nowrap;
+    }
+    .combo-badge {
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      color: #fff;
+      font-weight: 900;
+      font-size: clamp(0.75rem, 1.8vw, 0.92rem);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 2px solid #fde047;
+      animation: pulseCombo 0.55s infinite alternate;
+      white-space: nowrap;
+    }
+    @keyframes pulseCombo {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+    .icon-btn {
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.5);
+      color: #fff;
+      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.28); }
+
+    /* ===== HEADLINE BANNER ===== */
+    .headline-card {
+      margin-top: 8px;
+      background: var(--cream);
+      border: 4px solid var(--ink);
+      border-radius: 18px;
+      padding: clamp(8px, 1.4vh, 13px) clamp(12px, 2.5vw, 20px);
+      box-shadow: 0 5px 0 rgba(15, 23, 42, 0.32);
+      flex-shrink: 0;
+      text-align: center;
+    }
+    .headline-tag {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      border: 2px solid #93c5fd;
+      font-weight: 800;
+      font-size: clamp(0.72rem, 1.6vw, 0.85rem);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .headline-tag.bonus {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fbbf24;
+    }
+    .headline-zh {
+      margin: 0;
+      font-size: clamp(1.08rem, 2.8vw, 1.55rem);
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.28;
+    }
+    .headline-en {
+      margin: 3px 0 0;
+      font-size: clamp(0.8rem, 1.9vw, 1.05rem);
+      font-weight: 700;
+      color: #475569;
+      line-height: 1.25;
+    }
+
+    /* ===== TIMER BAR ===== */
+    .timer-wrap {
+      margin-top: 7px;
+      height: 14px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 3px solid #fff;
+      border-radius: 999px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.25);
+    }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #4ade80, #22c55e);
+      border-radius: 999px;
+      transition: width 0.08s linear, background-color 0.2s ease;
+    }
+    .timer-fill.amber {
+      background: linear-gradient(90deg, #fde047, #f59e0b);
+    }
+    .timer-fill.red {
+      background: linear-gradient(90deg, #fb7185, #ef4444);
+      animation: timerPulse 0.35s infinite alternate;
+    }
+    @keyframes timerPulse {
+      from { filter: brightness(1); }
+      to { filter: brightness(1.3); }
+    }
+
+    /* ===== 2x2 MOLE ARENA ===== */
+    .arena {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: clamp(10px, 2vw, 20px);
+      padding: clamp(10px, 1.8vh, 18px) clamp(4px, 1vw, 12px) 4px;
+      position: relative;
+    }
+    .arena.shake {
+      animation: arenaShake 0.38s ease;
+    }
+    @keyframes arenaShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-10px); }
+      36% { transform: translateX(10px); }
+      54% { transform: translateX(-7px); }
+      72% { transform: translateX(7px); }
+    }
+
+    .hole-slot {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+      outline: none;
+      border-radius: 24px;
+      background: radial-gradient(ellipse at 50% 85%, rgba(0, 0, 0, 0.22) 0%, transparent 68%);
+      padding: 6px;
+      min-height: 0;
+    }
+    .hole-slot:focus-visible {
+      box-shadow: 0 0 0 4px #fde047;
+    }
+
+    .key-badge {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fde047;
+      border: 2px solid rgba(255,255,255,0.65);
+      font-weight: 900;
+      font-size: 0.78rem;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .hole-stage {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      height: 100%;
+      max-height: 215px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Back dirt oval */
+    .dirt-back {
+      position: absolute;
+      bottom: 6%;
+      width: 88%;
+      height: 36%;
+      background: radial-gradient(ellipse at center, #1b0f07 0%, #3b200f 75%, #5c3419 100%);
+      border-radius: 50%;
+      border: 4px solid #6b3e1d;
+      z-index: 1;
+      box-shadow: inset 0 8px 16px rgba(0,0,0,0.6);
+    }
+
+    /* Mole container (clipped by front lip & stage) */
+    .mole-wrap {
+      position: relative;
+      width: 82%;
+      height: 88%;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transform: translateY(105%);
+      transition: transform 0.24s cubic-bezier(0.22, 1.38, 0.45, 1);
+      will-change: transform;
+      margin-bottom: 10%;
+    }
+    .hole-slot.up .mole-wrap {
+      transform: translateY(0%);
+    }
+    .hole-slot.up:hover .mole-wrap {
+      transform: translateY(-4%);
+    }
+    .hole-slot.whacked-good .mole-wrap {
+      transform: translateY(8%) scale(0.95);
+    }
+    .hole-slot.whacked-bad .mole-wrap {
+      transform: translateY(12%) rotate(-6deg);
+    }
+
+    .mole-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Front dirt rim */
+    .dirt-front {
+      position: absolute;
+      bottom: 0;
+      width: 94%;
+      height: 25%;
+      background: linear-gradient(180deg, #8b5a2b 0%, #5c3419 55%, #3d210e 100%);
+      border-radius: 50% 50% 42% 42% / 60% 60% 35% 35%;
+      border: 4px solid #2b1608;
+      z-index: 3;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.28);
+      pointer-events: none;
+    }
+    .dirt-front::after {
+      content: "";
+      position: absolute;
+      top: 10%;
+      left: 12%;
+      width: 76%;
+      height: 24%;
+      background: rgba(255, 220, 175, 0.16);
+      border-radius: 50%;
+    }
+
+    /* Wooden mallet animation */
+    .mallet {
+      position: absolute;
+      top: 0;
+      right: 2%;
+      width: clamp(70px, 14vw, 112px);
+      height: clamp(70px, 14vw, 112px);
+      z-index: 8;
+      pointer-events: none;
+      opacity: 0;
+      transform-origin: 82% 85%;
+      transform: rotate(35deg) scale(0.8);
+    }
+    .mallet.swing {
+      animation: malletSwing 0.34s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+    }
+    @keyframes malletSwing {
+      0%   { opacity: 1; transform: rotate(45deg) scale(0.95) translateY(-10px); }
+      38%  { opacity: 1; transform: rotate(-42deg) scale(1.06) translateY(10px); }
+      70%  { opacity: 1; transform: rotate(-28deg) scale(1); }
+      100% { opacity: 0; transform: rotate(-20deg) scale(0.9); }
+    }
+
+    /* Comic impact popup */
+    .fx-pop {
+      position: absolute;
+      top: 12%;
+      left: 50%;
+      transform: translateX(-50%) scale(0.5);
+      font-weight: 900;
+      font-size: clamp(1.05rem, 2.6vw, 1.55rem);
+      padding: 4px 12px;
+      border-radius: 12px;
+      border: 3px solid var(--ink);
+      white-space: nowrap;
+      z-index: 9;
+      pointer-events: none;
+      opacity: 0;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.28);
+    }
+    .fx-pop.good {
+      background: #fde047;
+      color: #14532d;
+      animation: fxBurst 0.65s ease forwards;
+    }
+    .fx-pop.bad {
+      background: #fecaca;
+      color: #991b1b;
+      animation: fxBurst 0.65s ease forwards;
+    }
+    @keyframes fxBurst {
+      0%   { opacity: 0; transform: translate(-50%, 10px) scale(0.5); }
+      22%  { opacity: 1; transform: translate(-50%, -14px) scale(1.12); }
+      70%  { opacity: 1; transform: translate(-50%, -26px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -42px) scale(0.92); }
+    }
+
+    /* ===== OVERLAYS & MODALS ===== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 50;
+    }
+    .overlay.active {
+      display: flex;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--cream);
+      border: 4px solid var(--ink);
+      border-radius: 24px;
+      box-shadow: 0 12px 0 rgba(15, 23, 42, 0.45), 0 20px 40px rgba(0,0,0,0.4);
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .debrief-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 3px solid var(--ink);
+      color: #fff;
+      font-weight: 900;
+      font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+    }
+    .debrief-head.good { background: linear-gradient(90deg, #16a34a, #22c55e); }
+    .debrief-head.bad  { background: linear-gradient(90deg, #dc2626, #ef4444); }
+
+    .ans-badge {
+      background: #fef08a;
+      color: #1e293b;
+      border: 2px solid var(--ink);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: clamp(0.88rem, 2vw, 1.05rem);
+      font-weight: 900;
+    }
+
+    .debrief-body {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    @media (max-width: 600px) {
+      .debrief-body {
+        grid-template-columns: 1fr;
+      }
+      .phase-pill {
+        display: none;
+      }
+    }
+
+    .diagram-box {
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .diagram-svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+    }
+    .draw-shift {
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
+      animation: drawLine 0.7s ease-out 0.12s forwards;
+    }
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+    .fade-in-late {
+      opacity: 0;
+      animation: fadeInLate 0.35s ease 0.55s forwards;
+    }
+    @keyframes fadeInLate {
+      to { opacity: 1; }
+    }
+
+    .explain-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .explain-zh {
+      margin: 0;
+      font-size: clamp(0.95rem, 2.2vw, 1.08rem);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.42;
+    }
+    .explain-en {
+      margin: 0;
+      font-size: clamp(0.82rem, 1.9vw, 0.94rem);
+      font-weight: 600;
+      color: #475569;
+      line-height: 1.38;
+    }
+    .trap-pill {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #92400e;
+      font-weight: 800;
+      font-size: clamp(0.82rem, 1.9vw, 0.92rem);
+      padding: 7px 11px;
+      border-radius: 12px;
+      line-height: 1.35;
+    }
+
+    .emi-item {
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .emi-item strong {
+      display: block;
+      color: #1e40af;
+      font-size: 0.85rem;
+      margin-bottom: 3px;
+    }
+    .emi-item .en {
+      font-weight: 800;
+      color: #0f172a;
+      font-size: 0.98rem;
+      line-height: 1.35;
+    }
+    .emi-item .zh {
+      color: #475569;
+      font-size: 0.86rem;
+      margin-top: 3px;
+    }
+
+    /* ===== END SCREEN ===== */
+    .end-card {
+      margin: auto;
+      width: 100%;
+      max-width: 720px;
+      max-height: 94dvh;
+      overflow-y: auto;
+      background: var(--cream);
+      border: 4px solid var(--ink);
+      border-radius: 26px;
+      padding: 16px 18px 20px;
+      box-shadow: 0 12px 0 rgba(15, 23, 42, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .end-banner {
+      text-align: center;
+      padding: 10px;
+      border-radius: 16px;
+      border: 3px solid var(--ink);
+      color: #fff;
+      font-weight: 900;
+      font-size: clamp(1.3rem, 3.6vw, 2rem);
+    }
+    .end-banner.win { background: linear-gradient(90deg, #16a34a, #22c55e); }
+    .end-banner.lose { background: linear-gradient(90deg, #dc2626, #f97316); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 500px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-box {
+      background: #f1f5f9;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .stat-box .label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #475569;
+    }
+    .stat-box .val {
+      font-size: clamp(1.15rem, 3vw, 1.5rem);
+      font-weight: 900;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+    .new-badge {
+      display: inline-block;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 36dvh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .review-row {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      gap: 8px;
+      align-items: center;
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 0.86rem;
+    }
+    .review-row.missed {
+      border-color: #fca5a5;
+      background: #fef2f2;
+    }
+    .review-row .title {
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .review-row .takeaway {
+      font-weight: 600;
+      color: #475569;
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+    .review-row .chip {
+      background: #e2e8f0;
+      border: 2px solid var(--ink);
+      font-weight: 900;
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .end-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== START SCREEN ==================== -->
+    <section id="screen-start" class="screen active" aria-label="主畫面">
+      <div class="start-card">
+        <div class="subtitle-badge">Whac-A-Shock! · DSE 經濟學經典撲地鼠</div>
+        <h1 class="title-main">扑爆 AD-AS</h1>
+
+        <div class="hero-mole-wrap" aria-hidden="true">
+          <svg class="hero-mole-svg" viewBox="0 0 180 140">
+            <!-- Back hole -->
+            <ellipse cx="90" cy="112" rx="68" ry="20" fill="#2b1608" stroke="#6b3e1d" stroke-width="4" />
+            <!-- Bobbing cartoon mole -->
+            <g class="hero-mole-bob">
+              <!-- Waving arm -->
+              <g class="hero-wave">
+                <path d="M40 78 Q22 64 26 50" fill="none" stroke="#8d5a34" stroke-width="14" stroke-linecap="round" />
+                <circle cx="25" cy="48" r="9" fill="#d9a074" stroke="#3d210e" stroke-width="3" />
+              </g>
+              <!-- Body -->
+              <path d="M44 114 L44 68 C44 36 136 36 136 68 L136 114 Z" fill="#8d5a34" stroke="#3d210e" stroke-width="4" />
+              <!-- Belly -->
+              <ellipse cx="90" cy="96" rx="28" ry="22" fill="#d9a074" />
+              <!-- Graduation cap -->
+              <polygon points="90,14 48,30 90,46 132,30" fill="#1e293b" stroke="#0f172a" stroke-width="2" />
+              <line x1="126" y1="32" x2="132" y2="50" stroke="#f59e0b" stroke-width="3" />
+              <circle cx="132" cy="51" r="4" fill="#fde047" />
+              <!-- Eyes & glasses -->
+              <circle cx="72" cy="64" r="9" fill="#fff" stroke="#1e293b" stroke-width="3" />
+              <circle cx="108" cy="64" r="9" fill="#fff" stroke="#1e293b" stroke-width="3" />
+              <line x1="81" y1="64" x2="99" y2="64" stroke="#1e293b" stroke-width="3" />
+              <circle cx="74" cy="64" r="4" fill="#0f172a" />
+              <circle cx="110" cy="64" r="4" fill="#0f172a" />
+              <!-- Pink nose -->
+              <ellipse cx="90" cy="76" rx="10" ry="7" fill="#f472b6" stroke="#3d210e" stroke-width="2.5" />
+              <!-- Smile -->
+              <path d="M77 88 Q90 98 103 88" fill="none" stroke="#3d210e" stroke-width="3.5" stroke-linecap="round" />
+            </g>
+            <!-- Front dirt rim -->
+            <path d="M18 112 Q90 96 162 112 Q166 132 90 134 Q14 132 18 112 Z" fill="#6b3e1d" stroke="#2b1608" stroke-width="4" />
+          </svg>
+        </div>
+
+        <p class="rule-line">睇香港經濟新聞 → 限時扑中正確嘅 AD-AS 移動／結果地鼠！</p>
+
+        <div class="mode-toggle" role="group" aria-label="遊戲模式">
+          <button type="button" id="btn-mode-classroom" class="mode-pill selected">
+            <strong>教學模式 Classroom</strong>
+            <span>14 秒 · 地鼠企定等你成班嗌答案</span>
+          </button>
+          <button type="button" id="btn-mode-arcade" class="mode-pill">
+            <strong>街機極速 Arcade</strong>
+            <span>8 秒 · 地鼠中途會縮落去換窿！</span>
+          </button>
+        </div>
+
+        <div class="start-meta">
+          <span id="best-score-pill" class="meta-pill">最高分 Best: 0</span>
+          <button type="button" id="btn-sound-start" class="btn btn-cream">🔊 音效：開</button>
+          <button type="button" id="btn-emi-open" class="btn btn-cream">🗣️ EMI 老師句式</button>
+        </div>
+
+        <button type="button" id="btn-start" class="btn btn-primary">開波！START</button>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="screen" aria-label="遊戲畫面">
+      <header class="hud">
+        <div class="hud-group">
+          <span id="hud-round" class="round-badge">1 / 8</span>
+          <span id="hud-phase" class="phase-pill">Phase 1: 曲線移動 Curve Shift</span>
+        </div>
+        <div class="hud-group">
+          <span id="hud-hearts" class="hearts" aria-label="生命值">❤️❤️❤️</span>
+          <span id="hud-score" class="score-pill">0 分</span>
+          <span id="hud-combo" class="combo-badge" style="display:none;">🔥 x2</span>
+          <button type="button" id="btn-sound-hud" class="icon-btn" title="音效開關" aria-label="音效開關">🔊</button>
+          <button type="button" id="btn-menu-hud" class="icon-btn" title="返回主頁" aria-label="返回主頁">🏠</button>
+        </div>
+      </header>
+
+      <div class="headline-card">
+        <span id="headline-tag" class="headline-tag">問：短期邊條線點移？ Short-Run Shift</span>
+        <h2 id="headline-zh" class="headline-zh">載入中…</h2>
+        <p id="headline-en" class="headline-en"></p>
+      </div>
+
+      <div class="timer-wrap" aria-label="剩餘時間">
+        <div id="timer-fill" class="timer-fill"></div>
+      </div>
+
+      <main id="arena" class="arena" aria-label="撲地鼠場地">
+        <!-- 4 hole slots rendered dynamically by JS -->
+      </main>
+    </section>
+
+    <!-- ==================== END SCREEN ==================== -->
+    <section id="screen-end" class="screen" aria-label="結算畫面">
+      <div class="end-card">
+        <div id="end-banner" class="end-banner win">爆機！STAGE CLEAR!</div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="label">總分 Total Score</div>
+            <div id="stat-score" class="val">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">答對 Correct</div>
+            <div id="stat-correct" class="val">0 / 8</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">最高連擊 Max Combo</div>
+            <div id="stat-combo" class="val">x0</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">歷史最高 Best</div>
+            <div id="stat-best" class="val">0</div>
+          </div>
+        </div>
+
+        <div style="font-weight:900; font-size:0.95rem; color:#1e293b;">📝 錯題／重點回顧表（30 秒課堂總結）</div>
+        <div id="review-list" class="review-list"></div>
+
+        <div class="end-actions">
+          <button type="button" id="btn-retry-all" class="btn btn-primary" style="font-size:1.15rem; padding:12px 26px;">再玩一次 Play Again</button>
+          <button type="button" id="btn-retry-missed" class="btn btn-blue" style="display:none;">重挑戰錯題 Retry Missed</button>
+          <button type="button" id="btn-end-menu" class="btn btn-cream" style="padding:12px 20px; font-size:1rem;">返主頁 Menu</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== DEBRIEF OVERLAY ==================== -->
+  <div id="overlay-debrief" class="overlay" role="dialog" aria-modal="true" aria-labelledby="debrief-title">
+    <div class="modal-card">
+      <div id="debrief-head" class="debrief-head good">
+        <span id="debrief-title">扑中！SPOT ON! +150</span>
+        <span id="debrief-ans" class="ans-badge">正確：SRAS ←</span>
+      </div>
+
+      <div class="debrief-body">
+        <div class="diagram-box">
+          <svg id="adas-diagram" class="diagram-svg" viewBox="0 0 240 190" aria-label="AD-AS 圖解"></svg>
+          <div id="diagram-caption" style="font-weight:900; font-size:0.85rem; color:#1e293b; margin-top:4px;"></div>
+        </div>
+        <div class="explain-col">
+          <p id="explain-zh" class="explain-zh"></p>
+          <p id="explain-en" class="explain-en"></p>
+          <div id="trap-box" class="trap-pill" style="display:none;"></div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" id="btn-next-round" class="btn btn-green">下一關 Next Round →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EMI TEACHER PHRASES MODAL ==================== -->
+  <div id="overlay-emi" class="overlay" role="dialog" aria-modal="true" aria-label="EMI 老師句式">
+    <div class="modal-card" style="max-width:560px;">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <h3 style="margin:0; font-size:1.25rem; font-weight:900;">🗣️ EMI 老師句式（即讀即用）</h3>
+        <button type="button" id="btn-emi-close" class="btn btn-cream" style="padding:5px 12px;">✕ 關閉</button>
+      </div>
+      <div class="emi-item">
+        <strong>1. 開波引導（Start Hook）</strong>
+        <div class="en">"Spot the shock, whack the right shift! Ready? Three, two, one — go!"</div>
+        <div class="zh">睇清衝擊，扑中正確移動！準備好未？三、二、一，開始！</div>
+      </div>
+      <div class="emi-item">
+        <strong>2. 陷阱提點（Trap Reminder）</strong>
+        <div class="en">"Careful! Does a higher price level shift the SRAS curve, or cause a movement along it?"</div>
+        <div class="zh">小心！物價水平上升會令 SRAS 整條移動，定只係沿線移動？</div>
+      </div>
+      <div class="emi-item">
+        <strong>3. 賽後總結（Wrap-Up）</strong>
+        <div class="en">"In the short run, a leftward shift in SRAS pushes the price level up and real output down."</div>
+        <div class="zh">短期內，SRAS 向左移會推高物價水平並壓低實質產出。</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ==================== 8 VERIFIED HK DSE ECONOMICS ROUNDS ==================== */
+      const ALL_ROUNDS = [
+        {
+          id: 1,
+          phase: 1,
+          phaseLabel: "Phase 1: 曲線移動 Curve Shift",
+          tag: "問：短期邊條線點移？ Short-Run Shift",
+          options: ["AD →", "AD ←", "SRAS →", "SRAS ←"],
+          answer: "SRAS ←",
+          diagram: "SRAS_LEFT",
+          shortKey: "油價升／物流成本漲",
+          headlineZh: "國際原油價格急升，香港運輸及物流成本大漲！",
+          headlineEn: "Global crude oil prices surge, driving up HK transport and logistics costs!",
+          explainZh: "能源及物流屬於生產成本。成本上升會減少短期總供應，整條 SRAS 向左移（短期內 P↑、Y↓）。",
+          explainEn: "Higher energy and logistics costs raise firms' production costs, decreasing Short-Run Aggregate Supply (SRAS shifts leftward; short run: P↑, Y↓).",
+          trap: "成本衝擊影響 SRAS，唔係直接令 AD 向左移！",
+          takeaway: "生產成本升 → SRAS←（P↑, Y↓）"
+        },
+        {
+          id: 2,
+          phase: 1,
+          phaseLabel: "Phase 1: 曲線移動 Curve Shift",
+          tag: "問：短期邊條線點移？ Short-Run Shift",
+          options: ["AD →", "AD ←", "SRAS →", "SRAS ←"],
+          answer: "AD →",
+          diagram: "AD_RIGHT",
+          shortKey: "減息刺激投資借貸",
+          headlineZh: "美國減息，香港銀行跟隨下調最優惠利率，借貸投資意欲大增！",
+          headlineEn: "US cuts interest rates; HK banks lower prime rates, boosting borrowing and investment!",
+          explainZh: "利率下跌減低借貸及投資機會成本，刺激私人投資 (I↑) 同消費 (C↑)，推高總需求（AD 向右移，短期內 P↑、Y↑）。",
+          explainEn: "Lower interest rates cut borrowing and investment costs, raising investment (I↑) and consumption (C↑) and shifting AD rightward (short run: P↑, Y↑).",
+          trap: "",
+          takeaway: "減息 → I↑ & C↑ → AD→（P↑, Y↑）"
+        },
+        {
+          id: 3,
+          phase: 1,
+          phaseLabel: "Phase 1: 曲線移動 Curve Shift",
+          tag: "問：短期邊條線點移？ Short-Run Shift",
+          options: ["AD →", "AD ←", "SRAS →", "SRAS ←"],
+          answer: "AD →",
+          diagram: "AD_RIGHT",
+          shortKey: "政府派電子消費券",
+          headlineZh: "政府派發電子消費券，市民即刻出去食飯買嘢！",
+          headlineEn: "HK government distributes consumption vouchers, sparking immediate household spending!",
+          explainZh: "消費券增加市民可支配收入，推高私人消費 (C↑)，令 AD 向右移（短期內 P↑、Y↑）。",
+          explainEn: "Vouchers raise disposable income and boost private consumption (C↑), shifting AD rightward (short run: P↑, Y↑).",
+          trap: "DSE 經典陷阱：派消費券屬「轉移性支出 Transfer Payments」，唔計入政府開支 (G)，而係透過推動 C↑ 令 AD→！",
+          takeaway: "派消費券屬轉移性支出 → C↑（非 G↑）→ AD→"
+        },
+        {
+          id: 4,
+          phase: 1,
+          phaseLabel: "Phase 1: 曲線移動 Curve Shift",
+          tag: "問：短期邊條線點移？ Short-Run Shift",
+          options: ["AD →", "AD ←", "SRAS →", "SRAS ←"],
+          answer: "SRAS →",
+          diagram: "SRAS_RIGHT",
+          shortKey: "企業引入 AI 自動化",
+          headlineZh: "香港企業廣泛引入 AI 自動化，勞動生產力顯著提升！",
+          headlineEn: "HK firms widely adopt AI automation, significantly boosting labour productivity!",
+          explainZh: "科技進步與生產力提升會降低單位生產成本，令短期總供應增加（SRAS 向右移；長遠亦推高 LRAS），短期內 P↓、Y↑。",
+          explainEn: "Tech progress and higher productivity lower unit production costs, shifting SRAS rightward (and LRAS in the long run). Short run: P↓, Y↑.",
+          trap: "",
+          takeaway: "生產力升 → 單位成本跌 → SRAS→（P↓, Y↑）"
+        },
+        {
+          id: 5,
+          phase: 1,
+          phaseLabel: "Phase 1: 曲線移動 Curve Shift",
+          tag: "問：短期邊條線點移？ Short-Run Shift",
+          options: ["AD →", "AD ←", "SRAS →", "SRAS ←"],
+          answer: "AD ←",
+          diagram: "AD_LEFT",
+          shortKey: "外圍衰退出口大跌",
+          headlineZh: "主要貿易夥伴陷入經濟衰退，香港貨物及服務出口大跌！",
+          headlineEn: "Major trading partners enter recession, causing HK exports to plunge!",
+          explainZh: "外圍收入下跌導致出口 (X↓) 及淨出口 (NX↓) 減少，總需求下跌，整條 AD 向左移（短期內 P↓、Y↓）。",
+          explainEn: "Lower overseas income cuts exports (X↓) and net exports (NX↓), reducing Aggregate Demand and shifting AD leftward (short run: P↓, Y↓).",
+          trap: "",
+          takeaway: "外圍衰退 → X↓ / NX↓ → AD←（P↓, Y↓）"
+        },
+        {
+          id: 6,
+          phase: 1,
+          phaseLabel: "Phase 1: 曲線移動 Curve Shift",
+          tag: "問：短期邊條線點移？ Short-Run Shift",
+          options: ["AD →", "AD ←", "SRAS →", "SRAS ←"],
+          answer: "SRAS ←",
+          diagram: "SRAS_LEFT",
+          shortKey: "最低工資大幅上調",
+          headlineZh: "法定最低工資大幅上調（聚焦企業人工成本變動，其他因素不變）！",
+          headlineEn: "Statutory minimum wage rises sharply (ceteris paribus, focus on firms' wage costs)!",
+          explainZh: "工資屬於重要生產要素成本。人工成本上升減少短期總供應，整條 SRAS 向左移（短期內 P↑、Y↓）。",
+          explainEn: "Higher wage rates raise firms' production costs, shifting SRAS leftward and creating short-run upward price pressure with lower output (P↑, Y↓).",
+          trap: "題目講明聚焦企業成本，所以答 SRAS←（滯脹風險 Stagflation）。",
+          takeaway: "工資升 → 生產成本升 → SRAS←（滯脹風險）"
+        },
+        {
+          id: 7,
+          phase: 2,
+          phaseLabel: "Phase 2: 短期均衡 P & Y",
+          tag: "加碼關 Bonus：短期 P 同 Y 點變？",
+          options: ["P↑ Y↑", "P↑ Y↓", "P↓ Y↑", "P↓ Y↓"],
+          answer: "P↑ Y↓",
+          diagram: "SRAS_LEFT",
+          shortKey: "糧食及航運費暴漲",
+          headlineZh: "【加碼關】全球糧食及航運費暴漲！短期物價 P 同實質產出 Y 點變？",
+          headlineEn: "[Bonus] Global food & freight costs spike! Short-run effect on P and Y?",
+          explainZh: "成本急升令 SRAS 向左移 (SRAS←)，沿住不變嘅 AD 曲線向左上方移動，結果係物價上升 (P↑)、實質產出下降 (Y↓)。",
+          explainEn: "Higher food and freight costs shift SRAS leftward. Moving along the unchanged AD curve pushes price level up (P↑) and real output down (Y↓).",
+          trap: "小心！P 上升唔代表 AD 線郁咗！只係沿住 AD 曲線移動 (movement along AD)。",
+          takeaway: "SRAS← → 沿 AD 移動 → P↑, Y↓"
+        },
+        {
+          id: 8,
+          phase: 2,
+          phaseLabel: "Phase 2: 短期均衡 P & Y",
+          tag: "加碼關 Bonus：短期 P 同 Y 點變？",
+          options: ["P↑ Y↑", "P↑ Y↓", "P↓ Y↑", "P↓ Y↓"],
+          answer: "P↑ Y↑",
+          diagram: "AD_RIGHT",
+          shortKey: "啟德盛事吸旅客消費",
+          headlineZh: "【加碼關】啟德體育園大型盛事吸客，訪港旅客消費急升！短期 P 同 Y 點變？",
+          headlineEn: "[Bonus] Mega-events at Kai Tak Sports Park boost tourist spending! Short-run P and Y?",
+          explainZh: "旅客在港消費屬於服務出口 (X↑)，推高 AD 向右移 (AD→)，沿住向上傾斜嘅 SRAS 移動，令短期物價上升 (P↑)、實質產出上升 (Y↑)。",
+          explainEn: "Tourist spending counts as service exports (X↑), shifting AD rightward. Moving along the upward-sloping SRAS curve raises both P↑ and Y↑.",
+          trap: "記住：物價上升係「沿著 SRAS 移動 (movement along SRAS)」，而唔係令 SRAS 向右移！",
+          takeaway: "服務出口 X↑ → AD→ → 沿 SRAS 移動 → P↑, Y↑"
+        }
+      ];
+
+      /* ==================== SOUND ENGINE (Web Audio API) ==================== */
+      const Sound = {
+        ctx: null,
+        muted: false,
+        ensureCtx() {
+          if (this.muted) return null;
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        },
+        pop() {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(480, now + 0.08);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        },
+        hitGood(combo) {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          // Wooden bonk
+          const bOsc = ctx.createOscillator();
+          const bGain = ctx.createGain();
+          bOsc.type = "triangle";
+          bOsc.frequency.setValueAtTime(190, now);
+          bOsc.frequency.exponentialRampToValueAtTime(90, now + 0.09);
+          bGain.gain.setValueAtTime(0.28, now);
+          bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          bOsc.connect(bGain).connect(ctx.destination);
+          bOsc.start(now);
+          bOsc.stop(now + 0.11);
+          // Ascending chime
+          const base = 440 * Math.pow(1.09, Math.min(combo, 6));
+          [1, 1.25, 1.5].forEach((ratio, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            const t = now + 0.04 + idx * 0.055;
+            osc.frequency.setValueAtTime(base * ratio, t);
+            gain.gain.setValueAtTime(0.14, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.23);
+          });
+        },
+        hitBad() {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(95, now + 0.28);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.31);
+        },
+        endChord(win) {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const freqs = win ? [523.25, 659.25, 783.99, 1046.5] : [293.66, 261.63, 220];
+          freqs.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = win ? "triangle" : "sawtooth";
+            const t = now + idx * 0.09;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.46);
+          });
+        }
+      };
+
+      /* ==================== STATE ==================== */
+      const STORAGE_KEY = "whac_a_shock_adas_best_v1";
+      const state = {
+        mode: "classroom", // "classroom" | "arcade"
+        deck: [],
+        roundIdx: 0,
+        hearts: 3,
+        score: 0,
+        combo: 0,
+        maxCombo: 0,
+        bestScore: Number(localStorage.getItem(STORAGE_KEY) || 0),
+        history: [],
+        roundActive: false,
+        inDebrief: false,
+        timeLeftMs: 0,
+        totalTimeMs: 14000,
+        timerId: null,
+        shuffleTimerId: null,
+        transitionTimerId: null,
+        lastTick: 0,
+        slotOptions: []
+      };
+
+      /* ==================== DOM REFS ==================== */
+      const $ = (id) => document.getElementById(id);
+      const screenStart = $("screen-start");
+      const screenGame = $("screen-game");
+      const screenEnd = $("screen-end");
+      const arena = $("arena");
+      const overlayDebrief = $("overlay-debrief");
+      const overlayEmi = $("overlay-emi");
+
+      /* ==================== HELPERS ==================== */
+      function showScreen(name) {
+        [screenStart, screenGame, screenEnd].forEach((s) => s.classList.remove("active"));
+        if (name === "start") screenStart.classList.add("active");
+        if (name === "game") screenGame.classList.add("active");
+        if (name === "end") screenEnd.classList.add("active");
+      }
+
+      function clearAllTimers() {
+        if (state.timerId) {
+          cancelAnimationFrame(state.timerId);
+          state.timerId = null;
+        }
+        if (state.shuffleTimerId) {
+          clearTimeout(state.shuffleTimerId);
+          state.shuffleTimerId = null;
+        }
+        if (state.transitionTimerId) {
+          clearTimeout(state.transitionTimerId);
+          state.transitionTimerId = null;
+        }
+      }
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function updateBestPill() {
+        $("best-score-pill").textContent = `最高分 Best: ${state.bestScore}`;
+      }
+
+      function updateSoundButtons() {
+        const icon = Sound.muted ? "🔇" : "🔊";
+        $("btn-sound-start").textContent = `${icon} 音效：${Sound.muted ? "關" : "開"}`;
+        $("btn-sound-hud").textContent = icon;
+      }
+
+      /* ==================== SVG GENERATORS ==================== */
+      function createMoleSVG(label, variantIdx, mood) {
+        // mood: "normal" | "happy" | "dizzy"
+        const accessories = [
+          // 0: Glasses
+          `<circle cx="78" cy="48" r="9" fill="#fff" stroke="#1e293b" stroke-width="2.5"/>
+           <circle cx="102" cy="48" r="9" fill="#fff" stroke="#1e293b" stroke-width="2.5"/>
+           <line x1="87" y1="48" x2="93" y2="48" stroke="#1e293b" stroke-width="2.5"/>`,
+          // 1: Yellow safety helmet
+          `<path d="M56 40 C56 14 124 14 124 40 Z" fill="#facc15" stroke="#1e293b" stroke-width="3"/>
+           <rect x="50" y="36" width="80" height="8" rx="4" fill="#eab308" stroke="#1e293b" stroke-width="2.5"/>`,
+          // 2: Graduation cap
+          `<polygon points="90,10 56,23 90,36 124,23" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+           <line x1="120" y1="24" x2="124" y2="40" stroke="#f59e0b" stroke-width="2.5"/>`,
+          // 3: Red bow tie / headband
+          `<path d="M58 36 Q90 22 122 36" fill="none" stroke="#ef4444" stroke-width="8" stroke-linecap="round"/>`
+        ];
+
+        let eyes = `<circle cx="78" cy="48" r="4" fill="#0f172a"/><circle cx="102" cy="48" r="4" fill="#0f172a"/>`;
+        let mouth = `<path d="M80 65 Q90 73 100 65" fill="none" stroke="#3d210e" stroke-width="3" stroke-linecap="round"/>`;
+        let extras = "";
+
+        if (mood === "happy") {
+          eyes = `<path d="M71 48 Q78 40 85 48" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M95 48 Q102 40 109 48" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>`;
+          mouth = `<path d="M77 63 Q90 77 103 63 Z" fill="#ef4444" stroke="#3d210e" stroke-width="2.5"/>`;
+          extras = `<text x="90" y="18" text-anchor="middle" font-size="18">✨</text>`;
+        } else if (mood === "dizzy") {
+          eyes = `<path d="M72 42 L84 54 M84 42 L72 54" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M96 42 L108 54 M108 42 L96 54" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>`;
+          mouth = `<circle cx="90" cy="67" r="6" fill="none" stroke="#3d210e" stroke-width="3"/>`;
+          extras = `<text x="90" y="16" text-anchor="middle" font-size="18">💫</text>`;
+        }
+
+        const isUpDown = label.includes("P");
+        const placardBg = label.includes("SRAS") ? "#fef08a" : (isUpDown ? "#dbeafe" : "#fde68a");
+        const placardBorder = label.includes("SRAS") ? "#a16207" : (isUpDown ? "#1d4ed8" : "#92400e");
+        const fontSize = label.length >= 6 ? 27 : 29;
+
+        return `
+          <svg class="mole-svg" viewBox="0 0 180 155" aria-hidden="true">
+            ${extras}
+            <!-- Ears -->
+            <circle cx="56" cy="40" r="10" fill="#8d5a34" stroke="#3d210e" stroke-width="3"/>
+            <circle cx="124" cy="40" r="10" fill="#8d5a34" stroke="#3d210e" stroke-width="3"/>
+            <!-- Head / Body -->
+            <path d="M48 148 L48 64 C48 24 132 24 132 64 L132 148 Z" fill="#8d5a34" stroke="#3d210e" stroke-width="4"/>
+            <ellipse cx="90" cy="84" rx="28" ry="20" fill="#d9a074" opacity="0.6"/>
+            ${variantIdx === 0 ? accessories[0] : accessories[variantIdx % accessories.length]}
+            ${mood === "normal" && variantIdx !== 0 ? eyes : ""}
+            ${mood !== "normal" ? eyes : ""}
+            <!-- Nose -->
+            <ellipse cx="90" cy="57" rx="9" ry="6" fill="#f472b6" stroke="#3d210e" stroke-width="2.5"/>
+            ${mouth}
+            <!-- Little Paws holding placard -->
+            <circle cx="38" cy="106" r="10" fill="#d9a074" stroke="#3d210e" stroke-width="3"/>
+            <circle cx="142" cy="106" r="10" fill="#d9a074" stroke="#3d210e" stroke-width="3"/>
+            <!-- Answer Placard -->
+            <rect x="16" y="82" width="148" height="52" rx="12" fill="${placardBg}" stroke="${placardBorder}" stroke-width="5"/>
+            <rect x="22" y="88" width="136" height="40" rx="8" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2"/>
+            <text x="90" y="117" text-anchor="middle" font-size="${fontSize}" font-weight="900" fill="#0f172a" font-family="PingFang HK, Noto Sans TC, system-ui, sans-serif">${label}</text>
+          </svg>
+        `;
+      }
+
+      function malletSVG() {
+        return `
+          <svg viewBox="0 0 110 110" aria-hidden="true">
+            <rect x="48" y="42" width="14" height="60" rx="6" fill="#d9a074" stroke="#3d210e" stroke-width="3.5" transform="rotate(28 55 72)"/>
+            <rect x="16" y="16" width="66" height="36" rx="12" fill="#f59e0b" stroke="#3d210e" stroke-width="4" transform="rotate(-12 49 34)"/>
+            <rect x="18" y="18" width="12" height="32" rx="5" fill="#fde047" opacity="0.8" transform="rotate(-12 49 34)"/>
+            <rect x="68" y="18" width="12" height="32" rx="5" fill="#fde047" opacity="0.8" transform="rotate(-12 49 34)"/>
+          </svg>
+        `;
+      }
+
+      function renderADASDiagram(type) {
+        const svg = $("adas-diagram");
+        const caption = $("diagram-caption");
+
+        // Coordinates inside 240x190: Origin (34, 154)
+        // Original E0 = (118, 92)
+        // AD0: (66,40) -> (170,144)  (slope +1 in SVG coords)
+        // SRAS0: (66,144) -> (170,40) (slope -1 in SVG coords)
+        let shiftCurve = "";
+        let e1x = 118, e1y = 92;
+        let arrow = "";
+        let pBadge = "", yBadge = "";
+        let curveLabel = "";
+
+        if (type === "AD_RIGHT") {
+          e1x = 138; e1y = 72;
+          shiftCurve = `<line x1="106" y1="40" x2="210" y2="144" stroke="#2563eb" stroke-width="3.5" class="draw-shift"/>`;
+          curveLabel = `<text x="210" y="138" font-size="11" font-weight="900" fill="#2563eb" class="fade-in-late">AD₁</text>`;
+          arrow = `<path d="M126 98 L160 98" stroke="#2563eb" stroke-width="3" marker-end="url(#arrBlue)" class="fade-in-late"/>`;
+          pBadge = "P↑"; yBadge = "Y↑";
+          caption.textContent = "AD→：沿 SRAS 移動（P↑、Y↑）";
+        } else if (type === "AD_LEFT") {
+          e1x = 98; e1y = 112;
+          shiftCurve = `<line x1="42" y1="56" x2="130" y2="144" stroke="#ef4444" stroke-width="3.5" class="draw-shift"/>`;
+          curveLabel = `<text x="128" y="152" font-size="11" font-weight="900" fill="#ef4444" class="fade-in-late">AD₁</text>`;
+          arrow = `<path d="M114 98 L82 98" stroke="#ef4444" stroke-width="3" marker-end="url(#arrRed)" class="fade-in-late"/>`;
+          pBadge = "P↓"; yBadge = "Y↓";
+          caption.textContent = "AD←：沿 SRAS 移動（P↓、Y↓）";
+        } else if (type === "SRAS_RIGHT") {
+          e1x = 138; e1y = 112;
+          shiftCurve = `<line x1="106" y1="144" x2="210" y2="40" stroke="#16a34a" stroke-width="3.5" class="draw-shift"/>`;
+          curveLabel = `<text x="206" y="36" font-size="11" font-weight="900" fill="#16a34a" class="fade-in-late">SRAS₁</text>`;
+          arrow = `<path d="M126 84 L160 84" stroke="#16a34a" stroke-width="3" marker-end="url(#arrGreen)" class="fade-in-late"/>`;
+          pBadge = "P↓"; yBadge = "Y↑";
+          caption.textContent = "SRAS→：沿 AD 移動（P↓、Y↑）";
+        } else if (type === "SRAS_LEFT") {
+          e1x = 98; e1y = 72;
+          shiftCurve = `<line x1="42" y1="128" x2="130" y2="40" stroke="#ef4444" stroke-width="3.5" class="draw-shift"/>`;
+          curveLabel = `<text x="120" y="34" font-size="11" font-weight="900" fill="#ef4444" class="fade-in-late">SRAS₁</text>`;
+          arrow = `<path d="M114 84 L82 84" stroke="#ef4444" stroke-width="3" marker-end="url(#arrRed)" class="fade-in-late"/>`;
+          pBadge = "P↑"; yBadge = "Y↓";
+          caption.textContent = "SRAS←：沿 AD 移動（P↑、Y↓）";
+        }
+
+        svg.innerHTML = `
+          <defs>
+            <marker id="arrBlue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#2563eb"/>
+            </marker>
+            <marker id="arrRed" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#ef4444"/>
+            </marker>
+            <marker id="arrGreen" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#16a34a"/>
+            </marker>
+          </defs>
+          <!-- Axes -->
+          <line x1="34" y1="154" x2="34" y2="18" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="34" y1="154" x2="224" y2="154" stroke="#0f172a" stroke-width="2.5"/>
+          <text x="20" y="24" font-size="12" font-weight="900" fill="#0f172a">P</text>
+          <text x="220" y="170" font-size="12" font-weight="900" fill="#0f172a">Y</text>
+
+          <!-- Original AD0 & SRAS0 -->
+          <line x1="66" y1="40" x2="170" y2="144" stroke="#64748b" stroke-width="2.5"/>
+          <text x="166" y="150" font-size="10" font-weight="800" fill="#475569">AD₀</text>
+          <line x1="66" y1="144" x2="170" y2="40" stroke="#64748b" stroke-width="2.5"/>
+          <text x="166" y="36" font-size="10" font-weight="800" fill="#475569">SRAS₀</text>
+
+          <!-- Shifted curve -->
+          ${shiftCurve}
+          ${curveLabel}
+          ${arrow}
+
+          <!-- Dashed lines E0 -->
+          <line x1="34" y1="92" x2="118" y2="92" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="118" y1="92" x2="118" y2="154" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="16" y="96" font-size="10" font-weight="700" fill="#64748b">P₀</text>
+          <text x="112" y="168" font-size="10" font-weight="700" fill="#64748b">Y₀</text>
+
+          <!-- Dashed lines E1 -->
+          <g class="fade-in-late">
+            <line x1="34" y1="${e1y}" x2="${e1x}" y2="${e1y}" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <line x1="${e1x}" y1="${e1y}" x2="${e1x}" y2="154" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <text x="15" y="${e1y + 4}" font-size="10" font-weight="900" fill="#0f172a">P₁</text>
+            <text x="${e1x - 6}" y="168" font-size="10" font-weight="900" fill="#0f172a">Y₁</text>
+            <circle cx="${e1x}" cy="${e1y}" r="5" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+            <text x="${e1x + 7}" y="${e1y - 5}" font-size="10" font-weight="900" fill="#0f172a">E₁</text>
+            <!-- P & Y result pills -->
+            <rect x="38" y="8" width="44" height="20" rx="10" fill="#fef08a" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="60" y="22" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">${pBadge}</text>
+            <rect x="88" y="8" width="44" height="20" rx="10" fill="#dbeafe" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="110" y="22" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">${yBadge}</text>
+          </g>
+
+          <!-- Original E0 dot -->
+          <circle cx="118" cy="92" r="4.5" fill="#64748b" stroke="#fff" stroke-width="1.5"/>
+          <text x="123" y="106" font-size="9.5" font-weight="800" fill="#475569">E₀</text>
+        `;
+      }
+
+      /* ==================== ARENA RENDERING ==================== */
+      function buildArena(options) {
+        state.slotOptions = options.slice();
+        arena.innerHTML = "";
+        arena.classList.remove("shake");
+
+        options.forEach((opt, idx) => {
+          const slot = document.createElement("div");
+          slot.className = "hole-slot";
+          slot.setAttribute("role", "button");
+          slot.setAttribute("tabindex", "0");
+          slot.setAttribute("aria-label", `選項 ${idx + 1}: ${opt}`);
+          slot.dataset.idx = String(idx);
+          slot.dataset.value = opt;
+
+          slot.innerHTML = `
+            <span class="key-badge">${idx + 1}</span>
+            <div class="mallet">${malletSVG()}</div>
+            <div class="fx-pop"></div>
+            <div class="hole-stage">
+              <div class="dirt-back"></div>
+              <div class="mole-wrap">${createMoleSVG(opt, idx, "normal")}</div>
+              <div class="dirt-front"></div>
+            </div>
+          `;
+
+          slot.addEventListener("click", () => handleWhack(idx));
+          arena.appendChild(slot);
+        });
+
+        // Pop moles up smoothly
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            arena.querySelectorAll(".hole-slot").forEach((el, i) => {
+              setTimeout(() => {
+                if (state.roundActive) el.classList.add("up");
+              }, i * 55);
+            });
+            Sound.pop();
+          });
+        });
+      }
+
+      function scheduleArcadeShuffle() {
+        if (state.mode !== "arcade" || !state.roundActive) return;
+        const interval = Math.max(1900, 2700 - state.combo * 140);
+        state.shuffleTimerId = setTimeout(() => {
+          if (!state.roundActive) return;
+          const slots = arena.querySelectorAll(".hole-slot");
+          slots.forEach((el) => el.classList.remove("up"));
+          setTimeout(() => {
+            if (!state.roundActive) return;
+            const round = state.deck[state.roundIdx];
+            const reshuffled = shuffle(round.options);
+            buildArena(reshuffled);
+            scheduleArcadeShuffle();
+          }, 260);
+        }, interval);
+      }
+
+      /* ==================== GAME FLOW ==================== */
+      function startGame(customDeck) {
+        Sound.ensureCtx();
+        clearAllTimers();
+        state.deck = customDeck || ALL_ROUNDS.slice();
+        state.roundIdx = 0;
+        state.hearts = 3;
+        state.score = 0;
+        state.combo = 0;
+        state.maxCombo = 0;
+        state.history = [];
+        state.inDebrief = false;
+        state.totalTimeMs = state.mode === "arcade" ? 8000 : 14000;
+
+        overlayDebrief.classList.remove("active");
+        overlayEmi.classList.remove("active");
+        showScreen("game");
+        loadRound();
+      }
+
+      function updateHUD() {
+        const total = state.deck.length;
+        const current = Math.min(state.roundIdx + 1, total);
+        const round = state.deck[state.roundIdx] || state.deck[total - 1];
+        $("hud-round").textContent = `${current} / ${total}`;
+        $("hud-phase").textContent = round.phaseLabel;
+        $("hud-hearts").textContent = "❤️".repeat(state.hearts) + "🖤".repeat(Math.max(0, 3 - state.hearts));
+        $("hud-score").textContent = `${state.score} 分`;
+
+        const comboEl = $("hud-combo");
+        if (state.combo >= 2) {
+          comboEl.style.display = "inline-block";
+          comboEl.textContent = `🔥 x${Math.min(state.combo, 4)}`;
+        } else {
+          comboEl.style.display = "none";
+        }
+      }
+
+      function loadRound() {
+        clearAllTimers();
+        const round = state.deck[state.roundIdx];
+        state.roundActive = true;
+        state.inDebrief = false;
+        state.timeLeftMs = state.totalTimeMs;
+
+        updateHUD();
+        const tagEl = $("headline-tag");
+        tagEl.textContent = round.tag;
+        tagEl.className = "headline-tag" + (round.phase === 2 ? " bonus" : "");
+        $("headline-zh").textContent = round.headlineZh;
+        $("headline-en").textContent = round.headlineEn;
+
+        const shuffledOpts = shuffle(round.options);
+        buildArena(shuffledOpts);
+
+        const fill = $("timer-fill");
+        fill.style.width = "100%";
+        fill.className = "timer-fill";
+
+        state.lastTick = performance.now();
+        state.timerId = requestAnimationFrame(tickTimer);
+
+        if (state.mode === "arcade") {
+          scheduleArcadeShuffle();
+        }
+      }
+
+      function tickTimer(now) {
+        if (!state.roundActive) return;
+        const dt = now - state.lastTick;
+        state.lastTick = now;
+        state.timeLeftMs = Math.max(0, state.timeLeftMs - dt);
+
+        const pct = (state.timeLeftMs / state.totalTimeMs) * 100;
+        const fill = $("timer-fill");
+        fill.style.width = `${pct}%`;
+        if (pct < 28) {
+          fill.className = "timer-fill red";
+        } else if (pct < 55) {
+          fill.className = "timer-fill amber";
+        } else {
+          fill.className = "timer-fill";
+        }
+
+        if (state.timeLeftMs <= 0) {
+          handleTimeout();
+          return;
+        }
+        state.timerId = requestAnimationFrame(tickTimer);
+      }
+
+      function handleWhack(slotIdx) {
+        if (!state.roundActive || state.inDebrief) return;
+        state.roundActive = false;
+        clearAllTimers();
+
+        const round = state.deck[state.roundIdx];
+        const slots = arena.querySelectorAll(".hole-slot");
+        const slot = slots[slotIdx];
+        if (!slot) return;
+
+        const chosen = slot.dataset.value;
+        const isCorrect = chosen === round.answer;
+
+        // Mallet swing
+        const mallet = slot.querySelector(".mallet");
+        mallet.classList.remove("swing");
+        void mallet.offsetWidth;
+        mallet.classList.add("swing");
+
+        const moleWrap = slot.querySelector(".mole-wrap");
+        const fx = slot.querySelector(".fx-pop");
+
+        if (isCorrect) {
+          state.combo += 1;
+          state.maxCombo = Math.max(state.maxCombo, state.combo);
+          const mult = Math.min(state.combo, 4);
+          const speedBonus = Math.round((state.timeLeftMs / state.totalTimeMs) * 50);
+          const gained = (100 + speedBonus) * mult;
+          state.score += gained;
+
+          slot.classList.add("whacked-good");
+          moleWrap.innerHTML = createMoleSVG(chosen, slotIdx, "happy");
+          fx.textContent = state.combo >= 2 ? `x${mult} COMBO! +${gained}` : `BONK! +${gained}`;
+          fx.className = "fx-pop good";
+          Sound.hitGood(state.combo);
+
+          state.history.push({ round, correct: true, chosen });
+          updateHUD();
+
+          state.transitionTimerId = setTimeout(() => {
+            openDebrief(round, true, `+${gained}`, false);
+          }, 420);
+        } else {
+          state.combo = 0;
+          state.hearts = Math.max(0, state.hearts - 1);
+
+          slot.classList.add("whacked-bad");
+          moleWrap.innerHTML = createMoleSVG(chosen, slotIdx, "dizzy");
+          fx.textContent = "OH NO! -1 ❤️";
+          fx.className = "fx-pop bad";
+          arena.classList.add("shake");
+          Sound.hitBad();
+
+          state.history.push({ round, correct: false, chosen });
+          updateHUD();
+
+          state.transitionTimerId = setTimeout(() => {
+            openDebrief(round, false, "-1 ❤️", false);
+          }, 480);
+        }
+      }
+
+      function handleTimeout() {
+        if (!state.roundActive || state.inDebrief) return;
+        state.roundActive = false;
+        clearAllTimers();
+
+        const round = state.deck[state.roundIdx];
+        state.combo = 0;
+        state.hearts = Math.max(0, state.hearts - 1);
+        arena.classList.add("shake");
+        Sound.hitBad();
+
+        state.history.push({ round, correct: false, chosen: "超時" });
+        updateHUD();
+
+        state.transitionTimerId = setTimeout(() => {
+          openDebrief(round, false, "-1 ❤️", true);
+        }, 320);
+      }
+
+      function openDebrief(round, isCorrect, scoreTag, isTimeout) {
+        state.inDebrief = true;
+        const head = $("debrief-head");
+        head.className = "debrief-head " + (isCorrect ? "good" : "bad");
+        $("debrief-title").textContent = isCorrect
+          ? `扑中！SPOT ON! ${scoreTag}`
+          : (isTimeout ? `超時！TIME'S UP! ${scoreTag}` : `中伏！OOPS! ${scoreTag}`);
+        $("debrief-ans").textContent = `正確：${round.answer}`;
+
+        renderADASDiagram(round.diagram);
+        $("explain-zh").textContent = round.explainZh;
+        $("explain-en").textContent = round.explainEn;
+
+        const trapBox = $("trap-box");
+        if (round.trap) {
+          trapBox.style.display = "block";
+          trapBox.textContent = `⚠️ DSE 陷阱提點 Trap Alert：${round.trap}`;
+        } else {
+          trapBox.style.display = "none";
+        }
+
+        const isLast = state.roundIdx >= state.deck.length - 1 || state.hearts <= 0;
+        $("btn-next-round").textContent = isLast ? "睇結果 View Results →" : "下一關 Next Round →";
+        overlayDebrief.classList.add("active");
+      }
+
+      function advanceAfterDebrief() {
+        if (!state.inDebrief) return;
+        state.inDebrief = false;
+        overlayDebrief.classList.remove("active");
+
+        if (state.hearts <= 0 || state.roundIdx >= state.deck.length - 1) {
+          showEndScreen();
+        } else {
+          state.roundIdx += 1;
+          loadRound();
+        }
+      }
+
+      function showEndScreen() {
+        clearAllTimers();
+        const win = state.hearts > 0;
+        Sound.endChord(win);
+
+        const banner = $("end-banner");
+        banner.className = "end-banner " + (win ? "win" : "lose");
+        banner.textContent = win ? "爆機！STAGE CLEAR!" : "三粒心用晒！GAME OVER";
+
+        const isNewBest = state.score > state.bestScore;
+        if (isNewBest) {
+          state.bestScore = state.score;
+          localStorage.setItem(STORAGE_KEY, String(state.bestScore));
+        }
+
+        const correctCount = state.history.filter((h) => h.correct).length;
+        $("stat-score").textContent = String(state.score);
+        $("stat-correct").textContent = `${correctCount} / ${state.deck.length}`;
+        $("stat-combo").textContent = `x${state.maxCombo}`;
+        $("stat-best").innerHTML = isNewBest
+          ? `${state.bestScore}<span class="new-badge">NEW!</span>`
+          : String(state.bestScore);
+
+        // Concept review list
+        const list = $("review-list");
+        list.innerHTML = "";
+        const missedRounds = [];
+        state.history.forEach((h) => {
+          if (!h.correct) missedRounds.push(h.round);
+          const row = document.createElement("div");
+          row.className = "review-row" + (h.correct ? "" : " missed");
+          row.innerHTML = `
+            <div style="font-size:1.1rem; text-align:center;">${h.correct ? "✅" : "❌"}</div>
+            <div>
+              <div class="title">${h.round.shortKey}</div>
+              <div class="takeaway">${h.round.takeaway}</div>
+            </div>
+            <div class="chip">${h.round.answer}</div>
+          `;
+          list.appendChild(row);
+        });
+
+        const retryMissedBtn = $("btn-retry-missed");
+        if (missedRounds.length > 0) {
+          retryMissedBtn.style.display = "inline-flex";
+          retryMissedBtn.onclick = () => startGame(missedRounds);
+        } else {
+          retryMissedBtn.style.display = "none";
+        }
+
+        updateBestPill();
+        showScreen("end");
+      }
+
+      /* ==================== EVENTS & KEYBOARD ==================== */
+      $("btn-mode-classroom").addEventListener("click", () => {
+        state.mode = "classroom";
+        $("btn-mode-classroom").classList.add("selected");
+        $("btn-mode-arcade").classList.remove("selected", "arcade");
+      });
+
+      $("btn-mode-arcade").addEventListener("click", () => {
+        state.mode = "arcade";
+        $("btn-mode-arcade").classList.add("selected", "arcade");
+        $("btn-mode-classroom").classList.remove("selected");
+      });
+
+      function toggleSound() {
+        Sound.muted = !Sound.muted;
+        updateSoundButtons();
+      }
+      $("btn-sound-start").addEventListener("click", toggleSound);
+      $("btn-sound-hud").addEventListener("click", toggleSound);
+
+      $("btn-emi-open").addEventListener("click", () => overlayEmi.classList.add("active"));
+      $("btn-emi-close").addEventListener("click", () => overlayEmi.classList.remove("active"));
+      overlayEmi.addEventListener("click", (e) => {
+        if (e.target === overlayEmi) overlayEmi.classList.remove("active");
+      });
+
+      $("btn-start").addEventListener("click", () => startGame());
+      $("btn-next-round").addEventListener("click", advanceAfterDebrief);
+      $("btn-retry-all").addEventListener("click", () => startGame());
+      $("btn-end-menu").addEventListener("click", () => {
+        clearAllTimers();
+        showScreen("start");
+      });
+      $("btn-menu-hud").addEventListener("click", () => {
+        clearAllTimers();
+        state.roundActive = false;
+        showScreen("start");
+      });
+
+      // Keyboard controls for classroom projector play
+      document.addEventListener("keydown", (e) => {
+        if (overlayEmi.classList.contains("active")) {
+          if (e.key === "Escape") overlayEmi.classList.remove("active");
+          return;
+        }
+        if (state.inDebrief) {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            advanceAfterDebrief();
+          }
+          return;
+        }
+        if (!state.roundActive) return;
+        const keyMap = { "1": 0, "2": 1, "3": 2, "4": 3, q: 0, w: 1, a: 2, s: 3, Q: 0, W: 1, A: 2, S: 3 };
+        if (Object.prototype.hasOwnProperty.call(keyMap, e.key)) {
+          e.preventDefault();
+          handleWhack(keyMap[e.key]);
+        }
+      });
+
+      // Init
+      updateBestPill();
+      updateSoundButtons();
+    })();
+  </script>
+</body>
+</html>
