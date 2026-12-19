@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEVEL UP Econ Challenge</title>
+<meta name="claude:search" content="An interactive HKDSE Economics revision quiz with 63 fill-in-the-blank questions across 10 colourful units, from basic economic concepts to tax and trade. Students type whole economic terms into numbered blanks, check answers instantly, use hints or a word bank, bookmark questions, and revisit mistakes in a correction album while earning stars as their progress bar fills. Works like a cheerful workbook or practice game for exam revision.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff9f2,#16132a);--card:light-dark(#ffffff,#221e3a);--ink:light-dark(#1f1b33,#f5f2ff);--mute:light-dark(#5d587a,#bdb6de);--line:light-dark(#ece4f5,#3a3460);--ok:light-dark(#0a8f6a,#45d9a8);--okbg:light-dark(#dcf7ec,#123b31);--no:light-dark(#d9480f,#ff9f66);--nobg:light-dark(#ffe8d9,#45251a);--sun:#ffc93c;--coral:#ef4457;--u:#ef4457;--ut:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#hero{background:var(--coral);color:#fff;position:relative;overflow:hidden}
+#hero h1{font-size:clamp(34px,6vw,54px);line-height:1.05;margin:0 0 8px;font-weight:900}
+#hero p{margin:0;font-size:18px;max-width:60ch}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.meter{background:rgba(255,255,255,.16);border-radius:24px;padding:20px}
+.big{font-size:clamp(40px,7vw,64px);font-weight:900;line-height:1}
+.big small{font-size:20px;font-weight:800;opacity:.9}
+.track{display:flex;height:18px;border-radius:999px;overflow:hidden;background:rgba(0,0,0,.18);margin:12px 0 10px}
+.track i{display:block;height:100%;transition:width .5s}
+#cheer{font-weight:800;font-size:17px}
+.dots{position:absolute;inset:0;pointer-events:none}
+@media(max-width:720px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header id="hero" class="band">
+  <svg class="dots" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+    <circle cx="360" cy="30" r="46" fill="#ffc93c" opacity=".35"/><circle cx="330" cy="170" r="22" fill="#fff" opacity=".12"/><circle cx="20" cy="185" r="30" fill="#ffc93c" opacity=".22"/><circle cx="210" cy="12" r="10" fill="#fff" opacity=".2"/>
+  </svg>
+  <div class="wrap hgrid" style="position:relative">
+    <div>
+      <h1>MUSTKNOW Econ Challenge</h1>
+      <p>63 DSE-style questions in 10 units. Fill every numbered blank with a whole economic term, press Check, and watch your stars grow.</p>
+    </div>
+    <div class="meter" aria-live="polite">
+      <div class="big"><span id="done">0</span><small> / <span id="total">0</span> blanks correct</small></div>
+      <div class="track" id="track"></div>
+      <div id="cheer">Every blank you get right is a mark earned. Let's go!</div>
+      <div class="who" id="whobar" hidden><span id="whoname"></span><span id="sync"></span><button id="swap" type="button">Switch student</button></div>
+    </div>
+  </div>
+</header>
+
+<style>
+#units{background:var(--bg)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{background:var(--c);color:var(--t);border-radius:20px;padding:14px 14px 12px;text-align:left;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile[aria-current=true]{box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--c)}
+.tile b{font-size:28px;line-height:1;font-weight:900}
+.tile span{font-size:14px;font-weight:800;line-height:1.25}
+.tbar{height:8px;border-radius:9px;background:rgba(0,0,0,.18);overflow:hidden}
+.tbar i{display:block;height:100%;background:currentColor;opacity:.85}
+.stars{display:flex;gap:2px}
+.stars svg{width:18px;height:18px}
+h2.sec{font-size:22px;margin:0 0 14px;font-weight:900}
+.navrow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.navrow h2.sec{margin:0}
+.mytools{display:flex;flex-wrap:wrap;gap:8px}
+.tb{display:inline-flex;align-items:center;gap:8px}
+.tb.al{background:#e8590c;color:#fff}.tb.bm{background:var(--sun);color:#1f1b33}
+.tb[aria-current=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.cnt{background:rgba(255,255,255,.9);color:#1f1b33;border-radius:999px;min-width:26px;padding:0 7px;font-size:14px;line-height:24px;text-align:center}
+</style>
+<section id="units" class="band" style="padding-bottom:8px">
+  <div class="wrap">
+    <div class="navrow"><h2 class="sec">Pick a unit</h2>
+      <div class="mytools"><button id="tAlbum" class="tb al">Correction album <span class="cnt" id="nalb">0</span></button><button id="tMarks" class="tb bm">Bookmarks <span class="cnt" id="nbm">0</span></button></div></div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<style>
+#unit{padding-top:20px}
+.uhead{background:var(--u);color:var(--ut);border-radius:28px;padding:22px clamp(18px,3vw,32px);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.uhead h2{margin:0;font-size:clamp(26px,4vw,40px);line-height:1.05;font-weight:900}
+.uhead .sub{font-weight:800;opacity:.92}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools button{background:rgba(255,255,255,.92);color:#1f1b33}
+.keys{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 20px;margin:18px 0}
+.keys h3{margin:0 0 10px;font-size:19px;font-weight:900}
+.keys table{border-collapse:collapse;width:100%}
+.keys td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.keys td:first-child{font-weight:800;width:32%;color:var(--u2)}
+.bank{background:var(--card);border:2px dashed var(--u2);border-radius:22px;padding:14px 18px;margin:0 0 18px}
+.bank p{margin:0 0 8px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--line);border-radius:999px;padding:5px 12px;font-weight:700;font-size:15px}
+</style>
+<main id="unit" class="band">
+  <div class="wrap" id="uview"></div>
+</main>
+
+<style>
+.q{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px clamp(16px,3vw,26px);margin:0 0 16px;transition:border-color .3s}
+.q.full{border-color:var(--ok)}
+.qtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.qn{background:var(--u2);color:#fff;font-weight:900;border-radius:12px;padding:2px 10px;font-size:17px}
+.src{color:var(--mute);font-weight:700;font-size:14px}
+.mk{display:inline-block;background:var(--sun);color:#1f1b33;font-weight:900;font-size:13px;border-radius:999px;padding:0 8px;margin-left:4px;vertical-align:1px}
+.stem{margin:0 0 10px}
+.frame{background:light-dark(#faf7ff,#1b1830);border-radius:16px;padding:12px 14px;line-height:2.3}
+.frame div{margin:2px 0}
+.frame .tip{line-height:1.5;color:var(--no);font-weight:700;font-size:15px;margin:6px 0}
+.dt{border-collapse:collapse;margin:6px 0 12px;font-size:15px}
+.dt td,.dt th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.dt th{background:light-dark(#f3eefc,#2a2547)}
+.bl{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.bl em{font-style:normal;font-weight:900;color:var(--u2);font-size:15px}
+input.b::placeholder{color:var(--mute);opacity:1;font-weight:600}
+input.b{font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--card);border:0;border-bottom:3px solid var(--u2);border-radius:8px 8px 4px 4px;padding:2px 8px;min-height:36px;max-width:min(78vw,460px);transition:background .2s,border-color .2s}
+input.b.ok{background:var(--okbg);border-color:var(--ok)}
+input.b.no{background:var(--nobg);border-color:var(--no)}
+.hint{display:block;font-size:13px;color:var(--mute);font-weight:700;line-height:1.3;white-space:normal}
+.qbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.go{background:var(--u2);color:#fff}
+.soft{background:var(--line);color:var(--ink)}
+.msg{font-weight:800;margin-left:4px}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+.note{font-size:14px;color:var(--mute);font-style:italic;margin-top:6px}
+.bmk{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--mute);border:2px solid var(--line);min-height:40px;padding:0 14px;font-size:15px}
+.bmk svg{width:18px;height:18px}
+.bmk.on{background:var(--sun);border-color:var(--sun);color:#1f1b33}
+.from{font-weight:800;color:var(--u2);font-size:15px;margin:-2px 0 8px}
+.lock{margin-top:10px;background:var(--nobg);color:var(--no);font-weight:800;border-radius:14px;padding:10px 14px;font-size:15px}
+.empty{background:var(--card);border:2px dashed var(--line);border-radius:24px;padding:28px;text-align:center;font-weight:700;color:var(--mute);margin-top:18px}
+.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:4px}
+.intro{margin:14px 2px 18px;font-weight:700;color:var(--mute)}
+.next{display:flex;justify-content:flex-end;margin-top:8px}
+.party{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.party i{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:900;padding:12px 22px;border-radius:999px;z-index:10;max-width:90vw;text-align:center}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:10px 16px 34px}
+</style>
+<style>
+#login{position:fixed;inset:0;z-index:20;background:var(--coral);display:grid;place-items:center;padding:16px;overflow:auto}
+#login[hidden]{display:none}
+.lcard{background:var(--card);color:var(--ink);border-radius:28px;padding:28px clamp(20px,4vw,36px);width:min(460px,100%)}
+.lcard h2{font-size:clamp(28px,5vw,38px);line-height:1.05;margin:0 0 8px;font-weight:900}
+.lcard p{margin:0 0 14px;color:var(--mute);font-weight:700}
+.lcard label{display:block;font-weight:800;margin:12px 0 4px}
+.lcard input{width:100%;font:inherit;font-size:16px;font-weight:700;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#lgo{margin-top:20px;width:100%;background:var(--coral);color:#fff;font-size:18px;min-height:52px}
+#lgo:disabled{opacity:.6}
+#lerr{color:var(--no);font-weight:800;min-height:1.5em;margin-top:10px}
+.who{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:12px;font-weight:800;font-size:15px}
+.who button{background:rgba(255,255,255,.92);color:#1f1b33;min-height:36px;padding:0 14px;font-size:14px}
+</style>
+<div id="login" hidden>
+  <form class="lcard" id="lform" novalidate>
+    <h2>Who’s revising today?</h2>
+    <p>Your progress, correction album and bookmarks are saved to your teacher’s record, so you can carry on from any device.</p>
+    <div class="row2"><div><label for="lcls">Class</label><input id="lcls" placeholder="e.g. 6A" maxlength="6" autocomplete="off"></div><div><label for="lno">Class number</label><input id="lno" type="number" inputmode="numeric" min="1" max="99"></div></div>
+    <label for="lname">Name</label><input id="lname" maxlength="40" autocomplete="name">
+    <button id="lgo" type="submit">Start revising</button>
+    <div id="lerr" aria-live="polite"></div>
+  </form>
+</div>
+<footer>Answers follow the MUSTKNOW marking schemes. Your record is saved to your teacher’s Google Sheet.</footer>
+
+<script>
+{
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="currentColor"/></svg>';
+const STAR0='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+
+const DOL=[['choosing the most suitable person for the job','most suitable person for the job','choose the most suitable person for the job','right person for the job'],['practice makes perfect'],['saving time in training','saves time in training','saving training time','save time in training'],['stimulus to mechanisation','stimulus to mechanization','mechanisation','mechanization','encourages mechanisation']];
+const LAT=[['market diversification','product diversification','diversification','market / product diversification','market or product diversification'],['economies of scale'],['use of brand name','brand name','make use of brand name','make use of its brand name']];
+const MC=[['many sellers','many price searchers','price searchers','many sellers / price searchers'],['differentiated products','slightly differentiated products','product differentiation','heterogeneous products'],['non-price competition'],['imperfect information','imperfect market information']];
+const SR=['scarce resources with alternative uses','scarce resources which have alternative uses','scarce resources that have alternative uses','scarce resources'];
+
+const U=[
+{t:"Basic economic concepts",c:"#ef4457",tc:"#fff",u2:"#d62f45",
+k:[["Free good","More of it is NOT preferred, so nobody pays for it"],["Economic good","Made from scarce resources with alternative uses / more is preferred"],["Free of charge ≠ free good","A good given out for $0 can still be an economic good"],["Public good","Non-rivalrous (many can use it at the same time) and non-excludable"],["Consumer vs capital good","Depends on the USE, not the item"],["Positive statement","Can be checked (refuted) by facts"],["Normative statement","A value judgement (should / ought to)"],["Three basic economic problems","What / How / For whom to produce"],["Private property rights","Exclusive right to use + exclusive right to earn income + right to transfer"]],
+q:[
+{"s":"Quiz 1 Q1","m":2,"x":"Some airlines hold promotion campaigns giving out 20,000 flight tickets for free. Explain whether the free flight tickets are free goods.","f":["No. More free flight tickets are {1}, and they are produced from {2}. [2]"],"a":{"1":["preferred","more preferred"],"2":["scarce resources with alternative uses","scarce resources which have alternative uses","scarce resources that have alternative uses","scarce resources"]}},
+{"s":"Quiz 1 Q2","m":3,"x":"A free good must be free of charge. Do you agree? Explain your answer.","f":["Agree. [1]","More of a free good is {1}, so nobody is willing to pay a price / give up resources to get more of it. [2]"],"a":{"1":["not preferred"]}},
+{"s":"Quiz 1 Q4","m":2,"x":"The Government distributed ‘CuMask’ to citizens in Hong Kong for free. Explain whether the ‘CuMask’ is a public good.","f":["No. It is {1}: it cannot be used concurrently by more than one person. (OR it is excludable: the owner can stop others from using it.) Being free of charge does NOT make it a public good. [2]"],"a":{"1":["rivalrous in consumption","rival in consumption","rivalrous"]}},
+{"s":"Quiz 1 Q5","m":2,"x":"An online food delivery firm recruits riders who must bring their own smartphone and motorcycle. Explain whether these are consumer goods or capital goods.","f":["{1}, when the riders use them to help further production (the delivery service).","OR consumer goods, when the riders use them for self-consumption (e.g. playing games). [2]"],"a":{"1":["capital goods","capital good"]}},
+{"s":"Quiz 1 Q6","m":2,"x":"‘The introduction of STCGT would not relieve the problem of rising property prices.’ Explain whether this is a positive or a normative statement.","f":["{1}. It is {2}: property-price data before and after STCGT can check whether it is true. [2]"],"a":{"1":["positive statement","positive"],"2":["refutable by facts","refutable by fact","refutable"]}},
+{"s":"Quiz 1 Q7","m":2,"x":"In 2024, a Hong Kong bakery chain designed a low-sugar pastry line for diabetic seniors and health-conscious customers. Which basic economic problem is this decision related to? Explain.","f":["Identify: {1} [1]","Explain: deciding who gets to enjoy / consume the goods and services produced. [1]"],"a":{"1":["for whom to produce","for whom"]}},
+{"s":"Quiz 1 Q8","m":4,"x":"Under the ‘Hong Kong Property for Hong Kong People’ measure in Kai Tak, owners can only sell their flats to Hong Kong permanent residents within 30 years. What are private property rights? Explain why the owners’ private property rights over these flats are weakened.","f":["Define: the exclusive right to use, {1}, and {2} an asset. [2]","Explain: owners can only sell to HK permanent residents, so their right to transfer is restricted. [2]"],"a":{"1":["the exclusive right to earn income from","exclusive right to earn income from","right to earn income from","exclusive right to receive income from"],"2":["the right to transfer","right to transfer","right to sell"]}}
+]},
+{t:"Ownership of firms and production",c:"#ff8a3d",tc:"#1f1b33",u2:"#d9631a",
+k:[["Shares vs bonds","Shares: no interest, no redemption, but ownership is diluted. Bonds: must pay interest and repay"],["Sole proprietorship → partnership","More funds + partners’ expertise; but bound by partners’ decisions"],["Private limited → listed company","Can raise capital from the public; must disclose accounts, higher takeover risk"],["Public corporation","Government-owned but run like a business (e.g. HK Airport Authority)"],["Division of labour","Split work into tasks so each person specialises"],["Primary / secondary / tertiary production","Extract from nature / manufacture / provide services"]],
+q:[
+{"s":"Quiz 2 Q1","m":2,"x":"Suppose Hong Kong Telecommunications plans to raise capital for expansion. From the viewpoint of the owners, state ONE advantage and ONE disadvantage of issuing shares over bonds.","f":["Advantage: no {1} / no redemption obligation [1]","Disadvantage: {2} and less control over the firm / higher risk of being taken over [1]"],"a":{"1":["interest burden","interest"],"2":["dilution of ownership","dilution of control"]}},
+{"s":"Quiz 2 Q2","m":2,"x":"Last year, Peter operated a sole proprietorship. Recently he invited Paul and Mary to form a partnership to expand the business to other markets. Suggest TWO reasons why Peter switched his form of business ownership.","f":["1. He can get new funds from more investors for expansion. [1]","2. He can make use of the different {1} of Paul and Mary in the new markets. [1]"],"a":{"1":["expertise"]}},
+{"s":"Quiz 2 Q4","m":2,"x":"Mary was the major shareholder of a private limited company operating a restaurant chain. She planned to change it to a listed company. List ONE advantage and ONE disadvantage of the change.","f":["Advantage: ability to {1} by issuing shares to the general public / easier transfer of ownership [1]","Disadvantage: must {2} to the public / higher risk of being taken over [1]"],"a":{"1":["raise capital","raise funds"],"2":["disclose accounting information","disclose its accounting information","disclose accounts","disclose financial accounts"]}},
+{"s":"Quiz 2 Q6","m":4,"x":"There are cooks, waiters, managers and receptionists working in restaurants. What economic principle is illustrated? List THREE reasons why this principle can increase labour productivity.","f":["Principle: {1} [1]","Reason 1: {2} [1]","Reason 2: {3} [1]","Reason 3: {4} [1]"],"a":{"1":["division of labour","division of labor"],"2":{"any":[["choosing the most suitable person for the job","most suitable person for the job","choose the most suitable person for the job","right person for the job"],["practice makes perfect"],["saving time in training","saves time in training","saving training time","save time in training"],["stimulus to mechanisation","stimulus to mechanization","mechanisation","mechanization","encourages mechanisation"]]},"3":{"any":[["choosing the most suitable person for the job","most suitable person for the job","choose the most suitable person for the job","right person for the job"],["practice makes perfect"],["saving time in training","saves time in training","saving training time","save time in training"],["stimulus to mechanisation","stimulus to mechanization","mechanisation","mechanization","encourages mechanisation"]]},"4":{"any":[["choosing the most suitable person for the job","most suitable person for the job","choose the most suitable person for the job","right person for the job"],["practice makes perfect"],["saving time in training","saves time in training","saving training time","save time in training"],["stimulus to mechanisation","stimulus to mechanization","mechanisation","mechanization","encourages mechanisation"]]}}},
+{"s":"Quiz 2 Q7","m":4,"x":"Under the Targeted Poverty Alleviation Campaign, a village in Yunnan with beautiful natural landscape was promoted to attract travellers. Apart from farming, the villagers also set up hostels for travellers. In which types of production did the villagers engage? Explain.","f":["{1}: as farmers, they directly extract resources from nature. [2]","{2}: as hostel owners, they provide catering and accommodation services to visitors. [2]"],"a":{"1":["primary production","primary"],"2":["tertiary production","tertiary"]}}
+]},
+{t:"Wages, factors of production, diminishing returns",c:"#ffc93c",tc:"#1f1b33",u2:"#a86f00",
+k:[["Time rate","Paid by time worked. Stable income, low cost of measuring output; but high cost of monitoring (shirking)"],["Piece rate","Paid by output. High incentive, low monitoring cost; but output must be easy to measure"],["Salary + tips","Lower monitoring cost and more incentive to give good service; but income fluctuates"],["Land / Labour / Capital / Entrepreneurship","Gift of nature / human effort / man-made resource used in production / bears business risk"],["Fixed vs variable factor","Fixed: quantity does not vary with output. Variable: changes with output"],["Law of diminishing marginal returns","Technology constant + add more variable factor to a fixed factor → marginal product eventually falls"]],
+q:[
+{"s":"Quiz 3 Q3 · DSE2024","m":2,"x":"Ann is recruiting a barista. Method A: $14,000/month + keep tips. Method B: $15,000/month, no tips. From the barista’s viewpoint, state ONE advantage and ONE disadvantage of A over B.","f":["Advantage: possibility of earning a higher income by providing better service. [1]","Disadvantage: higher risk of {1}. [1]"],"a":{"1":["income fluctuations","income fluctuation","fluctuations in income"]}},
+{"s":"Quiz 3 Q4 · DSE2025","m":2,"x":"A hotel room attendant is paid $85 per hour (time rate), tidying rooms 10am–2pm. From the hotel owner’s viewpoint, give ONE advantage and ONE disadvantage of this method over piece rate.","f":["Advantage: easier to maintain a stable team of staff as income is more stable / lower {1}. [1]","Disadvantage: higher cost of monitoring against {2} / lower labour productivity due to lower working incentive. [1]"],"a":{"1":["cost of measuring outputs","cost of measuring output"],"2":["shirking"]}},
+{"s":"Quiz 3 Q5 · DSE2018","m":2,"x":"Mary invested in Peter’s partnership but does not take part in its management. To which factor of production does Mary belong? Explain.","f":["{1}, as she bears {2}. [2]"],"a":{"1":["entrepreneurship"],"2":["business risk","business risks","risk"]}},
+{"s":"Quiz 3 Q8 · DSE2025","m":5,"x":"Machines are fixed at 3 units. Complete the marginal product row, then state the law of diminishing marginal returns and explain whether the data illustrate the law.","t":[["Labour (units)","1","2","3","4","5"],["Average product (AP)","20","22","23","23","18"],["Total product (TP = AP × L)","20","44","69","92","90"],["Marginal product (MP = change in TP)","20","24","{1}","{2}","−2"]],"f":["The law: holding technology constant, when more units of a {3} are added successively to a given quantity of {4}, the {5} of this factor will eventually decrease. [2]","Yes. Machines are the fixed factor. When labour increases from 3 to 4 units, the marginal product drops from ① to ② units. [3]"],"a":{"1":["25"],"2":["23"],"3":["variable factor"],"4":["fixed factors","fixed factor"],"5":["marginal product","mp"]}}
+]},
+{t:"Expansion and economies of scale",c:"#2bc4a9",tc:"#1f1b33",u2:"#0f8f7a",
+k:[["Horizontal integration","Same product, same stage of production"],["Vertical backward / forward integration","Backward: take over your input supplier. Forward: take over your buyer / sales outlet"],["Lateral expansion","Related but NOT competing products (e.g. restaurant → cake shop)"],["Conglomerate integration","Totally unrelated businesses"],["Internal economies of scale","Firm grows → average cost falls (bulk purchase, shared advertising, more division of labour)"],["Internal diseconomies of scale","Firm too large → average cost rises (managerial inefficiency)"],["External economies of scale","The whole industry / region grows → each firm’s cost falls"]],
+q:[
+{"s":"Quiz 4 Q1 · DSE2023","m":4,"x":"An electric car manufacturer took over a social media company. (a) Explain which type of expansion this was. (b) Why did it take over a social media company instead of another electric car manufacturer? List TWO reasons.","f":["(a) {1}, because electric car manufacturing and social media operation are totally unrelated businesses. [2]","(b) 1. To {2} through product diversification. [1]","2. To make use of its brand name in other products or services. [1]"],"a":{"1":["conglomerate integration","conglomerate"],"2":["spread risk","spread risks"]}},
+{"s":"Quiz 4 Q2 · DSE2021","m":3,"x":"In 1992, Cathay Pacific Airways acquired an air-catering company, renamed Cathay Pacific Catering Services (CPCS). From Cathay Pacific’s viewpoint, name the type of integration and give TWO motives.","f":["Type: {1} (the catering company supplies an input — meals — to the airline). [1]","Motive 1: to ensure {2} (meals). [1]","Motive 2: to diversify sources of income and spread risks. [1]"],"a":{"1":["vertical backward integration","backward integration","vertical backward"],"2":["a steady supply of raw materials","steady supply of raw materials","a steady supply","steady supply"]}},
+{"s":"Quiz 4 Q3 · DSE2020","m":4,"x":"A chain restaurant providing Chinese cuisine set up a cake shop. (a) Explain which type of expansion this was. (b) List TWO possible motives.","f":["(a) {1}, because the firm expanded its production to {2} products. [2]","(b) Motive 1: market / product diversification [1]","Motive 2: economies of scale [1]"],"a":{"1":["lateral expansion","lateral"],"2":["related but not competitive","related but not competing"]}},
+{"s":"Quiz 4 Q4 · DSE2020","m":2,"x":"After opening 10 more restaurants, the firm found that its average cost decreased. State TWO possible reasons.","f":["1. {1} is shared by a larger amount of output. [1]","2. {2} of raw materials / more extensive division of labour. [1]"],"a":{"1":["advertising cost","advertising costs"],"2":["bulk purchase","bulk purchasing"]}},
+{"s":"Quiz 4 Q5 · DSE2022","m":2,"x":"After opening some new restaurants, Mary found that her company’s average cost of production had increased. Explain with ONE reason.","f":["The firm may have become too large in scale, so {1} starts declining. [2]"],"a":{"1":["managerial efficiency"]}},
+{"s":"Quiz 4 Q6 · DSE2018","m":4,"x":"Shenzhen has become China’s ‘Silicon Valley’: many high-technology firms such as Tencent, Huawei and BYD have their headquarters there. Explain TWO external economies of scale these firms may enjoy.","f":["1. Reduction of {1}, as the region attracts more buyers for high-technology products and services. [2]","2. Lower cost of recruiting experienced and skilled workers, as more of them are attracted to the region. (OR reduction of transportation cost, as infrastructure develops more quickly.) [2]"],"a":{"1":["marketing costs","marketing cost","promotion costs","promotion cost","marketing / promotion costs"]}}
+]},
+{t:"Market structure and functions of price",c:"#1ea7e1",tc:"#1f1b33",u2:"#0b7fb3",
+k:[["Perfect competition","Many sellers, homogeneous product, perfect information, free entry"],["Monopolistic competition","Many sellers (price searchers), slightly differentiated products, non-price competition"],["Oligopoly","A few dominant sellers; interdependent pricing, price rigidity"],["Monopoly","One seller. Sources: government franchise, high set-up cost (natural monopoly), government ownership"],["Why prices differ for the same good","Imperfect market information (high search costs) / heterogeneous services"],["Rationing function of price","Goods go to the highest-valued buyers (those who pay the highest price)"],["Allocative function of price","A higher price draws more resources into producing that good"]],
+q:[
+{"s":"Quiz 5 Q2 · DSE2016","m":3,"x":"The market shares of the top 10 solar PV module manufacturers in 2012 show no single dominant seller and many producers. What was the market structure? List TWO features.","f":["Market structure: {1} [1]","Feature 1: {2} [1]","Feature 2: {3} [1]"],"a":{"1":["monopolistic competition"],"2":{"any":[["many sellers","many price searchers","price searchers","many sellers / price searchers"],["differentiated products","slightly differentiated products","product differentiation","heterogeneous products"],["non-price competition"],["imperfect information","imperfect market information"]]},"3":{"any":[["many sellers","many price searchers","price searchers","many sellers / price searchers"],["differentiated products","slightly differentiated products","product differentiation","heterogeneous products"],["non-price competition"],["imperfect information","imperfect market information"]]}}},
+{"s":"Quiz 5 Q3 · DSE2024","m":4,"x":"Telecom market shares (2023): Hong Kong Telecommunications 55%, Hong Kong Broadband Network 35%, others 10%. (b) What was the market structure? Give TWO distinguishing features. (c) City A has only one telecom company. Suggest ONE possible source of monopoly power.","f":["(b) {1} [1]","a few dominant sellers; {2} / price rigidity. [2]","(c) {3} / high set-up cost (natural monopoly) / government ownership. [1]"],"a":{"1":["oligopoly"],"2":["interdependent pricing strategy","interdependent pricing"],"3":["government franchise","franchise"]}},
+{"s":"Quiz 5 Q4 · DSE2023","m":4,"x":"Smartphones of the same model are sold in different shops at different prices. Explain with TWO reasons why some customers buy from shops selling at higher prices.","f":["1. {1}: some buyers do not know about cheaper shops (high search costs). [2]","2. {2}: some pay a premium for better service, e.g. a longer warranty. [2]"],"a":{"1":["imperfect market information","imperfect information"],"2":["heterogeneous services","heterogeneous service"]}},
+{"s":"Quiz 8 Q5 · DSE2023","m":2,"x":"Fans who cannot buy concert tickets through official channels buy them from touts at prices much higher than the official prices. Which function of price is illustrated? Explain.","f":["{1}: concert tickets are distributed to the {2} (those willing to pay the touts’ higher prices). [2]"],"a":{"1":["rationing function","rationing"],"2":["highest-valued buyers","highest valued buyers","highest-valued users"]}},
+{"s":"Quiz 8 Q6 · DSE2015","m":2,"x":"News: ‘The strong preference for small flats has pushed the prices of flats under 400 sq ft to a new high. More small flats are expected to be available for sale in the coming future.’ Explain ONE function of price found in this extract.","f":["{1}: higher prices of small flats induce developers to direct more resources towards producing small flats. [2]"],"a":{"1":["allocative function","allocative","signal function","signalling function"]}}
+]},
+{t:"GDP, inflation, unemployment, business cycle",c:"#3d5af1",tc:"#fff",u2:"#3d5af1",
+k:[["GDP","Market value of final goods and services produced within a place in a given period"],["Contribution to GDP < amount spent","Imported inputs are not local output; output made in earlier years was already counted"],["Inflation rate","(CPI this year − CPI last year) ÷ CPI last year × 100%"],["CPI vs GDP deflator","CPI: consumer goods only, fixed basket. GDP deflator: consumer + producer goods, variable basket"],["Unemployment rate","Unemployed population ÷ labour force × 100%. Labour force = employed + unemployed"],["Losses from unemployment","Loss of output (GDP), loss of human capital, social unrest / higher crime rate"],["Business cycle","Recession → trough → recovery → peak"]],
+q:[
+{"s":"Quiz 6 Q1 · DSE2020","m":4,"x":"Ocean Park’s infrastructure development included two hotels and a water park. ‘The contribution of this development to Hong Kong’s GDP in 2019 could be smaller than the total amount invested.’ Explain why this may be correct with TWO reasons.","f":["1. Not all factor inputs used came from Hong Kong, e.g. some raw materials were {1}. [2]","2. Some of the output might not be produced in 2019: it was already included as {2} / work in progress in previous years. [2]"],"a":{"1":["imported"],"2":["change in inventory","change in inventories","inventory"]}},
+{"s":"Quiz 6 Q2 · DSE2020","m":3,"x":"(a) Calculate the inflation rate in 2019. (b) Explain ONE difference between using CPI and GDP deflator to measure the change in the price level.","t":[["Year","Consumer price index (CPI)"],["2018","110"],["2019","117"]],"f":["(a) Inflation rate = ( 117 − 110 ) ÷ 110 × 100% = {1} [1]","(b) CPI only includes consumer goods, while the GDP deflator includes both consumer goods and {2}. (OR CPI is based on a fixed basket of goods, while the GDP deflator is based on variable baskets of goods.) [2]"],"a":{"1":["6.36%","6.36","6.4%","6.4"],"2":["producer goods","capital goods"]}},
+{"s":"Quiz 6 Q3 · DSE2025","m":4,"x":"Hong Kong’s employment data, May–July 2024. (a) Calculate the unemployment rate. Show your workings. (b) State TWO losses to society caused by unemployment.","t":[["","Number of persons"],["Employed persons","3 708 600"],["Unemployed persons","117 800"],["Underemployed persons","47 500"]],"f":["(a) Unemployment rate = 117 800 ÷ ( 3 708 600 + 117 800 ) × 100% [1] = {1} [1]","!Watch out: underemployed persons are already counted inside ‘employed’. Do not add them.","(b) 1. {2} / fall in GDP [1]","2. {3} / loss of workers’ skills [1]"],"a":{"1":["3.08%","3.08","3.1%","3.1"],"2":["loss of output","fall in output"],"3":["loss of human capital"]}},
+{"s":"Quiz 6 Q4 · DSE2023","m":4,"x":"‘The above change in labour force necessarily implies a rise in the unemployment rate in 2021.’ Do you agree? Explain.","t":[["Year","Labour force (thousand persons)"],["2020","3 918.5"],["2021","3 870.4"]],"f":["Disagree. Unemployment rate = ( unemployed population ÷ labour force ) × 100%. [2]","Despite the decrease in the labour force, the unemployment rate would fall (or remain unchanged) if the {1} in the unemployed population was greater than (or equal to) that in the labour force. [2]"],"a":{"1":["percentage decrease","% decrease","percentage fall"]}},
+{"s":"Quiz 6 Q5 · DSE2024","m":2,"x":"Apart from the change in real GDP, list TWO economic phenomena which would generally occur in the recovery phase.","f":["1. Rising inflation rate / general price level [1]","2. Falling {1} (OR rising consumption / investment) [1]"],"a":{"1":["unemployment rate"]}}
+]},
+{t:"AD–AS",c:"#7a4ff0",tc:"#fff",u2:"#7a4ff0",
+k:[["AD downward sloping","Wealth effect / interest rate effect / net exports effect (give ONE only)"],["SRAS upward sloping","Input prices adjust slowly (long-term contracts), so a higher price level lowers the real cost of production → firms produce more"],["LRAS","Vertical at the full-employment output (Yf)"],["Deflationary (output) gap","Aggregate output (Y) is BELOW Yf; gap = Yf − Y"],["Market adjustment mechanism (SR → LR)","Deflationary gap → excess supply in the factor market → factor prices fall → SRAS shifts right → back to Yf"],["Drawing checklist","Label both axes (general price level, real output) · label AD, SRAS, LRAS · mark Yf · show shifts with arrows · mark the gap"]],
+q:[
+{"s":"Quiz 7 Q1 · DSE2021","m":9,"x":"There exists a deflationary (output) gap in Country F. (a) Define deflationary (output) gap and show the gap in a diagram. (b) A natural disaster has struck Country F. Many factories have closed down temporarily. Many people have lost their jobs and become pessimistic about their future. With the aid of a diagram, explain why the disaster would lead to a wider deflationary gap.","f":["(a) A deflationary (output) gap refers to the difference between aggregate output (Y) and the {1} (Yf) when Y is below Yf. [1]  Diagram: correct position of the gap. [1]","(b) A temporary closure of factories would reduce {2} in the short run (SRAS shifts left).","Loss of jobs and pessimism would lower {3} (and possibly investment) expenditure, and thus reduce {4} (AD shifts left).","Together, the two shifts lower aggregate output. Assuming no change in LRAS and Yf, the fall in Y implies a wider deflationary gap. [4]","Diagram: SRAS shifts left [1], AD shifts left [1], new gap correctly marked [1]"],"a":{"1":["full-employment output","full employment output"],"2":["aggregate supply","short run aggregate supply","sras"],"3":["consumption"],"4":["aggregate demand","ad"]}},
+{"s":"Quiz 7 Q2 · DSE2016","m":3,"x":"Explain, with ONE reason, why the short-run aggregate supply curve is upward-sloping.","f":["When the price level increases, the adjustment of {1} is imperfect (e.g. due to long-term contracts), so the {2} (nominal cost ÷ general price level) falls.","Firms use more factor inputs to produce a larger output. So a higher price level results in a higher output level. [3]"],"a":{"1":["input prices","factor prices"],"2":["real cost of production","real cost"]}},
+{"s":"Quiz 7 Q3 · DSE2024","m":8,"x":"An economy’s AD, SRAS and LRAS curves are shown in a diagram, with the economy initially at E₀ (output below Yf). (a) Give ONE reason why the AD curve is downward sloping. (b) With the aid of the diagram, explain how the market adjustment mechanism can restore output to the full-employment level in the long run.","f":["(a) Wealth effect: as the price level rises, the {1} of monetary assets falls. Real wealth falls, so consumption decreases and the aggregate quantity of output demanded drops. [3]","!Only the FIRST reason is marked, so write one reason only.","(b) The economy is facing a deflationary output gap. [1]","There is an {2} in the factor market. [1]","{3} adjust downward, so costs of production drop. [1]","{4} increases over time, restoring output to the full-employment output level in the long run. [1]","Diagram: Rightward shift of the SRAS curve, reaching Yf. [1]"],"a":{"1":["purchasing power"],"2":["excess supply"],"3":["factor prices"],"4":["short run aggregate supply","sras","short run aggregate supply sras"]}}
+]},
+{t:"Money",c:"#e5489b",tc:"#fff",u2:"#d22f86",
+k:[["Barter problem","Lack of double coincidence of wants"],["Money","Anything generally accepted as a medium of exchange"],["How money helps","The acts of buying and selling can be separated, so double coincidence of wants is not needed"],["Good money","Durable, homogeneous, portable, divisible, generally accepted"],["Functions of money","Medium of exchange · unit of account · store of value · standard of deferred payment"]],
+q:[
+{"s":"Quiz 8 Q1 · DSE2024","m":4,"x":"Two villagers in a barter economy. Villager A: ‘I want to exchange my beans for your pork.’ Villager B: ‘But what I want now is rice.’ (a) Identify the problem that hinders exchange. (b)(i) What is money? (b)(ii) Explain how the use of money can facilitate exchanges.","f":["(a) The lack of {1}. [1]","(b)(i) Money is anything that is {2} as a {3}. [1]","(b)(ii) The use of money allows {4} to be separated, so exchange no longer requires double coincidence of wants. Villager A may sell his beans for money and use the money to buy pork from Villager B, who can then buy rice from someone else. [2]"],"a":{"1":["double coincidence of wants"],"2":["generally accepted"],"3":["medium of exchange"],"4":["the acts of buying and selling","buying and selling","acts of buying and selling"]}},
+{"s":"Quiz 8 Q2 · DSE2025","m":4,"x":"In a small village, all villagers accept rice in settling payments. Give TWO reasons why rice is NOT a good form of money compared to banknotes, even if rice is generally acceptable.","f":["1. Not {1}: rice may decay within years and cannot be stored for a long time. [2]","2. Not {2}: rice does not have uniform physical characteristics. (OR not portable: people need to carry a large quantity of rice for high-value transactions.) [2]","!Watch out: ‘not divisible’ is NOT accepted here, because rice can be divided easily."],"a":{"1":["durable"],"2":["homogeneous"]}},
+{"s":"Quiz 8 Q3 · DSE2018","m":4,"x":"A hotel booking website shows hotel room prices in Renminbi (RMB), and customers pay in RMB on the website. Which TWO functions of money does RMB perform? Explain.","f":["1. {1}: the price of the hotel accommodation service is expressed in terms of RMB. [2]","2. Medium of exchange: RMB serves as a medium to facilitate buying and selling of services on the website. [2]"],"a":{"1":["unit of account"]}},
+{"s":"Quiz 8 Q4 · DSE2022","m":4,"x":"The Government launched the Consumption Voucher Scheme in 2021. Vouchers cannot be used to pay tax, public utilities or financial products, or for direct purchases from merchants outside Hong Kong, and there are deadlines for using them. Some citizens said, ‘I would rather receive $5 000 cash instead of consumption vouchers.’ Explain with TWO reasons, in terms of functions of money.","f":["1. Consumption vouchers are not generally accepted as a medium of exchange: they cannot be used in some shops / for some payments. [2]","2. Consumption vouchers are not a good {1}: their value drops to zero once the deadline has passed. [2]"],"a":{"1":["store of value"]}}
+]},
+{t:"Banking, QTM, Fisher equation",c:"#00897b",tc:"#fff",u2:"#00897b",
+k:[["Quantity theory of money (QTM)","MV = PY, V constant → growth of Y ≈ growth of M − growth of P"],["Fisher equation","Nominal interest rate (R) = real interest rate (r) + expected inflation rate"],["Actual real rate of return","Nominal rate − actual inflation rate"],["Gain or lose?","Actual real rate of return > expected real rate of return → lender / holder gains"],["Opportunity cost of holding money","The nominal interest given up"],["Monetary base","Cash held by the public + bank reserves"],["Money supply","Cash held by the public + deposits"],["Deposit contraction","Withdrawal → reserve shortage → banks call back loans → public withdraws more → deposits shrink"]],
+q:[
+{"s":"Quiz 9 Q1 · DSE2025","m":4,"x":"Data on the US economy. (a)(i) Calculate the money supply growth rate from May 2022 to May 2023. (a)(ii) Based on the data, what was the real output growth rate implied by the quantity theory of money? Explain.","t":[["","May 2022","May 2023"],["Money supply (USD billion)","21 691.3","20 837.4"],["Inflation rate (GDP deflator, year-on-year)","7.0%","3.6%"]],"f":["(a)(i) Money supply growth rate = ( 20 837.4 − 21 691.3 ) ÷ 21 691.3 × 100% = {1} [1]","(a)(ii) QTM: MV = PY, where M is money supply, V is {2}, P is general price level, Y is real output, assuming V to be constant. [2]","Growth rate of Y ≈ growth rate of M − growth rate of P = ① − 3.6% = {3} [1]","!Watch out: use the May 2023 inflation rate (3.6%), the year you are calculating for."],"a":{"1":["-3.94%","-3.94","-3.9%"],"2":["velocity of circulation of money","velocity of circulation","velocity"],"3":["-7.54%","-7.54","-7.5%"]}},
+{"s":"Quiz 9 Q2 · DSE2023","m":9,"x":"In 2022, the Hong Kong Government issued Silver Bonds for citizens aged 60 or above. The nominal interest rate equals the actual inflation rate in Hong Kong, with a minimum of 4%. Suppose the expected inflation rate is 4.5% and there turns out to be an actual deflation of 1%. (b)(i) Calculate the expected and the actual real rates of return. (b)(ii) Explain whether holders would gain or lose. Suppose many senior citizens withdraw money from their bank accounts to buy Silver Bonds. (c)(i) Describe the process of deposit creation/contraction that may result. (c)(ii) Explain with ONE reason why this withdrawal does not necessarily lead to deposit creation/contraction in reality.","f":["(b)(i) Expected real rate of return = nominal rate − expected inflation rate = 4.5% − 4.5% = 0% [1]","Actual real rate of return = nominal rate − actual inflation rate = 4% − (−1%) = {1} [1]","(b)(ii) Gain [1], because the {2} is higher than the expected real rate of return. [1]","(c)(i) The withdrawal of bank deposits may result in a reserve shortage. Banks would need to call back loans to fulfil legal reserve requirements. In order to keep a constant amount of cash, the public would further withdraw deposits. The process goes on and on, resulting in {3}. [3]","(c)(ii) Banks may have enough {4} to meet the withdrawals, so there is no need to call back loans. (OR the public may reduce their cash holdings instead of further withdrawing deposits.) [2]"],"a":{"1":["5%","5"],"2":["actual real rate of return"],"3":["deposit contraction"],"4":["excess reserves","excess reserve"]}},
+{"s":"Quiz 9 Q4 · DSE2020","m":2,"x":"What is the opportunity cost of holding money? Explain.","f":["{1} [1], because while holding money, one gives up the opportunity to earn interest income by depositing the sum into banks or by buying interest-earning assets like bonds. [1]"],"a":{"1":["nominal interest rate","nominal interest"]}},
+{"s":"Quiz 9 Q5 · DSE2016","m":3,"x":"Balance sheet of a banking system ($ million). The public always holds $500 million of cash and banks hold no excess reserves. (a) Calculate the monetary base and the money supply. (c)(ii) Under what situation will money supply equal monetary base?","t":[["Assets","","Liabilities",""],["Cash","1 000","Deposits","4 000"],["Loans","3 000","",""]],"f":["(a) Monetary base = cash held by the public + bank reserves = $500 million + $1 000 million = {1} [1]","Money supply = cash held by the public + deposits = $500 million + $4 000 million = {2} [1]","(c)(ii) If the {3} is 100%, or if banks decide not to lend out their excess reserves (e.g. during a financial crisis). [1]"],"a":{"1":["1500 million","1500","1500m"],"2":["4500 million","4500","4500m"],"3":["legal reserve ratio","reserve ratio","required reserve ratio"]}}
+]},
+{t:"Tax and trade",c:"#2f2a5c",tc:"#fff",u2:"#5a4fc4",
+k:[["Source principle","Hong Kong only taxes income derived from Hong Kong"],["Direct vs indirect tax","Direct: the tax burden cannot be shifted to others. Indirect: it can be shifted (e.g. to customers)"],["Progressive / proportional / regressive tax","The average tax rate rises / stays the same / falls as income rises"],["Adam Smith’s 4 principles of taxation","Equality (pay in proportion to income = proportional tax), Certainty, Convenience, Economy (low collection cost)"],["Principle of comparative advantage","Each country specialises in the good it produces at a LOWER opportunity cost → total output increases"],["Opportunity cost (labour table)","Opportunity cost of 1 unit of X = labour needed for X ÷ labour needed for Y (in units of Y)"]],
+q:[
+{"s":"Quiz 10 Q1 · DSE2014","m":4,"x":"Karen, a Hong Kong resident, works as a photographer in a media group in Shanghai. (a) Would her salary earned in Shanghai be taxed in Hong Kong? Explain. (b) Is salaries tax a direct or an indirect tax? Explain.","f":["(a) No [1], because according to the {1}, income not derived from HK would not be taxed by the HK government. [1]","(b) Direct tax [1], because the tax burden cannot be shifted by these taxpayers to someone else. [1]"],"a":{"1":["source principle"]}},
+{"s":"Quiz 10 Q2 · DSE2024","m":2,"x":"A footballer pays a flat 20% income tax. Classify it as (i) direct or indirect and (ii) progressive, proportional or regressive.","f":["(i) Direct tax — the burden cannot be shifted. [1]","(ii) {1} — the {2} stays constant at 20%. [1]"],"a":{"1":["proportional tax","proportional"],"2":["average tax rate","average rate"]}},
+{"s":"Quiz 10 Q3 · DSE2025","m":4,"x":"The Hotel Accommodation Tax charges a fixed % of the room price. Classify it and state its effect on indirect-tax revenue.","f":["{1} — it can be shifted to hotel guests. [1]","{2} — the same amount of tax is paid for the same room regardless of income, so the average tax rate falls as income rises. [2]","Indirect-tax revenue rises. [1]"],"a":{"1":["indirect tax","indirect"],"2":["regressive tax","regressive"]}},
+{"s":"Quiz 10 Q4 · DSE2025","m":5,"x":"Labour requirement for producing toys and computers. (a) State the principle of comparative advantage. (b) Which country would export computers? Explain.","t":[["","1 unit of toys","1 unit of computers"],["Country A","5 man-hours","3 man-hours"],["Country B","4 man-hours","4 man-hours"]],"f":["(a) As each country specialises in producing the good which it can produce at a {1}, the total output will increase. [2]","(b) The opportunity cost to produce 1 unit of computer in Country A = {2} [1]","in Country B = 1 unit of toys [1]","Country A would export computers, as it has a comparative advantage in producing computers. [1]"],"a":{"1":["lower opportunity cost"],"2":["0.6 units of toys","0.6","3/5","0.6 unit of toys"]}},
+{"s":"Quiz 10 Q5 · DSE2022","m":4,"x":"Country D introduced a short-term capital gains tax (STCGT) on property held for less than 1 year. A new computer system costing more than $1 billion lets taxpayers check and pay STCGT online easily. Evaluate the new tax in terms of TWO of Adam Smith’s principles of taxation.","t":[["Capital gains ($)","STCGT rate (%)"],["10 000 or below","8"],["10 001 to 50 000","16"],["50 001 to 100 000","24"],["100 001 or above","32"]],"f":["Principle 1: {1} — consistent, because online payment can be made easily. [2]","Principle 2: {2} — inconsistent, because people with higher capital gains are subject to higher tax rates, so the tax is not proportional. [2]"],"a":{"1":["convenience"],"2":["equality"]}}
+]}
+];
+// Old→new question/blank map (trim of 2026-12-19), used to carry saved progress over.
+const MIG=[[0,0,0,[[1,1],[2,2]]],[0,1,1,[[2,1]]],[0,3,2,[[1,1]]],[0,4,3,[[1,1]]],[0,5,4,[[1,1],[2,2]]],[0,6,5,[[1,1]]],[0,7,6,[[2,1],[3,2]]],[1,0,0,[[1,1],[3,2]]],[1,1,1,[[2,1]]],[1,3,2,[[1,1],[3,2]]],[1,5,3,[[1,1],[2,2],[3,3],[4,4]]],[1,6,4,[[1,1],[2,2]]],[2,2,0,[[2,1]]],[2,3,1,[[2,1],[3,2]]],[2,4,2,[[1,1],[2,2]]],[2,7,3,[[11,1],[12,2],[2,3],[3,4],[4,5]]],[3,0,0,[[1,1],[3,2]]],[3,1,1,[[1,1],[2,2]]],[3,2,2,[[1,1],[2,2]]],[3,3,3,[[1,1],[2,2]]],[3,4,4,[[1,1]]],[3,5,5,[[1,1]]],[4,1,0,[[1,1],[2,2],[3,3]]],[4,2,1,[[1,1],[3,2],[4,3]]],[4,3,2,[[1,1],[3,2]]],[4,4,3,[[1,1],[2,2]]],[4,5,4,[[1,1]]],[5,0,0,[[2,1],[3,2]]],[5,1,1,[[5,1],[7,2]]],[5,2,2,[[5,1],[6,2],[7,3]]],[5,3,3,[[4,1]]],[5,4,4,[[2,1]]],[6,0,0,[[3,1],[4,2],[5,3],[6,4]]],[6,1,1,[[1,1],[3,2]]],[6,2,2,[[1,1],[5,2],[6,3],[7,4]]],[7,0,0,[[1,1],[2,2],[3,3],[4,4]]],[7,1,1,[[1,1],[2,2]]],[7,2,2,[[1,1]]],[7,3,3,[[3,1]]],[8,0,0,[[5,1],[7,2],[12,3]]],[8,1,1,[[4,1],[6,2],[10,3],[11,4]]],[8,3,2,[[1,1]]],[8,4,3,[[2,1],[4,2],[5,3]]],[9,0,0,[[2,1]]],[9,1,1,[[2,1],[3,2]]],[9,2,2,[[1,1],[3,2]]],[9,3,3,[[1,1],[4,2]]],[9,4,4,[[1,1],[3,2]]]];
+
+const CHEER={
+ all:['Brilliant! Full marks on this one.','That is exactly how the marking scheme says it.','Nailed it — that is real DSE language.','Superb. You are on a roll!','Perfect! Examiners would love this answer.'],
+ some:['Good progress! Fix the orange blanks and you are there.','Nearly there — try a hint for the orange ones.','Keep going. Every blank you fix is a mark earned.','Nice work so far. One more push!'],
+ none:['No worries. Read the key ideas above, then try again.','Try the Hint button — it shows the first letters.','Mistakes now mean marks later. Have another go!','Open the word bank if you are stuck. You can do this.']};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const $=s=>document.querySelector(s);
+const BM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="currentColor"/></svg>';
+const BM0='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+
+const GAS=typeof google!=='undefined'&&!!(google.script&&google.script.run);
+const blank=()=>({v:{},ok:{},al:{},bm:{},at:0,dv:2});
+const mig=s=>{if(!s||!s.v||s.dv===2)return s;const o=blank();o.at=s.at||0;const qm={},bm={};MIG.forEach(([u,oq,nq,ns])=>{qm[u+'-'+oq]=u+'-'+nq;ns.forEach(([a,b])=>bm[u+'-'+oq+'-'+a]=u+'-'+nq+'-'+b)});['v','ok'].forEach(f=>Object.keys(s[f]||{}).forEach(k=>{if(bm[k])o[f][bm[k]]=s[f][k]}));['al','bm'].forEach(f=>Object.keys(s[f]||{}).forEach(k=>{if(qm[k])o[f][qm[k]]=s[f][k]}));Object.keys(o.al).forEach(k=>{const[u,q]=k.split('-').map(Number);if(Object.keys(U[u].q[q].a).every(n=>o.ok[k+'-'+n]))delete o.al[k]});return o};
+let st=blank();
+let who=null,queue=[],timer=null,syncing=false;
+const LK=()=>who?'mk-econ-v1-'+who.id:'mk-econ-v1';
+if(!GAS){try{const s=JSON.parse(localStorage.getItem('mk-econ-v1')||'null');if(s&&s.v)st=Object.assign(blank(),mig(s))}catch(e){}
+if(window.claude?.hot?.data?.v)st=Object.assign(blank(),mig(window.claude.hot.data));
+window.claude?.hot?.snapshot?.(()=>st)}
+const save=()=>{st.at=Date.now();try{localStorage.setItem(LK(),JSON.stringify(st))}catch(e){}if(GAS&&who){clearTimeout(timer);timer=setTimeout(sync,1500)}};
+const status=t=>{const s=document.getElementById('sync');if(s)s.textContent=t};
+const hhmm=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+function summary(){const units=U.map((u,ui)=>okCount(ui)[0]);return{correct:units.reduce((a,b)=>a+b,0),total,units,album:listFor('album').length,bm:listFor('marks').length}}
+function sync(){if(!GAS||!who)return;if(syncing){clearTimeout(timer);timer=setTimeout(sync,1500);return}syncing=true;const ev=queue.splice(0);status('Saving…');
+ google.script.run.withSuccessHandler(()=>{syncing=false;status('Saved to cloud '+hhmm());if(queue.length){clearTimeout(timer);timer=setTimeout(sync,800)}})
+ .withFailureHandler(()=>{syncing=false;queue=ev.concat(queue);status('Not saved yet — retrying');clearTimeout(timer);timer=setTimeout(sync,15000)})
+ .sync({info:who,state:JSON.stringify(st),summary:summary(),events:ev})}
+const logEv=(ui,qi,action,good,n,counted)=>{if(GAS&&who)queue.push({q:`${ui+1}.${qi+1}`,src:U[ui].q[qi].s,action,good,n,counted})};
+const shown=new Set();
+
+const norm=s=>String(s||'').toLowerCase().replace(/[‘’'`]/g,'').replace(/[−–—]/g,'-').replace(/\$/g,'').replace(/(\d)[\s,](?=\d{3}\b)/g,'$1').replace(/(\d)[\s,](?=\d{3}\b)/g,'$1').replace(/([a-z])-([a-z])/g,'$1 $2').replace(/\.(?!\d)/g,' ').replace(/[(),;:!?"]/g,' ').replace(/\s+%/g,'%').replace(/\s+/g,' ').trim().replace(/^(the|a|an) (?=\S)/,'');
+const lev=(a,b)=>{const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
+const same=(v,w)=>{const a=norm(v),b=norm(w);if(!a)return false;if(a===b)return true;if(/\d/.test(b))return false;const d=lev(a,b);return b.length>=12?d<=2:b.length>=5?d<=1:false};
+const hit=(v,list)=>list.some(w=>same(v,w));
+
+let total=0;U.forEach(u=>u.q.forEach(q=>total+=Object.keys(q.a).length));
+$('#total').textContent=total;
+
+const key=(ui,qi,n)=>`${ui}-${qi}-${n}`;
+const qk=(ui,qi)=>`${ui}-${qi}`;
+const okCount=ui=>{let c=0,t=0;U[ui].q.forEach((q,qi)=>Object.keys(q.a).forEach(n=>{t++;if(st.ok[key(ui,qi,n)])c++}));return[c,t]};
+const starsFor=(c,t)=>{const r=c/t;return r>=1?3:r>=.66?2:r>=.33?1:0};
+const starHTML=k=>[0,1,2].map(i=>i<k?STAR:STAR0).join('');
+const VIEWS={album:{t:'Correction album',c:'#e8590c',tc:'#fff',u2:'#c2410c',hash:'album'},marks:{t:'Bookmarks',c:'#ffc93c',tc:'#1f1b33',u2:'#a86f00',hash:'bookmarks'}};
+const listFor=v=>typeof v==='number'?U[v].q.map((q,qi)=>[v,qi]):Object.keys(v==='album'?st.al:st.bm).map(s=>s.split('-').map(Number)).filter(([ui,qi])=>U[ui]&&U[ui].q[qi]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+
+let cur=0,bank=false;
+function head(){
+ let done=0;const segs=U.map((u,ui)=>{const[c]=okCount(ui);done+=c;return `<i style="width:${c/total*100}%;background:${ui===0?'#fff':u.c}"></i>`}).join('');
+ $('#done').textContent=done;$('#track').innerHTML=segs;
+ const r=done/total;
+ $('#cheer').textContent=r===0?'Every blank you get right is a mark earned. Let’s go!':r<.25?'Great start! Keep the momentum going.':r<.5?'You’re building real exam language. Keep it up!':r<.75?'Over halfway — brilliant effort!':r<1?'So close to the finish line. You’ve got this!':'Every blank correct. You are exam-ready — amazing!';
+ $('#tiles').innerHTML=U.map((u,ui)=>{const[c,t]=okCount(ui);return `<button class="tile" data-u="${ui}" style="--c:${u.c};--t:${u.tc}" aria-current="${ui===cur}"><b>${ui+1}</b><span>${u.t}</span><div class="stars">${starHTML(starsFor(c,t))}</div><div class="tbar"><i style="width:${c/t*100}%"></i></div></button>`}).join('');
+ $('#nalb').textContent=listFor('album').length;$('#nbm').textContent=listFor('marks').length;
+ $('#tAlbum').setAttribute('aria-current',cur==='album');$('#tMarks').setAttribute('aria-current',cur==='marks');
+}
+
+const mk=s=>s.replace(/\[(\d+)\]/g,'<span class="mk">$1</span>');
+const widthFor=list=>{const w=Array.isArray(list)?list[0]:list.any[0][0];return /^[-\d.%]+$/.test(w)?6:Math.min(34,Math.max(8,w.length+3))};
+const CIRC='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬';
+function fill(s,ui,qi,q){return s.replace(/\{(\d+)\}/g,(m,n)=>{const k=key(ui,qi,n);const v=st.v[k]||'';const cls=st.ok[k]?'b ok':'b';return `<span class="bl"><em>${CIRC[n-1]}</em><input class="${cls}" id="b-${k}" data-k="${k}" data-n="${n}" value="${v.replace(/"/g,'&quot;')}" style="width:${widthFor(q.a[n])}ch" aria-label="Blank ${n}" autocomplete="off" spellcheck="false"></span>`})}
+const lockMsg='Answer shown, so this question cannot add progress now. Refresh the page, then type the answer yourself and press Check.';
+
+function card(ui,qi){
+ const u=U[ui],q=u.q[qi],k=qk(ui,qi);
+ const full=Object.keys(q.a).every(n=>st.ok[key(ui,qi,n)]);const bm=!!st.bm[k];const mixed=typeof cur!=='number';
+ return `<article class="q${full?' full':''}" id="q-${k}" style="--u2:${u.u2}">
+  <div class="qtop"><span class="qn">${ui+1}.${qi+1}</span><span class="src">${q.s}</span><span class="mk">${q.m} mark${q.m>1?'s':''}</span><button class="bmk${bm?' on':''}" data-act="bm" data-u="${ui}" data-q="${qi}" aria-pressed="${bm}">${bm?BM:BM0}<span>${bm?'Bookmarked':'Bookmark'}</span></button></div>
+  ${mixed?`<div class="from">Unit ${ui+1} · ${u.t}</div>`:''}
+  <p class="stem">${q.x}</p>
+  ${q.t?`<div class="scroll"><table class="dt">${q.t.map((r,ri)=>`<tr>${r.map(cell=>ri===0?`<th>${cell}</th>`:`<td>${fill(cell,ui,qi,q)}</td>`).join('')}</tr>`).join('')}</table></div>`:''}
+  <div class="frame">${q.f.map(l=>l[0]==='!'?`<div class="tip">${l.slice(1)}</div>`:`<div>${mk(fill(l,ui,qi,q))}</div>`).join('')}</div>
+  ${q.n?`<div class="note">${q.n}</div>`:''}
+  ${shown.has(k)?`<div class="lock">${lockMsg}</div>`:''}
+  <div class="qbtn"><button class="go" data-act="check" data-u="${ui}" data-q="${qi}">Check</button><button class="soft" data-act="hint" data-u="${ui}" data-q="${qi}">Hint</button><button class="soft" data-act="show" data-u="${ui}" data-q="${qi}">Show answer</button>${cur==='album'?`<button class="soft" data-act="rm" data-u="${ui}" data-q="${qi}">Remove from album</button>`:''}<span class="msg" id="m-${k}" aria-live="polite"></span></div>
+ </article>`;
+}
+
+function render(){
+ const num=typeof cur==='number';const u=num?U[cur]:VIEWS[cur];
+ const R=document.documentElement.style;R.setProperty('--u',u.c);R.setProperty('--ut',u.tc);R.setProperty('--u2',u.u2);
+ const items=listFor(cur);
+ let html;
+ if(num){
+  const[c,t]=okCount(cur);
+  const words=[];u.q.forEach(q=>Object.values(q.a).forEach(l=>{if(Array.isArray(l)){const w=l[0];if(!/\d/.test(w)&&w.length>2)words.push(w)}else l.any.forEach(o=>words.push(o[0]))}));
+  const uniq=[...new Set(words)].sort((a,b)=>(a.length*7%13)-(b.length*7%13)||a.localeCompare(b));
+  html=`<div class="uhead"><div><div class="sub">Unit ${cur+1} of 10 · ${c} / ${t} blanks</div><h2>${u.t}</h2></div><div class="tools"><button id="wb">${bank?'Hide word bank':'Word bank'}</button><button id="ca">Check all</button><button id="ru">Reset unit</button></div></div>
+  <div class="keys"><h3>Key ideas</h3><div class="scroll"><table>${u.k.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div></div>
+  ${bank?`<div class="bank"><p>Word bank — every answer in this unit is here (some are used more than once)</p><div class="chips">${uniq.map(w=>`<span>${w}</span>`).join('')}</div></div>`:''}
+  ${items.map(([a,b])=>card(a,b)).join('')}
+  <div class="next"><button class="go" id="nx">${cur<9?`Next: Unit ${cur+2} →`:'Back to Unit 1'}</button></div>`;
+ }else{
+  const alb=cur==='album';
+  html=`<div class="uhead"><div><div class="sub">${items.length} question${items.length===1?'':'s'}</div><h2>${u.t}</h2></div>${items.length?'<div class="tools"><button id="ca">Check all</button></div>':''}</div>
+  <p class="intro">${alb?'Questions you got wrong, or where you used Show answer, land here. Type the answer yourself and press Check: once every blank is right, the question leaves your album.':'Questions you bookmarked to revise later. Tap Bookmarked again to remove one.'}</p>
+  ${items.length?items.map(([a,b])=>card(a,b)).join(''):`<div class="empty"><b>${alb?'Your correction album is empty':'No bookmarks yet'}</b>${alb?'Questions you get wrong will appear here — fixing them is how you learn.':'Tap Bookmark on any question to save it here.'}</div>`}`;
+ }
+ $('#uview').innerHTML=html;
+ head();
+}
+
+function check(ui,qi,quiet){
+ const q=U[ui].q[qi],k=qk(ui,qi),lock=shown.has(k);const used={};let good=0,n=0,typed=false,fixed=false;
+ Object.keys(q.a).forEach(b=>{n++;const id=key(ui,qi,b);const el=document.getElementById('b-'+id);if(!el)return;const v=el.value;if(norm(v))typed=true;const spec=q.a[b];let ok=false;
+  if(Array.isArray(spec))ok=hit(v,spec);else{const idx=spec.any.findIndex((o,i)=>!used[i]&&hit(v,o));if(idx>-1){used[idx]=1;ok=true}}
+  el.classList.toggle('ok',ok);el.classList.toggle('no',!ok&&norm(v)!=='');
+  if(ok)good++;
+  if(lock&&!st.ok[id])return;
+  st.v[id]=v;st.ok[id]=ok});
+ if(!lock){if(good===n){if(st.al[k]){delete st.al[k];fixed=true}}else if(typed)st.al[k]=Date.now()}
+ if(typed)logEv(ui,qi,'Check',good,n,!lock);
+ save();
+ const m=document.getElementById('m-'+k);
+ if(!quiet&&m){
+  if(lock){m.className='msg no';m.textContent=good===n?'All matching — but this one does not count yet. Refresh, then type it from memory.':'Answer was shown, so this does not count yet.'}
+  else{m.className='msg '+(good===n?'ok':'no');m.textContent=good===n?pick(CHEER.all)+(fixed?' Corrected — it has left your album.':''):`${good} / ${n} correct. `+(good?pick(CHEER.some):pick(CHEER.none))+' Added to your correction album.'}
+ }
+ const art=document.getElementById('q-'+k);if(art)art.classList.toggle('full',Object.keys(q.a).every(b=>st.ok[key(ui,qi,b)]));
+ return{all:good===n&&!lock,fixed};
+}
+function hint(ui,qi){
+ const q=U[ui].q[qi];
+ Object.keys(q.a).forEach(b=>{const id=key(ui,qi,b);if(st.ok[id])return;const el=document.getElementById('b-'+id);if(!el)return;const spec=q.a[b];const h=Array.isArray(spec)?spec[0].split(' ').map(x=>/\d/.test(x)?'#'.repeat(x.length):x[0]+'_'.repeat(Math.max(0,x.length-1))).join(' '):'one reason from the key ideas';el.placeholder=h;if(!el.value)el.style.width=Math.max(parseInt(el.style.width),h.length+2)+'ch'});
+ const m=document.getElementById('m-'+qk(ui,qi));m.className='msg';m.textContent='Hints show the first letter of each word. You’ve got this!';
+}
+function show(ui,qi){
+ const q=U[ui].q[qi],k=qk(ui,qi);const used={};const ks=Object.keys(q.a);
+ ks.forEach(b=>{const spec=q.a[b];const id=key(ui,qi,b);if(!Array.isArray(spec)&&st.ok[id]){const i=spec.any.findIndex((o,j)=>!used[j]&&hit(st.v[id],o));if(i>-1)used[i]=1}});
+ ks.forEach(b=>{const id=key(ui,qi,b);const el=document.getElementById('b-'+id);const spec=q.a[b];if(!el||st.ok[id])return;let w;if(Array.isArray(spec))w=spec[0];else{let i=spec.any.findIndex((o,j)=>!used[j]);if(i<0)i=0;used[i]=1;w=spec.any[i][0]}el.value=w.replace(/\bfirms\b/,'firm’s');el.classList.remove('no','ok');delete st.v[id]});
+ shown.add(k);st.al[k]=st.al[k]||Date.now();logEv(ui,qi,'Show answer',0,ks.length,false);save();
+ const art=document.getElementById('q-'+k);
+ if(art&&!art.querySelector('.lock')){const d=document.createElement('div');d.className='lock';d.textContent=lockMsg;art.querySelector('.qbtn').before(d)}
+ const m=document.getElementById('m-'+k);m.className='msg';m.textContent='Read it aloud, then try it from memory after a refresh. Saved to your correction album.';
+ head();
+}
+function party(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const p=document.createElement('div');p.className='party';const cs=U.map(u=>u.c).concat('#ffc93c');
+ p.innerHTML=Array.from({length:60},()=>`<i style="left:${Math.random()*100}%;background:${pick(cs)};animation-delay:${Math.random()*.6}s"></i>`).join('');
+ document.body.appendChild(p);setTimeout(()=>p.remove(),2600);
+}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function after(befores){
+ Object.entries(befores).forEach(([ui,before])=>{const[c,t]=okCount(+ui);if(c===t&&before<t){party();toast(`Unit ${+ui+1} cleared — three stars! Fantastic work.`)}});
+ head();
+ if(typeof cur==='number'){const[c,t]=okCount(cur);const s=document.querySelector('.uhead .sub');if(s)s.textContent=`Unit ${cur+1} of 10 · ${c} / ${t} blanks`}
+ else{const s=document.querySelector('.uhead .sub');if(s&&cur==='marks'){const n=listFor(cur).length;s.textContent=`${n} question${n===1?'':'s'}`}}
+}
+
+document.addEventListener('click',e=>{
+ const tile=e.target.closest('.tile');if(tile){go(+tile.dataset.u,true);return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='tAlbum'){go('album',true);return}
+ if(b.id==='tMarks'){go('marks',true);return}
+ if(b.dataset.act){const ui=+b.dataset.u,qi=+b.dataset.q,k=qk(ui,qi),act=b.dataset.act;
+  if(act==='check'){const bf={[ui]:okCount(ui)[0]};check(ui,qi);after(bf)}
+  else if(act==='hint')hint(ui,qi);
+  else if(act==='show')show(ui,qi);
+  else if(act==='bm'){if(st.bm[k])delete st.bm[k];else st.bm[k]=Date.now();save();if(cur==='marks'&&!st.bm[k]){render();return}const on=!!st.bm[k];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.innerHTML=(on?BM:BM0)+`<span>${on?'Bookmarked':'Bookmark'}</span>`;head();if(on)toast('Bookmarked — find it under Bookmarks.')}
+  else if(act==='rm'){delete st.al[k];save();render()}
+  return}
+ if(b.id==='wb'){bank=!bank;render();return}
+ if(b.id==='ca'){const list=listFor(cur);const bf={};list.forEach(([ui])=>{if(!(ui in bf))bf[ui]=okCount(ui)[0]});let good=0,n=0,locked=0;list.forEach(([ui,qi])=>{n++;if(shown.has(qk(ui,qi)))locked++;if(check(ui,qi,true).all)good++});toast(good===n&&!locked?'Everything correct! Brilliant.':`${good} of ${n} questions fully correct.`+(locked?` ${locked} with shown answers will not count until you refresh.`:'')+(good<n?' '+pick(CHEER.some):''));after(bf);if(cur==='album')setTimeout(render,1400);return}
+ if(b.id==='ru'){U[cur].q.forEach((q,qi)=>Object.keys(q.a).forEach(n=>{const k=key(cur,qi,n);delete st.v[k];delete st.ok[k]}));save();render();return}
+ if(b.id==='nx'){go((cur+1)%10,true)}
+});
+document.addEventListener('input',e=>{const el=e.target;if(!el.classList.contains('b'))return;const[ui,qi]=el.dataset.k.split('-');el.classList.remove('ok','no');if(shown.has(qk(ui,qi))&&!st.ok[el.dataset.k])return;st.v[el.dataset.k]=el.value;if(st.ok[el.dataset.k]){st.ok[el.dataset.k]=false;head()}save()});
+document.addEventListener('keydown',e=>{const el=e.target;if(e.key==='Enter'&&el.classList&&el.classList.contains('b')){const[ui,qi]=el.dataset.k.split('-').map(Number);const bf={[ui]:okCount(ui)[0]};check(ui,qi);after(bf);const all=[...document.querySelectorAll('input.b')];const nx=all[all.indexOf(el)+1];if(nx)nx.focus()}});
+
+function go(v,scroll){cur=v;bank=false;const h=typeof v==='number'?'unit-'+(v+1):VIEWS[v].hash;try{history.replaceState(null,'','#'+h)}catch(e){location.hash=h}render();if(scroll)document.getElementById('unit').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+const fromHash=()=>{const h=location.hash;if(h==='#album')return'album';if(h==='#bookmarks')return'marks';const m=h.match(/^#unit-(\d+)$/);return m&&+m[1]>=1&&+m[1]<=10?+m[1]-1:0};
+window.addEventListener('hashchange',()=>{const i=fromHash();if(i!==cur){cur=i;render()}});
+cur=fromHash();render();
+
+function showLogin(msg){$('#login').hidden=false;$('#lerr').textContent=msg||'';$('#lgo').disabled=false;setTimeout(()=>{const f=$('#lcls');if(f&&!f.value)f.focus()},50)}
+function startAs(info){
+ $('#login').hidden=false;$('#lgo').disabled=true;$('#lerr').textContent='Loading your record…';
+ google.script.run.withSuccessHandler(r=>{
+  who=r.info;try{localStorage.setItem('mk-econ-who',JSON.stringify({cls:who.cls,no:who.no,name:who.name}))}catch(e){}
+  let local=null,cloud=null;try{local=mig(JSON.parse(localStorage.getItem(LK())||'null'))}catch(e){}try{cloud=mig(r.state?JSON.parse(r.state):null)}catch(e){}
+  const best=[cloud,local].filter(x=>x&&x.v).sort((a,b)=>(b.at||0)-(a.at||0))[0];
+  st=Object.assign(blank(),best||{});shown.clear();queue=[];
+  $('#login').hidden=true;$('#lgo').disabled=false;$('#lerr').textContent='';
+  $('#whobar').hidden=false;$('#whoname').textContent=`${who.cls} · No. ${who.no} · ${who.name}`;
+  status(cloud?'Record loaded':'New record');render();
+  if(best!==cloud)sync();
+ }).withFailureHandler(e=>showLogin((e&&e.message&&/fill in/.test(e.message))?e.message:'Could not reach the record sheet. Check your connection and try again.')).login(info);
+}
+if(GAS){
+ $('#lform').addEventListener('submit',e=>{e.preventDefault();const info={cls:$('#lcls').value.trim().toUpperCase(),no:+$('#lno').value,name:$('#lname').value.trim()};
+  if(!/^[A-Z0-9]{1,6}$/.test(info.cls)||!(info.no>=1&&info.no<=99)||!info.name){$('#lerr').textContent='Please fill in your class, class number and name.';return}
+  startAs(info)});
+ $('#swap').addEventListener('click',()=>{if(queue.length||timer){clearTimeout(timer);sync()}who=null;try{localStorage.removeItem('mk-econ-who')}catch(e){}st=blank();shown.clear();$('#whobar').hidden=true;$('#lform').reset();render();showLogin()});
+ window.addEventListener('pagehide',()=>{if(who&&queue.length)sync()});
+ let saved=null;try{saved=JSON.parse(localStorage.getItem('mk-econ-who')||'null')}catch(e){}
+ if(saved&&saved.cls){$('#lcls').value=saved.cls;$('#lno').value=saved.no;$('#lname').value=saved.name;startAs(saved)}else showLogin();
+}
+}
+</script>
+</body>
+</html>
